@@ -22,7 +22,7 @@ const {
   heroHeader = false,
 } = Astro.props;
 
-const siteOrigin = (Astro.site ?? new URL('https://astro-njx-muse.pages.dev')).origin;
+const siteOrigin = (Astro.site ?? new URL('https://fenvi.fun')).origin;
 const canonicalURL = new URL(Astro.url.pathname, siteOrigin).href;
 const ogImageURL = new URL(ogImage ?? '/products/hero-1.jpg', siteOrigin).href;
 const ga4Id = import.meta.env.PUBLIC_GA4_ID;
