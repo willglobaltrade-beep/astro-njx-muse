@@ -7,7 +7,7 @@ const categories = ['Bounce Houses','Wedding Castles','Bubble Houses','Water Sli
 ---
 <!doctype html>
 <html lang="en">
-<head><meta charset="utf-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/><title>FENVI | Official Website</title><meta name="description" content="Explore FENVI inflatable products and custom designs."/><link rel="canonical" href={website + '/'}/></head>
+<head><meta charset="utf-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/><title>FENVI | Create Your Vibe.</title><meta name="description" content="Explore FENVI inflatable products and custom designs."/><link rel="canonical" href={website + '/'}/></head>
 <body>
 <div class="announcement">INFLATABLE PRODUCTS · CUSTOM DESIGN</div>
 <header><a class="brand" href="/">FENVI</a><nav><a href="#catalog">Catalog</a><a href="#custom">Custom Design</a><a href="#contact">Contact</a></nav></header>
@@ -16,7 +16,7 @@ const categories = ['Bounce Houses','Wedding Castles','Bubble Houses','Water Sli
 <section id="catalog" class="section"><span class="eyebrow">THE COLLECTION</span><h2>Find your next inflatable.</h2><label for="search">Search categories</label><input id="search" type="search" placeholder="Search collections…"/><div class="grid">{categories.map((name,i)=><article data-category={name}><span class="number">{String(i+1).padStart(2,'0')}</span><h3>{name}</h3><p>Collection details coming soon.</p></article>)}</div><p id="empty" hidden>No matching collections.</p></section>
 <section id="custom" class="section custom"><span class="eyebrow">MADE FOR YOUR VISION</span><h2>Custom inflatables.</h2><p>Explore custom sizes, colors and designs for your next project.</p><a class="button" href="#contact">Request a quote →</a></section>
 <section id="contact" class="section"><span class="eyebrow">LET'S CONNECT</span><h2>Request a quote.</h2><p>Tell us about the inflatable you need. Contact our sales team for product information, customization and pricing.</p><div class="contact-links"><a class="button" href={whatsappUrl} target="_blank" rel="noopener noreferrer">WhatsApp: {whatsappDisplay}</a><a class="button contact-email" href={`mailto:${email}`}>Email: {email}</a></div></section>
-</main><footer><span>FENVI · Official Website</span><div class="footer-links"><a href={website}>fenvi.fun</a><a href={`mailto:${email}`}>{email}</a><a href={whatsappUrl} target="_blank" rel="noopener noreferrer">WhatsApp: {whatsappDisplay}</a></div></footer>
+</main><footer><span>FENVI · Create Your Vibe.</span><div class="footer-links"><a href={website}>fenvi.fun</a><a href={`mailto:${email}`}>{email}</a><a href={whatsappUrl} target="_blank" rel="noopener noreferrer">WhatsApp: {whatsappDisplay}</a></div></footer>
 <script>
 const search = document.querySelector<HTMLInputElement>('#search');
 search?.addEventListener('input',()=>{let count=0;document.querySelectorAll<HTMLElement>('[data-category]').forEach(el=>{const match=(el.dataset.category||'').toLowerCase().includes(search.value.toLowerCase().trim());el.hidden=!match;if(match)count++;});const empty=document.getElementById('empty');if(empty)empty.hidden=count!==0;});
