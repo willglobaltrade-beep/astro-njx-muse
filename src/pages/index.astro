@@ -27,7 +27,7 @@ const quote = (p: {sku:string;name:string}) => `${whatsapp}?text=${encodeURIComp
   </header>
   <main>
     <section class="hero" aria-labelledby="hero-title">
-      <div class="hero-copy"><p class="kicker">INFLATABLES &amp; CUSTOM DESIGN</p><h1 id="hero-title">Create Your<br/>Vibe.</h1><p>Distinctive inflatable castles, slides and custom designs for celebrations, events and rental businesses.</p><div class="hero-actions"><a href="#catalog" class="button">Explore products <span aria-hidden="true">→</span></a><a href="#custom" class="button outline">Custom design</a></div></div>
+      <div class="hero-copy"><p class="kicker">INFLATABLES &amp; CUSTOM DESIGN</p><h1 id="hero-title">Create Your Vibe.</h1><p>Distinctive inflatable castles, slides and custom designs for celebrations, events and rental businesses.</p><div class="hero-actions"><a href="#catalog" class="button">Explore products <span aria-hidden="true">→</span></a><a href="#custom" class="button outline">Custom design</a></div></div>
       <div class="hero-emblem" aria-hidden="true"><div class="emblem-frame"><img src={logo} width="1536" height="1024" alt="" fetchpriority="high"/></div></div>
     </section>
     <section class="catalog" id="catalog" aria-labelledby="collection-title">
@@ -62,7 +62,7 @@ const quote = (p: {sku:string;name:string}) => `${whatsapp}?text=${encodeURIComp
     .header-cta:hover{background:var(--gold);color:var(--ink)}
     .hero{min-height:430px;grid-template-columns:1.15fr .85fr;background:#F1ECE2;border-top:1px solid var(--line);border-bottom:1px solid var(--line);overflow:hidden}
     .hero-copy{padding:clamp(45px,6vw,90px);max-width:780px}
-    .hero h1{font-size:clamp(52px,6.5vw,94px);letter-spacing:-.055em}
+    .hero-copy{container-type:inline-size;min-width:0}.hero h1{font-size:clamp(22px,4.5vw,84px);font-size:clamp(20px,12.5cqi,84px);letter-spacing:-.055em;white-space:nowrap}
     .hero-copy>p:not(.kicker){max-width:510px;font-size:16px;margin:20px 0 28px}
     .hero-actions{display:flex;gap:12px;flex-wrap:wrap}
     .button{min-height:48px;gap:18px}
@@ -76,8 +76,8 @@ const quote = (p: {sku:string;name:string}) => `${whatsapp}?text=${encodeURIComp
     .product-category{color:#806638}
     .chip{border-radius:3px}
     .custom{background:#F0EBE1}
-    @media(max-width:1000px){.hero{min-height:360px}.hero-copy{padding:44px 7%}.hero h1{font-size:clamp(50px,7vw,78px)}.header nav{gap:22px}.hero-emblem{padding-right:5%}}
-    @media(max-width:700px){.header{min-height:0;padding:8px 5% 14px;gap:8px}.brand img{width:134px;max-height:76px}.header nav{gap:20px;font-size:12px}.header-cta{padding:10px 14px}.hero{grid-template-columns:1fr;min-height:0}.hero-emblem{display:none}.hero-copy{padding:48px 6% 54px}.hero h1{font-size:clamp(44px,11vw,70px)}.hero-copy>p:not(.kicker){font-size:14px}.hero-actions{gap:8px}.hero-actions .button{padding:13px 15px;font-size:12px}.catalog{padding-top:40px}.section-head{gap:12px}}
+    @media(max-width:1000px){.hero{min-height:360px}.hero-copy{padding:44px 7%}.header nav{gap:22px}.hero-emblem{padding-right:5%}}
+    @media(max-width:700px){.header{min-height:0;padding:8px 5% 14px;gap:8px}.brand img{width:134px;max-height:76px}.header nav{gap:20px;font-size:12px}.header-cta{padding:10px 14px}.hero{grid-template-columns:1fr;min-height:0}.hero-emblem{display:none}.hero-copy{padding:48px 6% 54px}.hero-copy>p:not(.kicker){font-size:14px}.hero-actions{gap:8px}.hero-actions .button{padding:13px 15px;font-size:12px}.catalog{padding-top:40px}.section-head{gap:12px}}
     @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.product{transition:none}}
   </style>
 </body>
