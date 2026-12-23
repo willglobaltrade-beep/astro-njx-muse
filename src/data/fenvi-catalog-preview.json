@@ -6,89 +6,9 @@
     "image": "/fenvi-assets/zoo-bounce-house.webp"
   },
   {
-    "sku": "FENVI-BC-0001",
-    "name": "Inflatable Bounce House",
-    "category": "bounce-houses"
-  },
-  {
-    "sku": "FENVI-BC-0002",
-    "name": "Inflatable Bounce House",
-    "category": "bounce-houses"
-  },
-  {
-    "sku": "FENVI-BC-0003",
-    "name": "Inflatable Bounce House",
-    "category": "bounce-houses"
-  },
-  {
-    "sku": "FENVI-BC-0004",
-    "name": "Inflatable Bounce House",
-    "category": "bounce-houses"
-  },
-  {
-    "sku": "FENVI-BC-0005",
-    "name": "Inflatable Bounce House",
-    "category": "bounce-houses"
-  },
-  {
-    "sku": "FENVI-BC-0006",
-    "name": "Space Inflatable Bounce House",
-    "category": "bounce-houses"
-  },
-  {
-    "sku": "FENVI-BC-0007",
-    "name": "Inflatable Bounce House",
-    "category": "bounce-houses"
-  },
-  {
-    "sku": "FENVI-BC-0008",
-    "name": "Inflatable Bounce House",
-    "category": "bounce-houses"
-  },
-  {
-    "sku": "FENVI-BH-0001",
-    "name": "Inflatable Bubble House",
-    "category": "bubble-houses"
-  },
-  {
-    "sku": "FENVI-BH-0002",
-    "name": "Inflatable Bubble House",
-    "category": "bubble-houses"
-  },
-  {
-    "sku": "FENVI-BH-0003",
-    "name": "Inflatable Bubble House",
-    "category": "bubble-houses"
-  },
-  {
-    "sku": "FENVI-BH-0004",
-    "name": "Inflatable Bubble House",
-    "category": "bubble-houses"
-  },
-  {
-    "sku": "FENVI-BH-0005",
-    "name": "Inflatable Bubble House",
-    "category": "bubble-houses"
-  },
-  {
-    "sku": "FENVI-BH-0006",
-    "name": "Inflatable Bubble House",
-    "category": "bubble-houses"
-  },
-  {
-    "sku": "FENVI-BH-0007",
-    "name": "Inflatable Bubble House",
-    "category": "bubble-houses"
-  },
-  {
-    "sku": "FENVI-BH-0008",
-    "name": "Inflatable Bubble House",
-    "category": "bubble-houses"
-  },
-  {
-    "sku": "FENVI-BH-0009",
-    "name": "Inflatable Bubble House",
-    "category": "bubble-houses"
+    "sku": "FENVI-WC-0001",
+    "name": "White Wedding Bounce House with Slide and Ball Pit",
+    "category": "wedding-castles"
   },
   {
     "sku": "FENVI-CS-0002",
@@ -96,9 +16,89 @@
     "category": "combo-inflatables"
   },
   {
+    "sku": "FENVI-WS-0001",
+    "name": "Inflatable Water Slide with Double Slide and Splash Pool",
+    "category": "water-slides"
+  },
+  {
+    "sku": "FENVI-BH-0001",
+    "name": "Inflatable Bubble House",
+    "category": "bubble-houses"
+  },
+  {
+    "sku": "FENVI-BC-0001",
+    "name": "Inflatable Bounce House",
+    "category": "bounce-houses"
+  },
+  {
+    "sku": "FENVI-OC-0001",
+    "name": "Inflatable Obstacle Course with Slide",
+    "category": "obstacle-courses"
+  },
+  {
+    "sku": "FENVI-SG-0001",
+    "name": "Inflatable Climbing Game",
+    "category": "sports-inflatables"
+  },
+  {
+    "sku": "FENVI-IP-0001",
+    "name": "Inflatable Playground with Slide",
+    "category": "inflatable-parks"
+  },
+  {
+    "sku": "FENVI-AI-0001",
+    "name": "Inflatable Outdoor Movie Screen",
+    "category": "event-inflatables"
+  },
+  {
+    "sku": "FENVI-WC-0002",
+    "name": "White Wedding Bounce House with Slide and Ball Pit",
+    "category": "wedding-castles"
+  },
+  {
     "sku": "FENVI-CS-0003",
     "name": "Inflatable Bounce House Combo with Slide",
     "category": "combo-inflatables"
+  },
+  {
+    "sku": "FENVI-WS-0002",
+    "name": "Dinosaur Inflatable Water Slide",
+    "category": "water-slides"
+  },
+  {
+    "sku": "FENVI-BH-0002",
+    "name": "Inflatable Bubble House",
+    "category": "bubble-houses"
+  },
+  {
+    "sku": "FENVI-BC-0002",
+    "name": "Inflatable Bounce House",
+    "category": "bounce-houses"
+  },
+  {
+    "sku": "FENVI-OC-0002",
+    "name": "Inflatable Obstacle Course",
+    "category": "obstacle-courses"
+  },
+  {
+    "sku": "FENVI-SG-0002",
+    "name": "Inflatable Soccer Dart Board",
+    "category": "sports-inflatables"
+  },
+  {
+    "sku": "FENVI-IP-0002",
+    "name": "Inflatable Playground",
+    "category": "inflatable-parks"
+  },
+  {
+    "sku": "FENVI-AI-0002",
+    "name": "Inflatable Party Tent",
+    "category": "event-inflatables"
+  },
+  {
+    "sku": "FENVI-WC-0003",
+    "name": "White Wedding Bounce House",
+    "category": "wedding-castles"
   },
   {
     "sku": "FENVI-CS-0004",
@@ -106,9 +106,79 @@
     "category": "combo-inflatables"
   },
   {
+    "sku": "FENVI-WS-0003",
+    "name": "Inflatable Water Slide",
+    "category": "water-slides"
+  },
+  {
+    "sku": "FENVI-BH-0003",
+    "name": "Inflatable Bubble House",
+    "category": "bubble-houses"
+  },
+  {
+    "sku": "FENVI-BC-0003",
+    "name": "Inflatable Bounce House",
+    "category": "bounce-houses"
+  },
+  {
+    "sku": "FENVI-OC-0003",
+    "name": "Inflatable Obstacle Course with Double Slide and Ball Pit",
+    "category": "obstacle-courses"
+  },
+  {
+    "sku": "FENVI-SG-0003",
+    "name": "Inflatable Soccer Dart Board",
+    "category": "sports-inflatables"
+  },
+  {
+    "sku": "FENVI-AI-0003",
+    "name": "Inflatable Duck Decoration",
+    "category": "event-inflatables"
+  },
+  {
+    "sku": "FENVI-WC-0004",
+    "name": "Heart Design Wedding Bounce House",
+    "category": "wedding-castles"
+  },
+  {
     "sku": "FENVI-CS-0005",
     "name": "Inflatable Bounce House Combo with Slide",
     "category": "combo-inflatables"
+  },
+  {
+    "sku": "FENVI-WS-0004",
+    "name": "Dinosaur Inflatable Water Slide with Splash Pool",
+    "category": "water-slides"
+  },
+  {
+    "sku": "FENVI-BH-0004",
+    "name": "Inflatable Bubble House",
+    "category": "bubble-houses"
+  },
+  {
+    "sku": "FENVI-BC-0004",
+    "name": "Inflatable Bounce House",
+    "category": "bounce-houses"
+  },
+  {
+    "sku": "FENVI-OC-0004",
+    "name": "Inflatable Obstacle Course with Slide",
+    "category": "obstacle-courses"
+  },
+  {
+    "sku": "FENVI-SG-0004",
+    "name": "Inflatable Bumper Ball",
+    "category": "sports-inflatables"
+  },
+  {
+    "sku": "FENVI-AI-0004",
+    "name": "Inflatable Outdoor Movie Screen",
+    "category": "event-inflatables"
+  },
+  {
+    "sku": "FENVI-WC-0005",
+    "name": "White Wedding Bounce House with Slide and Ball Pit",
+    "category": "wedding-castles"
   },
   {
     "sku": "FENVI-CS-0007",
@@ -116,9 +186,69 @@
     "category": "combo-inflatables"
   },
   {
+    "sku": "FENVI-WS-0005",
+    "name": "Cat Inflatable Water Slide with Splash Pool",
+    "category": "water-slides"
+  },
+  {
+    "sku": "FENVI-BH-0005",
+    "name": "Inflatable Bubble House",
+    "category": "bubble-houses"
+  },
+  {
+    "sku": "FENVI-BC-0005",
+    "name": "Inflatable Bounce House",
+    "category": "bounce-houses"
+  },
+  {
+    "sku": "FENVI-OC-0005",
+    "name": "Inflatable Obstacle Course with Double Slide and Ball Pit",
+    "category": "obstacle-courses"
+  },
+  {
+    "sku": "FENVI-AI-0005",
+    "name": "Inflatable Event Arch",
+    "category": "event-inflatables"
+  },
+  {
+    "sku": "FENVI-WC-0006",
+    "name": "White Wedding Bounce House with Slide and Ball Pit",
+    "category": "wedding-castles"
+  },
+  {
     "sku": "FENVI-CS-0008",
     "name": "Monster Inflatable Bounce House Combo with Slide",
     "category": "combo-inflatables"
+  },
+  {
+    "sku": "FENVI-WS-0006",
+    "name": "Flamingo Inflatable Water Slide with Splash Pool",
+    "category": "water-slides"
+  },
+  {
+    "sku": "FENVI-BH-0006",
+    "name": "Inflatable Bubble House",
+    "category": "bubble-houses"
+  },
+  {
+    "sku": "FENVI-BC-0006",
+    "name": "Space Inflatable Bounce House",
+    "category": "bounce-houses"
+  },
+  {
+    "sku": "FENVI-OC-0006",
+    "name": "Inflatable Obstacle Course with Slide",
+    "category": "obstacle-courses"
+  },
+  {
+    "sku": "FENVI-AI-0006",
+    "name": "Inflatable Party Tent",
+    "category": "event-inflatables"
+  },
+  {
+    "sku": "FENVI-WC-0007",
+    "name": "White Wedding Bounce House",
+    "category": "wedding-castles"
   },
   {
     "sku": "FENVI-CS-0009",
@@ -126,9 +256,54 @@
     "category": "combo-inflatables"
   },
   {
+    "sku": "FENVI-WS-0007",
+    "name": "Inflatable Water Slide with Double Slide",
+    "category": "water-slides"
+  },
+  {
+    "sku": "FENVI-BH-0007",
+    "name": "Inflatable Bubble House",
+    "category": "bubble-houses"
+  },
+  {
+    "sku": "FENVI-BC-0007",
+    "name": "Inflatable Bounce House",
+    "category": "bounce-houses"
+  },
+  {
+    "sku": "FENVI-AI-0007",
+    "name": "Inflatable Cash Grab Booth",
+    "category": "event-inflatables"
+  },
+  {
+    "sku": "FENVI-WC-0008",
+    "name": "White Wedding Bounce House with Slide",
+    "category": "wedding-castles"
+  },
+  {
     "sku": "FENVI-CS-0010",
     "name": "Monster Inflatable Bounce House Combo with Slide",
     "category": "combo-inflatables"
+  },
+  {
+    "sku": "FENVI-WS-0008",
+    "name": "Rainbow Inflatable Water Slide with Splash Pool",
+    "category": "water-slides"
+  },
+  {
+    "sku": "FENVI-BH-0008",
+    "name": "Inflatable Bubble House",
+    "category": "bubble-houses"
+  },
+  {
+    "sku": "FENVI-BC-0008",
+    "name": "Inflatable Bounce House",
+    "category": "bounce-houses"
+  },
+  {
+    "sku": "FENVI-WC-0009",
+    "name": "White Wedding Bounce House with Slide",
+    "category": "wedding-castles"
   },
   {
     "sku": "FENVI-CS-0011",
@@ -136,9 +311,34 @@
     "category": "combo-inflatables"
   },
   {
+    "sku": "FENVI-WS-0009",
+    "name": "Inflatable Water Slide with Splash Pool",
+    "category": "water-slides"
+  },
+  {
+    "sku": "FENVI-BH-0009",
+    "name": "Inflatable Bubble House",
+    "category": "bubble-houses"
+  },
+  {
+    "sku": "FENVI-WC-0010",
+    "name": "White Wedding Bounce House",
+    "category": "wedding-castles"
+  },
+  {
     "sku": "FENVI-CS-0012",
     "name": "Inflatable Bounce House Combo with Slide",
     "category": "combo-inflatables"
+  },
+  {
+    "sku": "FENVI-WS-0010",
+    "name": "Inflatable Water Slide",
+    "category": "water-slides"
+  },
+  {
+    "sku": "FENVI-WC-0011",
+    "name": "White Wedding Bounce House with Slide and Ball Pit",
+    "category": "wedding-castles"
   },
   {
     "sku": "FENVI-CS-0013",
@@ -146,9 +346,29 @@
     "category": "combo-inflatables"
   },
   {
+    "sku": "FENVI-WS-0011",
+    "name": "Inflatable Water Slide with Splash Pool",
+    "category": "water-slides"
+  },
+  {
+    "sku": "FENVI-WC-0012",
+    "name": "White Wedding Bounce House",
+    "category": "wedding-castles"
+  },
+  {
     "sku": "FENVI-CS-0014",
     "name": "Unicorn Inflatable Bounce House Combo with Slide and Ball Pit",
     "category": "combo-inflatables"
+  },
+  {
+    "sku": "FENVI-WS-0012",
+    "name": "Inflatable Water Slide with Ball Pit and Splash Pool",
+    "category": "water-slides"
+  },
+  {
+    "sku": "FENVI-WC-0013",
+    "name": "White Wedding Bounce House",
+    "category": "wedding-castles"
   },
   {
     "sku": "FENVI-CS-0015",
@@ -156,9 +376,29 @@
     "category": "combo-inflatables"
   },
   {
+    "sku": "FENVI-WS-0013",
+    "name": "Shark Inflatable Water Slide with Double Slide and Splash Pool",
+    "category": "water-slides"
+  },
+  {
+    "sku": "FENVI-WC-0014",
+    "name": "White Wedding Bounce House",
+    "category": "wedding-castles"
+  },
+  {
     "sku": "FENVI-CS-0016",
     "name": "Shark Inflatable Bounce House Combo with Slide and Ball Pit",
     "category": "combo-inflatables"
+  },
+  {
+    "sku": "FENVI-WS-0014",
+    "name": "Inflatable Water Slide with Splash Pool",
+    "category": "water-slides"
+  },
+  {
+    "sku": "FENVI-WC-0015",
+    "name": "White Wedding Bounce House with Slide",
+    "category": "wedding-castles"
   },
   {
     "sku": "FENVI-CS-0017",
@@ -166,9 +406,29 @@
     "category": "combo-inflatables"
   },
   {
+    "sku": "FENVI-WS-0015",
+    "name": "Dinosaur Inflatable Water Slide with Splash Pool",
+    "category": "water-slides"
+  },
+  {
+    "sku": "FENVI-WC-0016",
+    "name": "White Wedding Bounce House",
+    "category": "wedding-castles"
+  },
+  {
     "sku": "FENVI-CS-0018",
     "name": "Inflatable Bounce House Combo with Slide and Ball Pit",
     "category": "combo-inflatables"
+  },
+  {
+    "sku": "FENVI-WS-0016",
+    "name": "Rocket Inflatable Water Slide with Splash Pool",
+    "category": "water-slides"
+  },
+  {
+    "sku": "FENVI-WC-0017",
+    "name": "White Wedding Bounce House",
+    "category": "wedding-castles"
   },
   {
     "sku": "FENVI-CS-0019",
@@ -176,9 +436,29 @@
     "category": "combo-inflatables"
   },
   {
+    "sku": "FENVI-WS-0017",
+    "name": "Flamingo Inflatable Water Slide",
+    "category": "water-slides"
+  },
+  {
+    "sku": "FENVI-WC-0018",
+    "name": "White Wedding Bounce House",
+    "category": "wedding-castles"
+  },
+  {
     "sku": "FENVI-CS-0020",
     "name": "Inflatable Bounce House Combo with Slide",
     "category": "combo-inflatables"
+  },
+  {
+    "sku": "FENVI-WS-0018",
+    "name": "Inflatable Water Slide",
+    "category": "water-slides"
+  },
+  {
+    "sku": "FENVI-WC-0019",
+    "name": "White Wedding Bounce House",
+    "category": "wedding-castles"
   },
   {
     "sku": "FENVI-CS-0021",
@@ -186,9 +466,29 @@
     "category": "combo-inflatables"
   },
   {
+    "sku": "FENVI-WS-0019",
+    "name": "Jungle Inflatable Water Slide with Ball Pit",
+    "category": "water-slides"
+  },
+  {
+    "sku": "FENVI-WC-0020",
+    "name": "White Wedding Bounce House",
+    "category": "wedding-castles"
+  },
+  {
     "sku": "FENVI-CS-0022",
     "name": "Inflatable Bounce House Combo with Slide",
     "category": "combo-inflatables"
+  },
+  {
+    "sku": "FENVI-WS-0020",
+    "name": "Rocket Inflatable Water Slide",
+    "category": "water-slides"
+  },
+  {
+    "sku": "FENVI-WC-0021",
+    "name": "Party Wedding Bounce House with Slide",
+    "category": "wedding-castles"
   },
   {
     "sku": "FENVI-CS-0023",
@@ -196,9 +496,29 @@
     "category": "combo-inflatables"
   },
   {
+    "sku": "FENVI-WS-0021",
+    "name": "Elephant Inflatable Water Slide with Splash Pool",
+    "category": "water-slides"
+  },
+  {
+    "sku": "FENVI-WC-0022",
+    "name": "White Wedding Bounce House with Ball Pit",
+    "category": "wedding-castles"
+  },
+  {
     "sku": "FENVI-CS-0024",
     "name": "Unicorn Inflatable Bounce House Combo with Slide and Ball Pit",
     "category": "combo-inflatables"
+  },
+  {
+    "sku": "FENVI-WS-0022",
+    "name": "Inflatable Water Slide with Splash Pool",
+    "category": "water-slides"
+  },
+  {
+    "sku": "FENVI-WC-0023",
+    "name": "White Wedding Bounce House with Ball Pit",
+    "category": "wedding-castles"
   },
   {
     "sku": "FENVI-CS-0025",
@@ -206,9 +526,29 @@
     "category": "combo-inflatables"
   },
   {
+    "sku": "FENVI-WS-0023",
+    "name": "Rainbow Inflatable Water Slide with Splash Pool",
+    "category": "water-slides"
+  },
+  {
+    "sku": "FENVI-WC-0024",
+    "name": "White Wedding Bounce House",
+    "category": "wedding-castles"
+  },
+  {
     "sku": "FENVI-CS-0026",
     "name": "Monster Inflatable Bounce House Combo with Slide",
     "category": "combo-inflatables"
+  },
+  {
+    "sku": "FENVI-WS-0024",
+    "name": "Rainbow Inflatable Water Slide with Ball Pit",
+    "category": "water-slides"
+  },
+  {
+    "sku": "FENVI-WC-0025",
+    "name": "White Wedding Bounce House with Slide and Ball Pit",
+    "category": "wedding-castles"
   },
   {
     "sku": "FENVI-CS-0027",
@@ -216,9 +556,29 @@
     "category": "combo-inflatables"
   },
   {
+    "sku": "FENVI-WS-0025",
+    "name": "Inflatable Water Slide",
+    "category": "water-slides"
+  },
+  {
+    "sku": "FENVI-WC-0026",
+    "name": "White Wedding Bounce House",
+    "category": "wedding-castles"
+  },
+  {
     "sku": "FENVI-CS-0028",
     "name": "Inflatable Bounce House Combo with Slide",
     "category": "combo-inflatables"
+  },
+  {
+    "sku": "FENVI-WS-0026",
+    "name": "Inflatable Water Slide with Splash Pool",
+    "category": "water-slides"
+  },
+  {
+    "sku": "FENVI-WC-0027",
+    "name": "White Wedding Bounce House with Ball Pit",
+    "category": "wedding-castles"
   },
   {
     "sku": "FENVI-CS-0029",
@@ -226,9 +586,29 @@
     "category": "combo-inflatables"
   },
   {
+    "sku": "FENVI-WS-0027",
+    "name": "Inflatable Water Slide",
+    "category": "water-slides"
+  },
+  {
+    "sku": "FENVI-WC-0028",
+    "name": "White Wedding Bounce House with Slide and Ball Pit",
+    "category": "wedding-castles"
+  },
+  {
     "sku": "FENVI-CS-0030",
     "name": "Inflatable Bounce House Combo with Slide and Ball Pit",
     "category": "combo-inflatables"
+  },
+  {
+    "sku": "FENVI-WS-0028",
+    "name": "Inflatable Water Slide with Ball Pit",
+    "category": "water-slides"
+  },
+  {
+    "sku": "FENVI-WC-0029",
+    "name": "White Wedding Bounce House with Slide and Ball Pit",
+    "category": "wedding-castles"
   },
   {
     "sku": "FENVI-CS-0031",
@@ -236,9 +616,29 @@
     "category": "combo-inflatables"
   },
   {
+    "sku": "FENVI-WS-0029",
+    "name": "Inflatable Water Slide",
+    "category": "water-slides"
+  },
+  {
+    "sku": "FENVI-WC-0030",
+    "name": "White Wedding Bounce House",
+    "category": "wedding-castles"
+  },
+  {
     "sku": "FENVI-CS-0032",
     "name": "Inflatable Bounce House Combo with Slide",
     "category": "combo-inflatables"
+  },
+  {
+    "sku": "FENVI-WS-0030",
+    "name": "Pink Inflatable Water Slide with Splash Pool",
+    "category": "water-slides"
+  },
+  {
+    "sku": "FENVI-WC-0031",
+    "name": "White Wedding Bounce House with Ball Pit",
+    "category": "wedding-castles"
   },
   {
     "sku": "FENVI-CS-0033",
@@ -246,9 +646,19 @@
     "category": "combo-inflatables"
   },
   {
+    "sku": "FENVI-WS-0031",
+    "name": "Squirrel Inflatable Water Slide",
+    "category": "water-slides"
+  },
+  {
     "sku": "FENVI-CS-0034",
     "name": "Colorful Inflatable Bounce House Combo with Slide",
     "category": "combo-inflatables"
+  },
+  {
+    "sku": "FENVI-WS-0032",
+    "name": "Pink Inflatable Water Slide with Ball Pit and Splash Pool",
+    "category": "water-slides"
   },
   {
     "sku": "FENVI-CS-0035",
@@ -256,14 +666,29 @@
     "category": "combo-inflatables"
   },
   {
+    "sku": "FENVI-WS-0033",
+    "name": "Inflatable Water Slide with Ball Pit and Splash Pool",
+    "category": "water-slides"
+  },
+  {
     "sku": "FENVI-CS-0036",
     "name": "Construction Truck Inflatable Bounce House Combo with Slide",
     "category": "combo-inflatables"
   },
   {
+    "sku": "FENVI-WS-0034",
+    "name": "Inflatable Water Slide with Double Slide",
+    "category": "water-slides"
+  },
+  {
     "sku": "FENVI-CS-0037",
     "name": "Halloween Inflatable Bounce House Combo with Slide",
     "category": "combo-inflatables"
+  },
+  {
+    "sku": "FENVI-WS-0035",
+    "name": "Inflatable Water Slide",
+    "category": "water-slides"
   },
   {
     "sku": "FENVI-CS-0038",
@@ -394,430 +819,5 @@
     "sku": "FENVI-CS-0064",
     "name": "Inflatable Bounce House Combo with Slide and Ball Pit",
     "category": "combo-inflatables"
-  },
-  {
-    "sku": "FENVI-AI-0001",
-    "name": "Inflatable Outdoor Movie Screen",
-    "category": "event-inflatables"
-  },
-  {
-    "sku": "FENVI-AI-0002",
-    "name": "Inflatable Party Tent",
-    "category": "event-inflatables"
-  },
-  {
-    "sku": "FENVI-AI-0003",
-    "name": "Inflatable Duck Decoration",
-    "category": "event-inflatables"
-  },
-  {
-    "sku": "FENVI-AI-0004",
-    "name": "Inflatable Outdoor Movie Screen",
-    "category": "event-inflatables"
-  },
-  {
-    "sku": "FENVI-AI-0005",
-    "name": "Inflatable Event Arch",
-    "category": "event-inflatables"
-  },
-  {
-    "sku": "FENVI-AI-0006",
-    "name": "Inflatable Party Tent",
-    "category": "event-inflatables"
-  },
-  {
-    "sku": "FENVI-AI-0007",
-    "name": "Inflatable Cash Grab Booth",
-    "category": "event-inflatables"
-  },
-  {
-    "sku": "FENVI-IP-0001",
-    "name": "Inflatable Playground with Slide",
-    "category": "inflatable-parks"
-  },
-  {
-    "sku": "FENVI-IP-0002",
-    "name": "Inflatable Playground",
-    "category": "inflatable-parks"
-  },
-  {
-    "sku": "FENVI-OC-0001",
-    "name": "Inflatable Obstacle Course with Slide",
-    "category": "obstacle-courses"
-  },
-  {
-    "sku": "FENVI-OC-0002",
-    "name": "Inflatable Obstacle Course",
-    "category": "obstacle-courses"
-  },
-  {
-    "sku": "FENVI-OC-0003",
-    "name": "Inflatable Obstacle Course with Double Slide and Ball Pit",
-    "category": "obstacle-courses"
-  },
-  {
-    "sku": "FENVI-OC-0004",
-    "name": "Inflatable Obstacle Course with Slide",
-    "category": "obstacle-courses"
-  },
-  {
-    "sku": "FENVI-OC-0005",
-    "name": "Inflatable Obstacle Course with Double Slide and Ball Pit",
-    "category": "obstacle-courses"
-  },
-  {
-    "sku": "FENVI-OC-0006",
-    "name": "Inflatable Obstacle Course with Slide",
-    "category": "obstacle-courses"
-  },
-  {
-    "sku": "FENVI-SG-0001",
-    "name": "Inflatable Climbing Game",
-    "category": "sports-inflatables"
-  },
-  {
-    "sku": "FENVI-SG-0002",
-    "name": "Inflatable Soccer Dart Board",
-    "category": "sports-inflatables"
-  },
-  {
-    "sku": "FENVI-SG-0003",
-    "name": "Inflatable Soccer Dart Board",
-    "category": "sports-inflatables"
-  },
-  {
-    "sku": "FENVI-SG-0004",
-    "name": "Inflatable Bumper Ball",
-    "category": "sports-inflatables"
-  },
-  {
-    "sku": "FENVI-WS-0001",
-    "name": "Inflatable Water Slide with Double Slide and Splash Pool",
-    "category": "water-slides"
-  },
-  {
-    "sku": "FENVI-WS-0002",
-    "name": "Dinosaur Inflatable Water Slide",
-    "category": "water-slides"
-  },
-  {
-    "sku": "FENVI-WS-0003",
-    "name": "Inflatable Water Slide",
-    "category": "water-slides"
-  },
-  {
-    "sku": "FENVI-WS-0004",
-    "name": "Dinosaur Inflatable Water Slide with Splash Pool",
-    "category": "water-slides"
-  },
-  {
-    "sku": "FENVI-WS-0005",
-    "name": "Cat Inflatable Water Slide with Splash Pool",
-    "category": "water-slides"
-  },
-  {
-    "sku": "FENVI-WS-0006",
-    "name": "Flamingo Inflatable Water Slide with Splash Pool",
-    "category": "water-slides"
-  },
-  {
-    "sku": "FENVI-WS-0007",
-    "name": "Inflatable Water Slide with Double Slide",
-    "category": "water-slides"
-  },
-  {
-    "sku": "FENVI-WS-0008",
-    "name": "Rainbow Inflatable Water Slide with Splash Pool",
-    "category": "water-slides"
-  },
-  {
-    "sku": "FENVI-WS-0009",
-    "name": "Inflatable Water Slide with Splash Pool",
-    "category": "water-slides"
-  },
-  {
-    "sku": "FENVI-WS-0010",
-    "name": "Inflatable Water Slide",
-    "category": "water-slides"
-  },
-  {
-    "sku": "FENVI-WS-0011",
-    "name": "Inflatable Water Slide with Splash Pool",
-    "category": "water-slides"
-  },
-  {
-    "sku": "FENVI-WS-0012",
-    "name": "Inflatable Water Slide with Ball Pit and Splash Pool",
-    "category": "water-slides"
-  },
-  {
-    "sku": "FENVI-WS-0013",
-    "name": "Shark Inflatable Water Slide with Double Slide and Splash Pool",
-    "category": "water-slides"
-  },
-  {
-    "sku": "FENVI-WS-0014",
-    "name": "Inflatable Water Slide with Splash Pool",
-    "category": "water-slides"
-  },
-  {
-    "sku": "FENVI-WS-0015",
-    "name": "Dinosaur Inflatable Water Slide with Splash Pool",
-    "category": "water-slides"
-  },
-  {
-    "sku": "FENVI-WS-0016",
-    "name": "Rocket Inflatable Water Slide with Splash Pool",
-    "category": "water-slides"
-  },
-  {
-    "sku": "FENVI-WS-0017",
-    "name": "Flamingo Inflatable Water Slide",
-    "category": "water-slides"
-  },
-  {
-    "sku": "FENVI-WS-0018",
-    "name": "Inflatable Water Slide",
-    "category": "water-slides"
-  },
-  {
-    "sku": "FENVI-WS-0019",
-    "name": "Jungle Inflatable Water Slide with Ball Pit",
-    "category": "water-slides"
-  },
-  {
-    "sku": "FENVI-WS-0020",
-    "name": "Rocket Inflatable Water Slide",
-    "category": "water-slides"
-  },
-  {
-    "sku": "FENVI-WS-0021",
-    "name": "Elephant Inflatable Water Slide with Splash Pool",
-    "category": "water-slides"
-  },
-  {
-    "sku": "FENVI-WS-0022",
-    "name": "Inflatable Water Slide with Splash Pool",
-    "category": "water-slides"
-  },
-  {
-    "sku": "FENVI-WS-0023",
-    "name": "Rainbow Inflatable Water Slide with Splash Pool",
-    "category": "water-slides"
-  },
-  {
-    "sku": "FENVI-WS-0024",
-    "name": "Rainbow Inflatable Water Slide with Ball Pit",
-    "category": "water-slides"
-  },
-  {
-    "sku": "FENVI-WS-0025",
-    "name": "Inflatable Water Slide",
-    "category": "water-slides"
-  },
-  {
-    "sku": "FENVI-WS-0026",
-    "name": "Inflatable Water Slide with Splash Pool",
-    "category": "water-slides"
-  },
-  {
-    "sku": "FENVI-WS-0027",
-    "name": "Inflatable Water Slide",
-    "category": "water-slides"
-  },
-  {
-    "sku": "FENVI-WS-0028",
-    "name": "Inflatable Water Slide with Ball Pit",
-    "category": "water-slides"
-  },
-  {
-    "sku": "FENVI-WS-0029",
-    "name": "Inflatable Water Slide",
-    "category": "water-slides"
-  },
-  {
-    "sku": "FENVI-WS-0030",
-    "name": "Pink Inflatable Water Slide with Splash Pool",
-    "category": "water-slides"
-  },
-  {
-    "sku": "FENVI-WS-0031",
-    "name": "Squirrel Inflatable Water Slide",
-    "category": "water-slides"
-  },
-  {
-    "sku": "FENVI-WS-0032",
-    "name": "Pink Inflatable Water Slide with Ball Pit and Splash Pool",
-    "category": "water-slides"
-  },
-  {
-    "sku": "FENVI-WS-0033",
-    "name": "Inflatable Water Slide with Ball Pit and Splash Pool",
-    "category": "water-slides"
-  },
-  {
-    "sku": "FENVI-WS-0034",
-    "name": "Inflatable Water Slide with Double Slide",
-    "category": "water-slides"
-  },
-  {
-    "sku": "FENVI-WS-0035",
-    "name": "Inflatable Water Slide",
-    "category": "water-slides"
-  },
-  {
-    "sku": "FENVI-WC-0001",
-    "name": "White Wedding Bounce House with Slide and Ball Pit",
-    "category": "wedding-castles"
-  },
-  {
-    "sku": "FENVI-WC-0002",
-    "name": "White Wedding Bounce House with Slide and Ball Pit",
-    "category": "wedding-castles"
-  },
-  {
-    "sku": "FENVI-WC-0003",
-    "name": "White Wedding Bounce House",
-    "category": "wedding-castles"
-  },
-  {
-    "sku": "FENVI-WC-0004",
-    "name": "Heart Design Wedding Bounce House",
-    "category": "wedding-castles"
-  },
-  {
-    "sku": "FENVI-WC-0005",
-    "name": "White Wedding Bounce House with Slide and Ball Pit",
-    "category": "wedding-castles"
-  },
-  {
-    "sku": "FENVI-WC-0006",
-    "name": "White Wedding Bounce House with Slide and Ball Pit",
-    "category": "wedding-castles"
-  },
-  {
-    "sku": "FENVI-WC-0007",
-    "name": "White Wedding Bounce House",
-    "category": "wedding-castles"
-  },
-  {
-    "sku": "FENVI-WC-0008",
-    "name": "White Wedding Bounce House with Slide",
-    "category": "wedding-castles"
-  },
-  {
-    "sku": "FENVI-WC-0009",
-    "name": "White Wedding Bounce House with Slide",
-    "category": "wedding-castles"
-  },
-  {
-    "sku": "FENVI-WC-0010",
-    "name": "White Wedding Bounce House",
-    "category": "wedding-castles"
-  },
-  {
-    "sku": "FENVI-WC-0011",
-    "name": "White Wedding Bounce House with Slide and Ball Pit",
-    "category": "wedding-castles"
-  },
-  {
-    "sku": "FENVI-WC-0012",
-    "name": "White Wedding Bounce House",
-    "category": "wedding-castles"
-  },
-  {
-    "sku": "FENVI-WC-0013",
-    "name": "White Wedding Bounce House",
-    "category": "wedding-castles"
-  },
-  {
-    "sku": "FENVI-WC-0014",
-    "name": "White Wedding Bounce House",
-    "category": "wedding-castles"
-  },
-  {
-    "sku": "FENVI-WC-0015",
-    "name": "White Wedding Bounce House with Slide",
-    "category": "wedding-castles"
-  },
-  {
-    "sku": "FENVI-WC-0016",
-    "name": "White Wedding Bounce House",
-    "category": "wedding-castles"
-  },
-  {
-    "sku": "FENVI-WC-0017",
-    "name": "White Wedding Bounce House",
-    "category": "wedding-castles"
-  },
-  {
-    "sku": "FENVI-WC-0018",
-    "name": "White Wedding Bounce House",
-    "category": "wedding-castles"
-  },
-  {
-    "sku": "FENVI-WC-0019",
-    "name": "White Wedding Bounce House",
-    "category": "wedding-castles"
-  },
-  {
-    "sku": "FENVI-WC-0020",
-    "name": "White Wedding Bounce House",
-    "category": "wedding-castles"
-  },
-  {
-    "sku": "FENVI-WC-0021",
-    "name": "Party Wedding Bounce House with Slide",
-    "category": "wedding-castles"
-  },
-  {
-    "sku": "FENVI-WC-0022",
-    "name": "White Wedding Bounce House with Ball Pit",
-    "category": "wedding-castles"
-  },
-  {
-    "sku": "FENVI-WC-0023",
-    "name": "White Wedding Bounce House with Ball Pit",
-    "category": "wedding-castles"
-  },
-  {
-    "sku": "FENVI-WC-0024",
-    "name": "White Wedding Bounce House",
-    "category": "wedding-castles"
-  },
-  {
-    "sku": "FENVI-WC-0025",
-    "name": "White Wedding Bounce House with Slide and Ball Pit",
-    "category": "wedding-castles"
-  },
-  {
-    "sku": "FENVI-WC-0026",
-    "name": "White Wedding Bounce House",
-    "category": "wedding-castles"
-  },
-  {
-    "sku": "FENVI-WC-0027",
-    "name": "White Wedding Bounce House with Ball Pit",
-    "category": "wedding-castles"
-  },
-  {
-    "sku": "FENVI-WC-0028",
-    "name": "White Wedding Bounce House with Slide and Ball Pit",
-    "category": "wedding-castles"
-  },
-  {
-    "sku": "FENVI-WC-0029",
-    "name": "White Wedding Bounce House with Slide and Ball Pit",
-    "category": "wedding-castles"
-  },
-  {
-    "sku": "FENVI-WC-0030",
-    "name": "White Wedding Bounce House",
-    "category": "wedding-castles"
-  },
-  {
-    "sku": "FENVI-WC-0031",
-    "name": "White Wedding Bounce House with Ball Pit",
-    "category": "wedding-castles"
   }
 ]
