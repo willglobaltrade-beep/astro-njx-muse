@@ -9,7 +9,9 @@
     "shippingWeightKg": 35,
     "sourceId": "1005012488169644",
     "sourceRow": 7,
-    "sourceImageUrl": "https://ae-pic-a1.aliexpress-media.com/kf/Sd752c33ac79d4d90b118673ff22dfb7ag.jpg"
+    "sourceImageUrl": "https://ae-pic-a1.aliexpress-media.com/kf/Sd752c33ac79d4d90b118673ff22dfb7ag.jpg",
+    "size": null,
+    "sizeReference": null
   },
   {
     "sku": "FENVI-CS-0005",
@@ -21,7 +23,12 @@
     "shippingWeightKg": 18,
     "sourceId": "1005012549016973",
     "sourceRow": 3,
-    "sourceImageUrl": "https://ae-pic-a1.aliexpress-media.com/kf/S3d732b74449944b3950122b39d1cde2bR.jpg"
+    "sourceImageUrl": "https://ae-pic-a1.aliexpress-media.com/kf/S3d732b74449944b3950122b39d1cde2bR.jpg",
+    "size": "4 × 2.5 m",
+    "sizeReference": {
+      "source": "listing-title",
+      "original": "4m X 2.5m"
+    }
   },
   {
     "sku": "FENVI-WS-0002",
@@ -33,7 +40,9 @@
     "shippingWeightKg": 22,
     "sourceId": "1005012905959361",
     "sourceRow": 5,
-    "sourceImageUrl": "https://ae-pic-a1.aliexpress-media.com/kf/Sc341951c94044acdb0682a63450796ba1.jpg"
+    "sourceImageUrl": "https://ae-pic-a1.aliexpress-media.com/kf/Sc341951c94044acdb0682a63450796ba1.jpg",
+    "size": null,
+    "sizeReference": null
   },
   {
     "sku": "FENVI-BH-0001",
@@ -45,7 +54,12 @@
     "shippingWeightKg": 30,
     "sourceId": "1005011531980477",
     "sourceRow": 10,
-    "sourceImageUrl": "https://ae-pic-a1.aliexpress-media.com/kf/S9a1a4f53d3cf4e82b5999270dfe7ccd1E.jpg"
+    "sourceImageUrl": "https://ae-pic-a1.aliexpress-media.com/kf/S9a1a4f53d3cf4e82b5999270dfe7ccd1E.jpg",
+    "size": "3 m (listed size)",
+    "sizeReference": {
+      "source": "listing-title",
+      "original": "3M 10FT"
+    }
   },
   {
     "sku": "FENVI-BC-0001",
@@ -57,7 +71,9 @@
     "shippingWeightKg": 21.4,
     "sourceId": "1005011775344832",
     "sourceRow": 25,
-    "sourceImageUrl": "https://ae-pic-a1.aliexpress-media.com/kf/Sa2f1319777794e868e1e3b75ccc1d91f2.jpg"
+    "sourceImageUrl": "https://ae-pic-a1.aliexpress-media.com/kf/Sa2f1319777794e868e1e3b75ccc1d91f2.jpg",
+    "size": null,
+    "sizeReference": null
   },
   {
     "sku": "FENVI-OC-0001",
@@ -69,7 +85,9 @@
     "shippingWeightKg": 150,
     "sourceId": "1005012969924871",
     "sourceRow": 19,
-    "sourceImageUrl": "https://ae-pic-a1.aliexpress-media.com/kf/Sd75d828cb86c45c7a5b840d54094b987f.jpg"
+    "sourceImageUrl": "https://ae-pic-a1.aliexpress-media.com/kf/Sd75d828cb86c45c7a5b840d54094b987f.jpg",
+    "size": null,
+    "sizeReference": null
   },
   {
     "sku": "FENVI-SG-0001",
@@ -81,7 +99,9 @@
     "shippingWeightKg": 320,
     "sourceId": "1005012124292753",
     "sourceRow": 60,
-    "sourceImageUrl": "https://ae-pic-a1.aliexpress-media.com/kf/S895d503e394d4c60bc60fdb8babcc8d9M.jpg"
+    "sourceImageUrl": "https://ae-pic-a1.aliexpress-media.com/kf/S895d503e394d4c60bc60fdb8babcc8d9M.jpg",
+    "size": null,
+    "sizeReference": null
   },
   {
     "sku": "FENVI-IP-0002",
@@ -93,19 +113,9 @@
     "shippingWeightKg": 24,
     "sourceId": "1005012101697801",
     "sourceRow": 79,
-    "sourceImageUrl": "https://ae-pic-a1.aliexpress-media.com/kf/S7e153443439348d0a28fe73c41786ac2d.jpg"
-  },
-  {
-    "sku": "FENVI-AI-0001",
-    "name": "Inflatable Outdoor Movie Screen",
-    "category": "event-inflatables",
-    "image": "/fenvi-assets/products/1005011828140547.webp",
-    "width": 560,
-    "height": 560,
-    "shippingWeightKg": 15,
-    "sourceId": "1005011828140547",
-    "sourceRow": 44,
-    "sourceImageUrl": "https://ae-pic-a1.aliexpress-media.com/kf/Sf07e0ffece2b49bdaf9b8cd018216ba7h.jpg"
+    "sourceImageUrl": "https://ae-pic-a1.aliexpress-media.com/kf/S7e153443439348d0a28fe73c41786ac2d.jpg",
+    "size": null,
+    "sizeReference": null
   },
   {
     "sku": "FENVI-WC-0002",
@@ -117,7 +127,9 @@
     "shippingWeightKg": 25,
     "sourceId": "1005011807272799",
     "sourceRow": 13,
-    "sourceImageUrl": "https://ae-pic-a1.aliexpress-media.com/kf/Sa213a6333d60438591ce7d657a107b73G.jpg"
+    "sourceImageUrl": "https://ae-pic-a1.aliexpress-media.com/kf/Sa213a6333d60438591ce7d657a107b73G.jpg",
+    "size": null,
+    "sizeReference": null
   },
   {
     "sku": "FENVI-CS-0006",
@@ -129,7 +141,9 @@
     "shippingWeightKg": 22,
     "sourceId": "1005010740696056",
     "sourceRow": 4,
-    "sourceImageUrl": "https://ae-pic-a1.aliexpress-media.com/kf/Sbc6605a3cedd477880eced98f3f383d3g.jpg"
+    "sourceImageUrl": "https://ae-pic-a1.aliexpress-media.com/kf/Sbc6605a3cedd477880eced98f3f383d3g.jpg",
+    "size": null,
+    "sizeReference": null
   },
   {
     "sku": "FENVI-WS-0003",
@@ -141,7 +155,9 @@
     "shippingWeightKg": 80,
     "sourceId": "1005012287411781",
     "sourceRow": 9,
-    "sourceImageUrl": "https://ae-pic-a1.aliexpress-media.com/kf/S4a87c32e136e4f5da6655f511698f99bg.jpg"
+    "sourceImageUrl": "https://ae-pic-a1.aliexpress-media.com/kf/S4a87c32e136e4f5da6655f511698f99bg.jpg",
+    "size": null,
+    "sizeReference": null
   },
   {
     "sku": "FENVI-BH-0002",
@@ -153,7 +169,9 @@
     "shippingWeightKg": 29,
     "sourceId": "1005011532012630",
     "sourceRow": 21,
-    "sourceImageUrl": "https://ae-pic-a1.aliexpress-media.com/kf/S2b93ed0db6f64f3c9eeb9e27cd4c5894T.jpg"
+    "sourceImageUrl": "https://ae-pic-a1.aliexpress-media.com/kf/S2b93ed0db6f64f3c9eeb9e27cd4c5894T.jpg",
+    "size": null,
+    "sizeReference": null
   },
   {
     "sku": "FENVI-BC-0002",
@@ -165,7 +183,9 @@
     "shippingWeightKg": 13,
     "sourceId": "1005011810609963",
     "sourceRow": 43,
-    "sourceImageUrl": "https://ae-pic-a1.aliexpress-media.com/kf/Sbfb8b62874a64f609bf2a00b0fb77e30U.jpg"
+    "sourceImageUrl": "https://ae-pic-a1.aliexpress-media.com/kf/Sbfb8b62874a64f609bf2a00b0fb77e30U.jpg",
+    "size": null,
+    "sizeReference": null
   },
   {
     "sku": "FENVI-OC-0002",
@@ -177,7 +197,9 @@
     "shippingWeightKg": 40,
     "sourceId": "1005012105592627",
     "sourceRow": 47,
-    "sourceImageUrl": "https://ae-pic-a1.aliexpress-media.com/kf/Sde37bc7e95684c689e177a2cf6c93866h.jpg"
+    "sourceImageUrl": "https://ae-pic-a1.aliexpress-media.com/kf/Sde37bc7e95684c689e177a2cf6c93866h.jpg",
+    "size": null,
+    "sizeReference": null
   },
   {
     "sku": "FENVI-SG-0002",
@@ -189,7 +211,9 @@
     "shippingWeightKg": 40,
     "sourceId": "1005012077550784",
     "sourceRow": 61,
-    "sourceImageUrl": "https://ae-pic-a1.aliexpress-media.com/kf/Saca9d098a04e4e14a4f8a59cbdd81e72C.jpg"
+    "sourceImageUrl": "https://ae-pic-a1.aliexpress-media.com/kf/Saca9d098a04e4e14a4f8a59cbdd81e72C.jpg",
+    "size": null,
+    "sizeReference": null
   },
   {
     "sku": "FENVI-AI-0002",
@@ -201,7 +225,9 @@
     "shippingWeightKg": 65,
     "sourceId": "1005012116897986",
     "sourceRow": 58,
-    "sourceImageUrl": "https://ae-pic-a1.aliexpress-media.com/kf/Sb2e723d4169e417ca8037704ea8c19fao.jpg"
+    "sourceImageUrl": "https://ae-pic-a1.aliexpress-media.com/kf/Sb2e723d4169e417ca8037704ea8c19fao.jpg",
+    "size": null,
+    "sizeReference": null
   },
   {
     "sku": "FENVI-WC-0004",
@@ -213,7 +239,9 @@
     "shippingWeightKg": 21,
     "sourceId": "1005011646509442",
     "sourceRow": 22,
-    "sourceImageUrl": "https://ae-pic-a1.aliexpress-media.com/kf/S96abb4e9883b48e09d309e07a89c103bL.jpg"
+    "sourceImageUrl": "https://ae-pic-a1.aliexpress-media.com/kf/S96abb4e9883b48e09d309e07a89c103bL.jpg",
+    "size": null,
+    "sizeReference": null
   },
   {
     "sku": "FENVI-CS-0007",
@@ -225,7 +253,9 @@
     "shippingWeightKg": 15,
     "sourceId": "1005011812672076",
     "sourceRow": 6,
-    "sourceImageUrl": "https://ae-pic-a1.aliexpress-media.com/kf/Sf56f1eba6a83451ca84e91dbeadc8406B.jpg"
+    "sourceImageUrl": "https://ae-pic-a1.aliexpress-media.com/kf/Sf56f1eba6a83451ca84e91dbeadc8406B.jpg",
+    "size": null,
+    "sizeReference": null
   },
   {
     "sku": "FENVI-WS-0004",
@@ -237,7 +267,9 @@
     "shippingWeightKg": 21,
     "sourceId": "1005011823993283",
     "sourceRow": 15,
-    "sourceImageUrl": "https://ae-pic-a1.aliexpress-media.com/kf/S1a08ac1571f14c3d9ec33a32de1c7967i.jpg"
+    "sourceImageUrl": "https://ae-pic-a1.aliexpress-media.com/kf/S1a08ac1571f14c3d9ec33a32de1c7967i.jpg",
+    "size": null,
+    "sizeReference": null
   },
   {
     "sku": "FENVI-BH-0003",
@@ -249,7 +281,9 @@
     "shippingWeightKg": 58,
     "sourceId": "1005011843110371",
     "sourceRow": 49,
-    "sourceImageUrl": "https://ae-pic-a1.aliexpress-media.com/kf/Sdd2281155e334feea8cdb449ed8c6a3dt.jpg"
+    "sourceImageUrl": "https://ae-pic-a1.aliexpress-media.com/kf/Sdd2281155e334feea8cdb449ed8c6a3dt.jpg",
+    "size": null,
+    "sizeReference": null
   },
   {
     "sku": "FENVI-BC-0003",
@@ -261,7 +295,9 @@
     "shippingWeightKg": 10,
     "sourceId": "1005011610498107",
     "sourceRow": 88,
-    "sourceImageUrl": "https://ae-pic-a1.aliexpress-media.com/kf/S0d8d49fd40b841e195d29e51585211ab6.jpg"
+    "sourceImageUrl": "https://ae-pic-a1.aliexpress-media.com/kf/S0d8d49fd40b841e195d29e51585211ab6.jpg",
+    "size": null,
+    "sizeReference": null
   },
   {
     "sku": "FENVI-OC-0003",
@@ -273,7 +309,9 @@
     "shippingWeightKg": 40,
     "sourceId": "1005012218914058",
     "sourceRow": 87,
-    "sourceImageUrl": "https://ae-pic-a1.aliexpress-media.com/kf/Sbd0ff406005c43e28d5980794ea75468i.jpg"
+    "sourceImageUrl": "https://ae-pic-a1.aliexpress-media.com/kf/Sbd0ff406005c43e28d5980794ea75468i.jpg",
+    "size": null,
+    "sizeReference": null
   },
   {
     "sku": "FENVI-SG-0003",
@@ -285,7 +323,12 @@
     "shippingWeightKg": 15,
     "sourceId": "1005011873384512",
     "sourceRow": 63,
-    "sourceImageUrl": "https://ae-pic-a1.aliexpress-media.com/kf/S8299624cd7164d0b9d627e43ed7b1ed6Y.jpg"
+    "sourceImageUrl": "https://ae-pic-a1.aliexpress-media.com/kf/S8299624cd7164d0b9d627e43ed7b1ed6Y.jpg",
+    "size": "3 m (height)",
+    "sizeReference": {
+      "source": "listing-title",
+      "original": "3m/10ft Tall"
+    }
   },
   {
     "sku": "FENVI-AI-0003",
@@ -297,7 +340,9 @@
     "shippingWeightKg": 25,
     "sourceId": "1005012292530978",
     "sourceRow": 97,
-    "sourceImageUrl": "https://ae-pic-a1.aliexpress-media.com/kf/Scacf705f197e4ccab261630391f4b091h.jpg"
+    "sourceImageUrl": "https://ae-pic-a1.aliexpress-media.com/kf/Scacf705f197e4ccab261630391f4b091h.jpg",
+    "size": null,
+    "sizeReference": null
   },
   {
     "sku": "FENVI-WC-0005",
@@ -309,7 +354,12 @@
     "shippingWeightKg": 17.01,
     "sourceId": "1005011872020799",
     "sourceRow": 36,
-    "sourceImageUrl": "https://ae-pic-a1.aliexpress-media.com/kf/S19554987b46348dd9489262d2a1c96c7R.jpg"
+    "sourceImageUrl": "https://ae-pic-a1.aliexpress-media.com/kf/S19554987b46348dd9489262d2a1c96c7R.jpg",
+    "size": "≈ 2.74 × 2.74 × 2.13 m",
+    "sizeReference": {
+      "source": "listing-title",
+      "original": "9x9x7FT"
+    }
   },
   {
     "sku": "FENVI-CS-0008",
@@ -321,7 +371,9 @@
     "shippingWeightKg": 18,
     "sourceId": "1005011806231963",
     "sourceRow": 8,
-    "sourceImageUrl": "https://ae-pic-a1.aliexpress-media.com/kf/Se2f442ff547541878d52fc17a821b717j.jpg"
+    "sourceImageUrl": "https://ae-pic-a1.aliexpress-media.com/kf/Se2f442ff547541878d52fc17a821b717j.jpg",
+    "size": null,
+    "sizeReference": null
   },
   {
     "sku": "FENVI-WS-0005",
@@ -333,7 +385,9 @@
     "shippingWeightKg": 26,
     "sourceId": "1005011829675733",
     "sourceRow": 16,
-    "sourceImageUrl": "https://ae-pic-a1.aliexpress-media.com/kf/S9392ffde8322462da5ff8ffd57e6198cs.jpg"
+    "sourceImageUrl": "https://ae-pic-a1.aliexpress-media.com/kf/S9392ffde8322462da5ff8ffd57e6198cs.jpg",
+    "size": null,
+    "sizeReference": null
   },
   {
     "sku": "FENVI-BH-0004",
@@ -345,7 +399,9 @@
     "shippingWeightKg": 50,
     "sourceId": "1005011859602057",
     "sourceRow": 80,
-    "sourceImageUrl": "https://ae-pic-a1.aliexpress-media.com/kf/S0ca0a9ae1fde45119cae5199b2a81c64V.jpg"
+    "sourceImageUrl": "https://ae-pic-a1.aliexpress-media.com/kf/S0ca0a9ae1fde45119cae5199b2a81c64V.jpg",
+    "size": null,
+    "sizeReference": null
   },
   {
     "sku": "FENVI-BC-0004",
@@ -357,7 +413,12 @@
     "shippingWeightKg": 16,
     "sourceId": "1005011543870771",
     "sourceRow": 103,
-    "sourceImageUrl": "https://ae-pic-a1.aliexpress-media.com/kf/S882e8dfd8fe149bcaef64c7c38a0728f5.jpg"
+    "sourceImageUrl": "https://ae-pic-a1.aliexpress-media.com/kf/S882e8dfd8fe149bcaef64c7c38a0728f5.jpg",
+    "size": "2.7 m (listed size)",
+    "sizeReference": {
+      "source": "listing-title",
+      "original": "2.7M"
+    }
   },
   {
     "sku": "FENVI-OC-0004",
@@ -369,7 +430,9 @@
     "shippingWeightKg": 128,
     "sourceId": "1005012315574888",
     "sourceRow": 121,
-    "sourceImageUrl": "https://ae-pic-a1.aliexpress-media.com/kf/S89b68703878a4951bfb780e9233dc71al.jpg"
+    "sourceImageUrl": "https://ae-pic-a1.aliexpress-media.com/kf/S89b68703878a4951bfb780e9233dc71al.jpg",
+    "size": null,
+    "sizeReference": null
   },
   {
     "sku": "FENVI-SG-0004",
@@ -381,7 +444,12 @@
     "shippingWeightKg": 10,
     "sourceId": "1005010636658127",
     "sourceRow": 78,
-    "sourceImageUrl": "https://ae-pic-a1.aliexpress-media.com/kf/S6e5d310cbe2e48678c3f18a5c97bc1c7k.jpg"
+    "sourceImageUrl": "https://ae-pic-a1.aliexpress-media.com/kf/S6e5d310cbe2e48678c3f18a5c97bc1c7k.jpg",
+    "size": "1.5 m (diameter)",
+    "sizeReference": {
+      "source": "listing-title",
+      "original": "1.5M Diameter"
+    }
   },
   {
     "sku": "FENVI-AI-0004",
@@ -393,7 +461,12 @@
     "shippingWeightKg": 20,
     "sourceId": "1005012549068410",
     "sourceRow": 104,
-    "sourceImageUrl": "https://ae-pic-a1.aliexpress-media.com/kf/S6412b3b56c354cd88969b9de972573e6y.jpg"
+    "sourceImageUrl": "https://ae-pic-a1.aliexpress-media.com/kf/S6412b3b56c354cd88969b9de972573e6y.jpg",
+    "size": "14–30 ft (size options)",
+    "sizeReference": {
+      "source": "listing-title",
+      "original": "14-30Ft"
+    }
   },
   {
     "sku": "FENVI-WC-0006",
@@ -405,7 +478,9 @@
     "shippingWeightKg": 18,
     "sourceId": "1005011871954337",
     "sourceRow": 41,
-    "sourceImageUrl": "https://ae-pic-a1.aliexpress-media.com/kf/S7129b03428264cf0b3ea186de510a03dx.jpg"
+    "sourceImageUrl": "https://ae-pic-a1.aliexpress-media.com/kf/S7129b03428264cf0b3ea186de510a03dx.jpg",
+    "size": null,
+    "sizeReference": null
   },
   {
     "sku": "FENVI-CS-0009",
@@ -417,7 +492,9 @@
     "shippingWeightKg": 22,
     "sourceId": "1005011815133967",
     "sourceRow": 11,
-    "sourceImageUrl": "https://ae-pic-a1.aliexpress-media.com/kf/Sdfad62c9863b434090d0e7c59768552d4.jpg"
+    "sourceImageUrl": "https://ae-pic-a1.aliexpress-media.com/kf/Sdfad62c9863b434090d0e7c59768552d4.jpg",
+    "size": null,
+    "sizeReference": null
   },
   {
     "sku": "FENVI-WS-0006",
@@ -429,7 +506,9 @@
     "shippingWeightKg": 21,
     "sourceId": "1005011830173023",
     "sourceRow": 17,
-    "sourceImageUrl": "https://ae-pic-a1.aliexpress-media.com/kf/S57e0b23466d34fa19d0b58ca7f452a2cj.jpg"
+    "sourceImageUrl": "https://ae-pic-a1.aliexpress-media.com/kf/S57e0b23466d34fa19d0b58ca7f452a2cj.jpg",
+    "size": null,
+    "sizeReference": null
   },
   {
     "sku": "FENVI-BH-0005",
@@ -441,7 +520,9 @@
     "shippingWeightKg": 30,
     "sourceId": "1005011533210659",
     "sourceRow": 102,
-    "sourceImageUrl": "https://ae-pic-a1.aliexpress-media.com/kf/S4ba789a269e24e65907e70bd652afacfb.jpg"
+    "sourceImageUrl": "https://ae-pic-a1.aliexpress-media.com/kf/S4ba789a269e24e65907e70bd652afacfb.jpg",
+    "size": null,
+    "sizeReference": null
   },
   {
     "sku": "FENVI-BC-0005",
@@ -453,7 +534,9 @@
     "shippingWeightKg": 12.8,
     "sourceId": "1005011541307463",
     "sourceRow": 137,
-    "sourceImageUrl": "https://ae-pic-a1.aliexpress-media.com/kf/Sa4eb7f65e19f435e92e7509eaade82629.jpg"
+    "sourceImageUrl": "https://ae-pic-a1.aliexpress-media.com/kf/Sa4eb7f65e19f435e92e7509eaade82629.jpg",
+    "size": null,
+    "sizeReference": null
   },
   {
     "sku": "FENVI-OC-0005",
@@ -465,7 +548,9 @@
     "shippingWeightKg": 120,
     "sourceId": "1005012287647476",
     "sourceRow": 123,
-    "sourceImageUrl": "https://ae-pic-a1.aliexpress-media.com/kf/S7e74e5edc4f94f748f7d3e2cde6f1a62D.jpg"
+    "sourceImageUrl": "https://ae-pic-a1.aliexpress-media.com/kf/S7e74e5edc4f94f748f7d3e2cde6f1a62D.jpg",
+    "size": null,
+    "sizeReference": null
   },
   {
     "sku": "FENVI-SG-0006",
@@ -477,7 +562,9 @@
     "shippingWeightKg": 40,
     "sourceId": "1005013376410594",
     "sourceRow": 200,
-    "sourceImageUrl": "https://ae-pic-a1.aliexpress-media.com/kf/S43bcdfda9554407989d255eb5aaf1eb74.jpg"
+    "sourceImageUrl": "https://ae-pic-a1.aliexpress-media.com/kf/S43bcdfda9554407989d255eb5aaf1eb74.jpg",
+    "size": null,
+    "sizeReference": null
   },
   {
     "sku": "FENVI-AI-0005",
@@ -489,7 +576,9 @@
     "shippingWeightKg": 13,
     "sourceId": "1005010766998014",
     "sourceRow": 106,
-    "sourceImageUrl": "https://ae-pic-a1.aliexpress-media.com/kf/S54865ea5fb014a55a39d712fedd7ae013.jpg"
+    "sourceImageUrl": "https://ae-pic-a1.aliexpress-media.com/kf/S54865ea5fb014a55a39d712fedd7ae013.jpg",
+    "size": null,
+    "sizeReference": null
   },
   {
     "sku": "FENVI-WC-0007",
@@ -501,7 +590,9 @@
     "shippingWeightKg": 25,
     "sourceId": "1005012074675866",
     "sourceRow": 46,
-    "sourceImageUrl": "https://ae-pic-a1.aliexpress-media.com/kf/S58a92ace4ed442a18a1f2a62b4b34f4fW.jpg"
+    "sourceImageUrl": "https://ae-pic-a1.aliexpress-media.com/kf/S58a92ace4ed442a18a1f2a62b4b34f4fW.jpg",
+    "size": null,
+    "sizeReference": null
   },
   {
     "sku": "FENVI-CS-0010",
@@ -513,7 +604,9 @@
     "shippingWeightKg": 19,
     "sourceId": "1005011806423297",
     "sourceRow": 12,
-    "sourceImageUrl": "https://ae-pic-a1.aliexpress-media.com/kf/S3ff8feb0f89d49a1a6efe20d78dfd92aX.jpg"
+    "sourceImageUrl": "https://ae-pic-a1.aliexpress-media.com/kf/S3ff8feb0f89d49a1a6efe20d78dfd92aX.jpg",
+    "size": null,
+    "sizeReference": null
   },
   {
     "sku": "FENVI-WS-0007",
@@ -525,7 +618,9 @@
     "shippingWeightKg": 50,
     "sourceId": "1005012913848653",
     "sourceRow": 20,
-    "sourceImageUrl": "https://ae-pic-a1.aliexpress-media.com/kf/S08ee416cc11a44bcac4f2e2edec4e029f.jpg"
+    "sourceImageUrl": "https://ae-pic-a1.aliexpress-media.com/kf/S08ee416cc11a44bcac4f2e2edec4e029f.jpg",
+    "size": null,
+    "sizeReference": null
   },
   {
     "sku": "FENVI-BH-0006",
@@ -537,7 +632,12 @@
     "shippingWeightKg": 40,
     "sourceId": "1005011543477818",
     "sourceRow": 113,
-    "sourceImageUrl": "https://ae-pic-a1.aliexpress-media.com/kf/Se3b3ad5156e0475fa57de1fd9b75117eg.jpg"
+    "sourceImageUrl": "https://ae-pic-a1.aliexpress-media.com/kf/Se3b3ad5156e0475fa57de1fd9b75117eg.jpg",
+    "size": "3–4 m (size options)",
+    "sizeReference": {
+      "source": "listing-title",
+      "original": "3-4M"
+    }
   },
   {
     "sku": "FENVI-BC-0006",
@@ -549,7 +649,9 @@
     "shippingWeightKg": 22,
     "sourceId": "1005011611038623",
     "sourceRow": 143,
-    "sourceImageUrl": "https://ae-pic-a1.aliexpress-media.com/kf/S0a4d0606a84743a0b7f039d00ba3f10aU.jpg"
+    "sourceImageUrl": "https://ae-pic-a1.aliexpress-media.com/kf/S0a4d0606a84743a0b7f039d00ba3f10aU.jpg",
+    "size": null,
+    "sizeReference": null
   },
   {
     "sku": "FENVI-OC-0006",
@@ -561,7 +663,12 @@
     "shippingWeightKg": 46,
     "sourceId": "1005012287909397",
     "sourceRow": 162,
-    "sourceImageUrl": "https://ae-pic-a1.aliexpress-media.com/kf/S341dc3dc49f14edd9927c94e4622d5a5A.jpg"
+    "sourceImageUrl": "https://ae-pic-a1.aliexpress-media.com/kf/S341dc3dc49f14edd9927c94e4622d5a5A.jpg",
+    "size": "≈ 5.49 × 2.50 m",
+    "sizeReference": {
+      "source": "listing-title",
+      "original": "18x8.2FT"
+    }
   },
   {
     "sku": "FENVI-AI-0006",
@@ -573,7 +680,9 @@
     "shippingWeightKg": 40,
     "sourceId": "1005011543977184",
     "sourceRow": 134,
-    "sourceImageUrl": "https://ae-pic-a1.aliexpress-media.com/kf/Sf69546d2e480490e8f3d01516218792fL.jpg"
+    "sourceImageUrl": "https://ae-pic-a1.aliexpress-media.com/kf/Sf69546d2e480490e8f3d01516218792fL.jpg",
+    "size": null,
+    "sizeReference": null
   },
   {
     "sku": "FENVI-WC-0008",
@@ -585,7 +694,12 @@
     "shippingWeightKg": 14,
     "sourceId": "1005011864934283",
     "sourceRow": 57,
-    "sourceImageUrl": "https://ae-pic-a1.aliexpress-media.com/kf/S1ff7da004a054a458cd43c5a164be577f.jpg"
+    "sourceImageUrl": "https://ae-pic-a1.aliexpress-media.com/kf/S1ff7da004a054a458cd43c5a164be577f.jpg",
+    "size": "≈ 2.74 × 2.74 × 2.13 m",
+    "sizeReference": {
+      "source": "main-image",
+      "original": "9ft × (3ft + 6ft) × 7ft"
+    }
   },
   {
     "sku": "FENVI-CS-0011",
@@ -597,7 +711,9 @@
     "shippingWeightKg": 120,
     "sourceId": "1005012073453761",
     "sourceRow": 18,
-    "sourceImageUrl": "https://ae-pic-a1.aliexpress-media.com/kf/Sa8f4c9b15e974d3ca1caa4840eee4bd39.jpg"
+    "sourceImageUrl": "https://ae-pic-a1.aliexpress-media.com/kf/Sa8f4c9b15e974d3ca1caa4840eee4bd39.jpg",
+    "size": null,
+    "sizeReference": null
   },
   {
     "sku": "FENVI-WS-0008",
@@ -609,7 +725,9 @@
     "shippingWeightKg": 23,
     "sourceId": "1005011830323054",
     "sourceRow": 29,
-    "sourceImageUrl": "https://ae-pic-a1.aliexpress-media.com/kf/S4ff45a243a854ef689df49468904323a8.jpg"
+    "sourceImageUrl": "https://ae-pic-a1.aliexpress-media.com/kf/S4ff45a243a854ef689df49468904323a8.jpg",
+    "size": null,
+    "sizeReference": null
   },
   {
     "sku": "FENVI-BH-0007",
@@ -621,7 +739,9 @@
     "shippingWeightKg": 30,
     "sourceId": "1005010776001305",
     "sourceRow": 115,
-    "sourceImageUrl": "https://ae-pic-a1.aliexpress-media.com/kf/Scde62f02a34648b090051a6c0eee1f085.jpg"
+    "sourceImageUrl": "https://ae-pic-a1.aliexpress-media.com/kf/Scde62f02a34648b090051a6c0eee1f085.jpg",
+    "size": null,
+    "sizeReference": null
   },
   {
     "sku": "FENVI-BC-0007",
@@ -633,7 +753,9 @@
     "shippingWeightKg": 20,
     "sourceId": "1005011610293421",
     "sourceRow": 144,
-    "sourceImageUrl": "https://ae-pic-a1.aliexpress-media.com/kf/Scaf9e3655d21483d8ee287151b09c4d4W.jpg"
+    "sourceImageUrl": "https://ae-pic-a1.aliexpress-media.com/kf/Scaf9e3655d21483d8ee287151b09c4d4W.jpg",
+    "size": null,
+    "sizeReference": null
   },
   {
     "sku": "FENVI-OC-0007",
@@ -645,7 +767,12 @@
     "shippingWeightKg": 46,
     "sourceId": "1005010117103803",
     "sourceRow": 170,
-    "sourceImageUrl": "https://ae-pic-a1.aliexpress-media.com/kf/S1d5c7bce82de45d786d69a54a25d874a8.png"
+    "sourceImageUrl": "https://ae-pic-a1.aliexpress-media.com/kf/S1d5c7bce82de45d786d69a54a25d874a8.png",
+    "size": "≈ 5.49 × 2.50 m",
+    "sizeReference": {
+      "source": "listing-title",
+      "original": "18 X 8.2FT"
+    }
   },
   {
     "sku": "FENVI-AI-0007",
@@ -657,7 +784,9 @@
     "shippingWeightKg": 20,
     "sourceId": "1005010796491723",
     "sourceRow": 158,
-    "sourceImageUrl": "https://ae-pic-a1.aliexpress-media.com/kf/Saf0f2feb81ca483da5c984cf0a393d12n.jpg"
+    "sourceImageUrl": "https://ae-pic-a1.aliexpress-media.com/kf/Saf0f2feb81ca483da5c984cf0a393d12n.jpg",
+    "size": null,
+    "sizeReference": null
   },
   {
     "sku": "FENVI-WC-0009",
@@ -669,7 +798,9 @@
     "shippingWeightKg": 40,
     "sourceId": "1005011864684373",
     "sourceRow": 62,
-    "sourceImageUrl": "https://ae-pic-a1.aliexpress-media.com/kf/S2cc008d515fb4c62aafd6a6673d841b8U.jpg"
+    "sourceImageUrl": "https://ae-pic-a1.aliexpress-media.com/kf/S2cc008d515fb4c62aafd6a6673d841b8U.jpg",
+    "size": null,
+    "sizeReference": null
   },
   {
     "sku": "FENVI-CS-0012",
@@ -681,7 +812,9 @@
     "shippingWeightKg": 14,
     "sourceId": "1005011646355698",
     "sourceRow": 23,
-    "sourceImageUrl": "https://ae-pic-a1.aliexpress-media.com/kf/Sdf5eb0f7bbaa45e1a070d96142676b2et.jpg"
+    "sourceImageUrl": "https://ae-pic-a1.aliexpress-media.com/kf/Sdf5eb0f7bbaa45e1a070d96142676b2et.jpg",
+    "size": null,
+    "sizeReference": null
   },
   {
     "sku": "FENVI-WS-0009",
@@ -693,7 +826,9 @@
     "shippingWeightKg": 15,
     "sourceId": "1005011825722580",
     "sourceRow": 30,
-    "sourceImageUrl": "https://ae-pic-a1.aliexpress-media.com/kf/S040be8f684f54b99a6371995d256725eC.jpg"
+    "sourceImageUrl": "https://ae-pic-a1.aliexpress-media.com/kf/S040be8f684f54b99a6371995d256725eC.jpg",
+    "size": null,
+    "sizeReference": null
   },
   {
     "sku": "FENVI-BH-0008",
@@ -705,7 +840,12 @@
     "shippingWeightKg": 62,
     "sourceId": "1005011815427427",
     "sourceRow": 117,
-    "sourceImageUrl": "https://ae-pic-a1.aliexpress-media.com/kf/S872eb765cbc54741801f1c08c40030624.jpg"
+    "sourceImageUrl": "https://ae-pic-a1.aliexpress-media.com/kf/S872eb765cbc54741801f1c08c40030624.jpg",
+    "size": "10 ft (listed size)",
+    "sizeReference": {
+      "source": "listing-title",
+      "original": "10FT"
+    }
   },
   {
     "sku": "FENVI-BC-0010",
@@ -717,7 +857,9 @@
     "shippingWeightKg": 30,
     "sourceId": "1005013372586284",
     "sourceRow": 212,
-    "sourceImageUrl": "https://ae-pic-a1.aliexpress-media.com/kf/S36434f0da5d24568a6ee0de92da366dbF.jpg"
+    "sourceImageUrl": "https://ae-pic-a1.aliexpress-media.com/kf/S36434f0da5d24568a6ee0de92da366dbF.jpg",
+    "size": null,
+    "sizeReference": null
   },
   {
     "sku": "FENVI-OC-0008",
@@ -729,7 +871,12 @@
     "shippingWeightKg": 45,
     "sourceId": "1005010075952984",
     "sourceRow": 181,
-    "sourceImageUrl": "https://ae-pic-a1.aliexpress-media.com/kf/S26c6878784d84d7284785fcc05cad1149.jpg"
+    "sourceImageUrl": "https://ae-pic-a1.aliexpress-media.com/kf/S26c6878784d84d7284785fcc05cad1149.jpg",
+    "size": "6.5 × 3 × 2.5 m",
+    "sizeReference": {
+      "source": "listing-title",
+      "original": "6.5*3*2.5m"
+    }
   },
   {
     "sku": "FENVI-AI-0009",
@@ -741,7 +888,9 @@
     "shippingWeightKg": 40,
     "sourceId": "1005009882960038",
     "sourceRow": 186,
-    "sourceImageUrl": "https://ae-pic-a1.aliexpress-media.com/kf/Sa62e5197d39b4d71822b6b8dd480eb35C.jpg"
+    "sourceImageUrl": "https://ae-pic-a1.aliexpress-media.com/kf/Sa62e5197d39b4d71822b6b8dd480eb35C.jpg",
+    "size": null,
+    "sizeReference": null
   },
   {
     "sku": "FENVI-WC-0010",
@@ -753,7 +902,12 @@
     "shippingWeightKg": 58,
     "sourceId": "1005011871640147",
     "sourceRow": 65,
-    "sourceImageUrl": "https://ae-pic-a1.aliexpress-media.com/kf/S5675c87eea1b4482b78d45722c10aff0q.jpg"
+    "sourceImageUrl": "https://ae-pic-a1.aliexpress-media.com/kf/S5675c87eea1b4482b78d45722c10aff0q.jpg",
+    "size": "≈ 4 × 4 × 3 m",
+    "sizeReference": {
+      "source": "listing-title",
+      "original": "13.1×13.1×9.8 FT"
+    }
   },
   {
     "sku": "FENVI-CS-0013",
@@ -765,7 +919,9 @@
     "shippingWeightKg": 25,
     "sourceId": "1005011611181631",
     "sourceRow": 24,
-    "sourceImageUrl": "https://ae-pic-a1.aliexpress-media.com/kf/S7b1d49de02614b738c7a6b8eb4093231K.jpg"
+    "sourceImageUrl": "https://ae-pic-a1.aliexpress-media.com/kf/S7b1d49de02614b738c7a6b8eb4093231K.jpg",
+    "size": null,
+    "sizeReference": null
   },
   {
     "sku": "FENVI-WS-0010",
@@ -777,7 +933,9 @@
     "shippingWeightKg": 20,
     "sourceId": "1005011816710895",
     "sourceRow": 31,
-    "sourceImageUrl": "https://ae-pic-a1.aliexpress-media.com/kf/Sdb9a8f0f86514c378bc9f92ba21043c1l.jpg"
+    "sourceImageUrl": "https://ae-pic-a1.aliexpress-media.com/kf/Sdb9a8f0f86514c378bc9f92ba21043c1l.jpg",
+    "size": null,
+    "sizeReference": null
   },
   {
     "sku": "FENVI-BH-0009",
@@ -789,7 +947,9 @@
     "shippingWeightKg": 50,
     "sourceId": "1005011856677772",
     "sourceRow": 128,
-    "sourceImageUrl": "https://ae-pic-a1.aliexpress-media.com/kf/Sb01cd66049cf487594abb8554c239cdbv.jpg"
+    "sourceImageUrl": "https://ae-pic-a1.aliexpress-media.com/kf/Sb01cd66049cf487594abb8554c239cdbv.jpg",
+    "size": null,
+    "sizeReference": null
   },
   {
     "sku": "FENVI-OC-0009",
@@ -801,7 +961,9 @@
     "shippingWeightKg": 38,
     "sourceId": "1005013376322120",
     "sourceRow": 204,
-    "sourceImageUrl": "https://ae-pic-a1.aliexpress-media.com/kf/S34712982a8f648ed900b5c4341fa790bF.jpg"
+    "sourceImageUrl": "https://ae-pic-a1.aliexpress-media.com/kf/S34712982a8f648ed900b5c4341fa790bF.jpg",
+    "size": null,
+    "sizeReference": null
   },
   {
     "sku": "FENVI-AI-0010",
@@ -813,7 +975,9 @@
     "shippingWeightKg": 25,
     "sourceId": "1005013376278109",
     "sourceRow": 206,
-    "sourceImageUrl": "https://ae-pic-a1.aliexpress-media.com/kf/Sa9c01bf985e246729b5b3aa5abdcfc35q.jpg"
+    "sourceImageUrl": "https://ae-pic-a1.aliexpress-media.com/kf/Sa9c01bf985e246729b5b3aa5abdcfc35q.jpg",
+    "size": null,
+    "sizeReference": null
   },
   {
     "sku": "FENVI-WC-0011",
@@ -825,7 +989,9 @@
     "shippingWeightKg": 80,
     "sourceId": "1005012316951975",
     "sourceRow": 66,
-    "sourceImageUrl": "https://ae-pic-a1.aliexpress-media.com/kf/Sfb6a88a0999a4fbabf3c188ba8346e03U.png"
+    "sourceImageUrl": "https://ae-pic-a1.aliexpress-media.com/kf/Sfb6a88a0999a4fbabf3c188ba8346e03U.png",
+    "size": null,
+    "sizeReference": null
   },
   {
     "sku": "FENVI-CS-0014",
@@ -837,7 +1003,9 @@
     "shippingWeightKg": 27,
     "sourceId": "1005011773571842",
     "sourceRow": 26,
-    "sourceImageUrl": "https://ae-pic-a1.aliexpress-media.com/kf/Sd2c7f3efef7f415fb17480719034547dN.jpg"
+    "sourceImageUrl": "https://ae-pic-a1.aliexpress-media.com/kf/Sd2c7f3efef7f415fb17480719034547dN.jpg",
+    "size": null,
+    "sizeReference": null
   },
   {
     "sku": "FENVI-WS-0011",
@@ -849,7 +1017,9 @@
     "shippingWeightKg": 26,
     "sourceId": "1005011823977178",
     "sourceRow": 32,
-    "sourceImageUrl": "https://ae-pic-a1.aliexpress-media.com/kf/S509ff889f2c34da2b8bab53b5b2441849.jpg"
+    "sourceImageUrl": "https://ae-pic-a1.aliexpress-media.com/kf/S509ff889f2c34da2b8bab53b5b2441849.jpg",
+    "size": null,
+    "sizeReference": null
   },
   {
     "sku": "FENVI-BH-0010",
@@ -861,7 +1031,12 @@
     "shippingWeightKg": 57,
     "sourceId": "1005010117089872",
     "sourceRow": 179,
-    "sourceImageUrl": "https://ae-pic-a1.aliexpress-media.com/kf/S5414f89d375d4ec78a814da8c04ac3c1a.jpg"
+    "sourceImageUrl": "https://ae-pic-a1.aliexpress-media.com/kf/S5414f89d375d4ec78a814da8c04ac3c1a.jpg",
+    "size": "Castle: 5.6 × 2.8 × 2.4 m; bubble: 3 × 2.5 m",
+    "sizeReference": {
+      "source": "listing-title",
+      "original": "5.6x2.8x2.4m bounce house/3x2.5m bubble house"
+    }
   },
   {
     "sku": "FENVI-WC-0012",
@@ -873,7 +1048,9 @@
     "shippingWeightKg": 40,
     "sourceId": "1005011813870062",
     "sourceRow": 67,
-    "sourceImageUrl": "https://ae-pic-a1.aliexpress-media.com/kf/S4f36a6d57c0c44d8bd3c30a6d668ef45i.png"
+    "sourceImageUrl": "https://ae-pic-a1.aliexpress-media.com/kf/S4f36a6d57c0c44d8bd3c30a6d668ef45i.png",
+    "size": null,
+    "sizeReference": null
   },
   {
     "sku": "FENVI-CS-0015",
@@ -885,7 +1062,9 @@
     "shippingWeightKg": 26.263,
     "sourceId": "1005011806405581",
     "sourceRow": 27,
-    "sourceImageUrl": "https://ae-pic-a1.aliexpress-media.com/kf/S272ec6f126ba4c2a855d0d9a20e67baft.jpg"
+    "sourceImageUrl": "https://ae-pic-a1.aliexpress-media.com/kf/S272ec6f126ba4c2a855d0d9a20e67baft.jpg",
+    "size": null,
+    "sizeReference": null
   },
   {
     "sku": "FENVI-WS-0012",
@@ -897,7 +1076,9 @@
     "shippingWeightKg": 25.3,
     "sourceId": "1005011773271776",
     "sourceRow": 33,
-    "sourceImageUrl": "https://ae-pic-a1.aliexpress-media.com/kf/S785d16ac1f774d5186af09f2bac8059cA.jpg"
+    "sourceImageUrl": "https://ae-pic-a1.aliexpress-media.com/kf/S785d16ac1f774d5186af09f2bac8059cA.jpg",
+    "size": null,
+    "sizeReference": null
   },
   {
     "sku": "FENVI-BH-0011",
@@ -909,7 +1090,12 @@
     "shippingWeightKg": 30,
     "sourceId": "1005009907373756",
     "sourceRow": 184,
-    "sourceImageUrl": "https://ae-pic-a1.aliexpress-media.com/kf/Sa69cfb8b155f456facbbf403e8975585v.jpg"
+    "sourceImageUrl": "https://ae-pic-a1.aliexpress-media.com/kf/Sa69cfb8b155f456facbbf403e8975585v.jpg",
+    "size": "3 m (listed size)",
+    "sizeReference": {
+      "source": "listing-title",
+      "original": "3M 10FT"
+    }
   },
   {
     "sku": "FENVI-WC-0013",
@@ -921,7 +1107,9 @@
     "shippingWeightKg": 26,
     "sourceId": "1005011864870307",
     "sourceRow": 68,
-    "sourceImageUrl": "https://ae-pic-a1.aliexpress-media.com/kf/S6baeb014115a49c5896210f44f9dc7747.jpg"
+    "sourceImageUrl": "https://ae-pic-a1.aliexpress-media.com/kf/S6baeb014115a49c5896210f44f9dc7747.jpg",
+    "size": null,
+    "sizeReference": null
   },
   {
     "sku": "FENVI-CS-0016",
@@ -933,7 +1121,9 @@
     "shippingWeightKg": 19.096,
     "sourceId": "1005011806379675",
     "sourceRow": 28,
-    "sourceImageUrl": "https://ae-pic-a1.aliexpress-media.com/kf/Sa7719a1b97c141e192c92b3359ddc48eC.jpg"
+    "sourceImageUrl": "https://ae-pic-a1.aliexpress-media.com/kf/Sa7719a1b97c141e192c92b3359ddc48eC.jpg",
+    "size": null,
+    "sizeReference": null
   },
   {
     "sku": "FENVI-WS-0013",
@@ -945,7 +1135,9 @@
     "shippingWeightKg": 26,
     "sourceId": "1005011829969285",
     "sourceRow": 34,
-    "sourceImageUrl": "https://ae-pic-a1.aliexpress-media.com/kf/S3695ba2351c741c1bdb446dfc0d337eeQ.jpg"
+    "sourceImageUrl": "https://ae-pic-a1.aliexpress-media.com/kf/S3695ba2351c741c1bdb446dfc0d337eeQ.jpg",
+    "size": null,
+    "sizeReference": null
   },
   {
     "sku": "FENVI-WC-0014",
@@ -957,7 +1149,9 @@
     "shippingWeightKg": 18,
     "sourceId": "1005012218900500",
     "sourceRow": 71,
-    "sourceImageUrl": "https://ae-pic-a1.aliexpress-media.com/kf/S9f7c130e71f14391bf6aec95a5ed4c1eP.jpg"
+    "sourceImageUrl": "https://ae-pic-a1.aliexpress-media.com/kf/S9f7c130e71f14391bf6aec95a5ed4c1eP.jpg",
+    "size": null,
+    "sizeReference": null
   },
   {
     "sku": "FENVI-CS-0017",
@@ -969,7 +1163,9 @@
     "shippingWeightKg": 23,
     "sourceId": "1005011775102478",
     "sourceRow": 35,
-    "sourceImageUrl": "https://ae-pic-a1.aliexpress-media.com/kf/Sa196042bb00f467ebb05c8154894a1acb.jpg"
+    "sourceImageUrl": "https://ae-pic-a1.aliexpress-media.com/kf/Sa196042bb00f467ebb05c8154894a1acb.jpg",
+    "size": null,
+    "sizeReference": null
   },
   {
     "sku": "FENVI-WS-0014",
@@ -981,7 +1177,9 @@
     "shippingWeightKg": 19,
     "sourceId": "1005011816800768",
     "sourceRow": 37,
-    "sourceImageUrl": "https://ae-pic-a1.aliexpress-media.com/kf/Sa5b5cc3ba55241d2b89a2f414ab2f51fn.jpg"
+    "sourceImageUrl": "https://ae-pic-a1.aliexpress-media.com/kf/Sa5b5cc3ba55241d2b89a2f414ab2f51fn.jpg",
+    "size": null,
+    "sizeReference": null
   },
   {
     "sku": "FENVI-WC-0015",
@@ -993,7 +1191,9 @@
     "shippingWeightKg": 65,
     "sourceId": "1005011862195804",
     "sourceRow": 74,
-    "sourceImageUrl": "https://ae-pic-a1.aliexpress-media.com/kf/S0c9fbfdd7f63401b8819916934c32928d.jpg"
+    "sourceImageUrl": "https://ae-pic-a1.aliexpress-media.com/kf/S0c9fbfdd7f63401b8819916934c32928d.jpg",
+    "size": null,
+    "sizeReference": null
   },
   {
     "sku": "FENVI-CS-0018",
@@ -1005,7 +1205,9 @@
     "shippingWeightKg": 22.226,
     "sourceId": "1005011806781338",
     "sourceRow": 39,
-    "sourceImageUrl": "https://ae-pic-a1.aliexpress-media.com/kf/S64ecf827e4494b17984149a2581b76eb9.jpg"
+    "sourceImageUrl": "https://ae-pic-a1.aliexpress-media.com/kf/S64ecf827e4494b17984149a2581b76eb9.jpg",
+    "size": null,
+    "sizeReference": null
   },
   {
     "sku": "FENVI-WS-0015",
@@ -1017,7 +1219,9 @@
     "shippingWeightKg": 26,
     "sourceId": "1005011827980688",
     "sourceRow": 38,
-    "sourceImageUrl": "https://ae-pic-a1.aliexpress-media.com/kf/S2a88163238cc410ab1dd5a735baf9aa36.jpg"
+    "sourceImageUrl": "https://ae-pic-a1.aliexpress-media.com/kf/S2a88163238cc410ab1dd5a735baf9aa36.jpg",
+    "size": null,
+    "sizeReference": null
   },
   {
     "sku": "FENVI-WC-0016",
@@ -1029,7 +1233,9 @@
     "shippingWeightKg": 40,
     "sourceId": "1005011797057601",
     "sourceRow": 76,
-    "sourceImageUrl": "https://ae-pic-a1.aliexpress-media.com/kf/S988fcbb20476441abaf4e1a4604b7f4aT.png"
+    "sourceImageUrl": "https://ae-pic-a1.aliexpress-media.com/kf/S988fcbb20476441abaf4e1a4604b7f4aT.png",
+    "size": null,
+    "sizeReference": null
   },
   {
     "sku": "FENVI-CS-0019",
@@ -1041,7 +1247,9 @@
     "shippingWeightKg": 26,
     "sourceId": "1005011829241488",
     "sourceRow": 45,
-    "sourceImageUrl": "https://ae-pic-a1.aliexpress-media.com/kf/Sa7ca5c5a902344409abe0ef04a9e837dT.jpg"
+    "sourceImageUrl": "https://ae-pic-a1.aliexpress-media.com/kf/Sa7ca5c5a902344409abe0ef04a9e837dT.jpg",
+    "size": null,
+    "sizeReference": null
   },
   {
     "sku": "FENVI-WS-0016",
@@ -1053,7 +1261,9 @@
     "shippingWeightKg": 26,
     "sourceId": "1005011832098851",
     "sourceRow": 40,
-    "sourceImageUrl": "https://ae-pic-a1.aliexpress-media.com/kf/S4f2e2f35ca78443694e296cc323162a13.jpg"
+    "sourceImageUrl": "https://ae-pic-a1.aliexpress-media.com/kf/S4f2e2f35ca78443694e296cc323162a13.jpg",
+    "size": null,
+    "sizeReference": null
   },
   {
     "sku": "FENVI-WC-0017",
@@ -1065,7 +1275,12 @@
     "shippingWeightKg": 42,
     "sourceId": "1005011530877715",
     "sourceRow": 90,
-    "sourceImageUrl": "https://ae-pic-a1.aliexpress-media.com/kf/S94c5edc61be54d758f078642785013c7c.jpg"
+    "sourceImageUrl": "https://ae-pic-a1.aliexpress-media.com/kf/S94c5edc61be54d758f078642785013c7c.jpg",
+    "size": "3 × 3 × 2.7 m",
+    "sizeReference": {
+      "source": "listing-title",
+      "original": "3x3x2.7m"
+    }
   },
   {
     "sku": "FENVI-CS-0020",
@@ -1077,7 +1292,9 @@
     "shippingWeightKg": 18,
     "sourceId": "1005012106248369",
     "sourceRow": 48,
-    "sourceImageUrl": "https://ae-pic-a1.aliexpress-media.com/kf/S98025dbcd4d34f56b0be6efcd07c05820.jpg"
+    "sourceImageUrl": "https://ae-pic-a1.aliexpress-media.com/kf/S98025dbcd4d34f56b0be6efcd07c05820.jpg",
+    "size": null,
+    "sizeReference": null
   },
   {
     "sku": "FENVI-WS-0017",
@@ -1089,7 +1306,9 @@
     "shippingWeightKg": 21,
     "sourceId": "1005011826327451",
     "sourceRow": 42,
-    "sourceImageUrl": "https://ae-pic-a1.aliexpress-media.com/kf/S40d4c1c0021747328b1f75a750b61729k.jpg"
+    "sourceImageUrl": "https://ae-pic-a1.aliexpress-media.com/kf/S40d4c1c0021747328b1f75a750b61729k.jpg",
+    "size": null,
+    "sizeReference": null
   },
   {
     "sku": "FENVI-WC-0018",
@@ -1101,7 +1320,9 @@
     "shippingWeightKg": 15,
     "sourceId": "1005010765700238",
     "sourceRow": 91,
-    "sourceImageUrl": "https://ae-pic-a1.aliexpress-media.com/kf/S9db25e5069a74347bdc407821b3c04684.jpg"
+    "sourceImageUrl": "https://ae-pic-a1.aliexpress-media.com/kf/S9db25e5069a74347bdc407821b3c04684.jpg",
+    "size": null,
+    "sizeReference": null
   },
   {
     "sku": "FENVI-CS-0021",
@@ -1113,7 +1334,9 @@
     "shippingWeightKg": 35,
     "sourceId": "1005012128941460",
     "sourceRow": 50,
-    "sourceImageUrl": "https://ae-pic-a1.aliexpress-media.com/kf/S56c271354d5240c1b39f3815772a1338r.jpg"
+    "sourceImageUrl": "https://ae-pic-a1.aliexpress-media.com/kf/S56c271354d5240c1b39f3815772a1338r.jpg",
+    "size": null,
+    "sizeReference": null
   },
   {
     "sku": "FENVI-WS-0018",
@@ -1125,7 +1348,9 @@
     "shippingWeightKg": 22,
     "sourceId": "1005011814038278",
     "sourceRow": 52,
-    "sourceImageUrl": "https://ae-pic-a1.aliexpress-media.com/kf/S0888f96ee12144ac8c3a673dcd662e476.jpg"
+    "sourceImageUrl": "https://ae-pic-a1.aliexpress-media.com/kf/S0888f96ee12144ac8c3a673dcd662e476.jpg",
+    "size": null,
+    "sizeReference": null
   },
   {
     "sku": "FENVI-WC-0019",
@@ -1137,7 +1362,9 @@
     "shippingWeightKg": 40,
     "sourceId": "1005012292660313",
     "sourceRow": 105,
-    "sourceImageUrl": "https://ae-pic-a1.aliexpress-media.com/kf/S6187809b0117406cb9b0705402bfa1fe6.jpg"
+    "sourceImageUrl": "https://ae-pic-a1.aliexpress-media.com/kf/S6187809b0117406cb9b0705402bfa1fe6.jpg",
+    "size": null,
+    "sizeReference": null
   },
   {
     "sku": "FENVI-CS-0022",
@@ -1149,7 +1376,9 @@
     "shippingWeightKg": 30,
     "sourceId": "1005012132708959",
     "sourceRow": 51,
-    "sourceImageUrl": "https://ae-pic-a1.aliexpress-media.com/kf/Sa5ac564a34c7446cbd952c31edacd9e7s.jpg"
+    "sourceImageUrl": "https://ae-pic-a1.aliexpress-media.com/kf/Sa5ac564a34c7446cbd952c31edacd9e7s.jpg",
+    "size": null,
+    "sizeReference": null
   },
   {
     "sku": "FENVI-WS-0019",
@@ -1161,7 +1390,9 @@
     "shippingWeightKg": 26,
     "sourceId": "1005011831312161",
     "sourceRow": 55,
-    "sourceImageUrl": "https://ae-pic-a1.aliexpress-media.com/kf/S503471cb18264dc09db98c4e6951bf48Q.jpg"
+    "sourceImageUrl": "https://ae-pic-a1.aliexpress-media.com/kf/S503471cb18264dc09db98c4e6951bf48Q.jpg",
+    "size": null,
+    "sizeReference": null
   },
   {
     "sku": "FENVI-WC-0020",
@@ -1173,7 +1404,9 @@
     "shippingWeightKg": 46,
     "sourceId": "1005011870755018",
     "sourceRow": 122,
-    "sourceImageUrl": "https://ae-pic-a1.aliexpress-media.com/kf/S1a7b231412a4469fa1fd67c912845597b.jpg"
+    "sourceImageUrl": "https://ae-pic-a1.aliexpress-media.com/kf/S1a7b231412a4469fa1fd67c912845597b.jpg",
+    "size": null,
+    "sizeReference": null
   },
   {
     "sku": "FENVI-CS-0023",
@@ -1185,7 +1418,9 @@
     "shippingWeightKg": 14,
     "sourceId": "1005011862199951",
     "sourceRow": 53,
-    "sourceImageUrl": "https://ae-pic-a1.aliexpress-media.com/kf/Sf4e3e29c25904967bdf48660316933b4X.jpg"
+    "sourceImageUrl": "https://ae-pic-a1.aliexpress-media.com/kf/Sf4e3e29c25904967bdf48660316933b4X.jpg",
+    "size": null,
+    "sizeReference": null
   },
   {
     "sku": "FENVI-WS-0020",
@@ -1197,7 +1432,9 @@
     "shippingWeightKg": 19.6,
     "sourceId": "1005011826093694",
     "sourceRow": 56,
-    "sourceImageUrl": "https://ae-pic-a1.aliexpress-media.com/kf/Sace1d6b7e41b47b8a6cbb955101e9f97R.jpg"
+    "sourceImageUrl": "https://ae-pic-a1.aliexpress-media.com/kf/Sace1d6b7e41b47b8a6cbb955101e9f97R.jpg",
+    "size": null,
+    "sizeReference": null
   },
   {
     "sku": "FENVI-WC-0021",
@@ -1209,7 +1446,9 @@
     "shippingWeightKg": 67,
     "sourceId": "1005012118691805",
     "sourceRow": 124,
-    "sourceImageUrl": "https://ae-pic-a1.aliexpress-media.com/kf/Sb34c529d1efd4a24966c34bc90f22799K.jpg"
+    "sourceImageUrl": "https://ae-pic-a1.aliexpress-media.com/kf/Sb34c529d1efd4a24966c34bc90f22799K.jpg",
+    "size": null,
+    "sizeReference": null
   },
   {
     "sku": "FENVI-CS-0024",
@@ -1221,7 +1460,9 @@
     "shippingWeightKg": 26,
     "sourceId": "1005011859496095",
     "sourceRow": 54,
-    "sourceImageUrl": "https://ae-pic-a1.aliexpress-media.com/kf/Sab271ce3c46b4349bfee9e3658d1eef36.jpg"
+    "sourceImageUrl": "https://ae-pic-a1.aliexpress-media.com/kf/Sab271ce3c46b4349bfee9e3658d1eef36.jpg",
+    "size": null,
+    "sizeReference": null
   },
   {
     "sku": "FENVI-WS-0021",
@@ -1233,7 +1474,9 @@
     "shippingWeightKg": 26,
     "sourceId": "1005012129487322",
     "sourceRow": 59,
-    "sourceImageUrl": "https://ae-pic-a1.aliexpress-media.com/kf/S3fb763a59044413397c308ec2e807a84d.jpg"
+    "sourceImageUrl": "https://ae-pic-a1.aliexpress-media.com/kf/S3fb763a59044413397c308ec2e807a84d.jpg",
+    "size": null,
+    "sizeReference": null
   },
   {
     "sku": "FENVI-WC-0022",
@@ -1245,7 +1488,9 @@
     "shippingWeightKg": 26,
     "sourceId": "1005012292740017",
     "sourceRow": 126,
-    "sourceImageUrl": "https://ae-pic-a1.aliexpress-media.com/kf/S2f4b885e4fce4068a324fc5a2c56fee3U.jpg"
+    "sourceImageUrl": "https://ae-pic-a1.aliexpress-media.com/kf/S2f4b885e4fce4068a324fc5a2c56fee3U.jpg",
+    "size": null,
+    "sizeReference": null
   },
   {
     "sku": "FENVI-CS-0025",
@@ -1257,7 +1502,9 @@
     "shippingWeightKg": 20,
     "sourceId": "1005011808290501",
     "sourceRow": 64,
-    "sourceImageUrl": "https://ae-pic-a1.aliexpress-media.com/kf/S29755b0c9d794196aac671ed4b6d26c77.jpg"
+    "sourceImageUrl": "https://ae-pic-a1.aliexpress-media.com/kf/S29755b0c9d794196aac671ed4b6d26c77.jpg",
+    "size": null,
+    "sizeReference": null
   },
   {
     "sku": "FENVI-WS-0022",
@@ -1269,7 +1516,9 @@
     "shippingWeightKg": 27,
     "sourceId": "1005011816660918",
     "sourceRow": 72,
-    "sourceImageUrl": "https://ae-pic-a1.aliexpress-media.com/kf/S2e457cccc1814ac186f8e8761d0e5f92X.jpg"
+    "sourceImageUrl": "https://ae-pic-a1.aliexpress-media.com/kf/S2e457cccc1814ac186f8e8761d0e5f92X.jpg",
+    "size": null,
+    "sizeReference": null
   },
   {
     "sku": "FENVI-WC-0023",
@@ -1281,7 +1530,9 @@
     "shippingWeightKg": 20,
     "sourceId": "1005011872576341",
     "sourceRow": 127,
-    "sourceImageUrl": "https://ae-pic-a1.aliexpress-media.com/kf/S84af310a477549eda427902b27f251b5S.jpg"
+    "sourceImageUrl": "https://ae-pic-a1.aliexpress-media.com/kf/S84af310a477549eda427902b27f251b5S.jpg",
+    "size": null,
+    "sizeReference": null
   },
   {
     "sku": "FENVI-CS-0026",
@@ -1293,7 +1544,9 @@
     "shippingWeightKg": 15,
     "sourceId": "1005011808238115",
     "sourceRow": 69,
-    "sourceImageUrl": "https://ae-pic-a1.aliexpress-media.com/kf/S326f74714c4344828c9a8ca438471089R.jpg"
+    "sourceImageUrl": "https://ae-pic-a1.aliexpress-media.com/kf/S326f74714c4344828c9a8ca438471089R.jpg",
+    "size": null,
+    "sizeReference": null
   },
   {
     "sku": "FENVI-WS-0023",
@@ -1305,7 +1558,9 @@
     "shippingWeightKg": 22,
     "sourceId": "1005011828957917",
     "sourceRow": 82,
-    "sourceImageUrl": "https://ae-pic-a1.aliexpress-media.com/kf/S9e47bc59866142fdb24a6c43ea4f9b40y.jpg"
+    "sourceImageUrl": "https://ae-pic-a1.aliexpress-media.com/kf/S9e47bc59866142fdb24a6c43ea4f9b40y.jpg",
+    "size": null,
+    "sizeReference": null
   },
   {
     "sku": "FENVI-WC-0024",
@@ -1317,7 +1572,9 @@
     "shippingWeightKg": 77,
     "sourceId": "1005011873482045",
     "sourceRow": 130,
-    "sourceImageUrl": "https://ae-pic-a1.aliexpress-media.com/kf/S9b277b170f0741ebae7964c2d0b0bf0cO.jpg"
+    "sourceImageUrl": "https://ae-pic-a1.aliexpress-media.com/kf/S9b277b170f0741ebae7964c2d0b0bf0cO.jpg",
+    "size": null,
+    "sizeReference": null
   },
   {
     "sku": "FENVI-CS-0027",
@@ -1329,7 +1586,9 @@
     "shippingWeightKg": 17,
     "sourceId": "1005011811976211",
     "sourceRow": 70,
-    "sourceImageUrl": "https://ae-pic-a1.aliexpress-media.com/kf/Sa569e7204ea84010838b7ef85b40a026R.jpg"
+    "sourceImageUrl": "https://ae-pic-a1.aliexpress-media.com/kf/Sa569e7204ea84010838b7ef85b40a026R.jpg",
+    "size": null,
+    "sizeReference": null
   },
   {
     "sku": "FENVI-WS-0024",
@@ -1341,7 +1600,9 @@
     "shippingWeightKg": 26,
     "sourceId": "1005011831814112",
     "sourceRow": 83,
-    "sourceImageUrl": "https://ae-pic-a1.aliexpress-media.com/kf/S01e9fbf966f84eb98fb1562794f75f13F.jpg"
+    "sourceImageUrl": "https://ae-pic-a1.aliexpress-media.com/kf/S01e9fbf966f84eb98fb1562794f75f13F.jpg",
+    "size": null,
+    "sizeReference": null
   },
   {
     "sku": "FENVI-WC-0025",
@@ -1353,7 +1614,12 @@
     "shippingWeightKg": 60,
     "sourceId": "1005011806898572",
     "sourceRow": 135,
-    "sourceImageUrl": "https://ae-pic-a1.aliexpress-media.com/kf/S9e1399f3c1084a03bead5cc712079305V.jpg"
+    "sourceImageUrl": "https://ae-pic-a1.aliexpress-media.com/kf/S9e1399f3c1084a03bead5cc712079305V.jpg",
+    "size": "13 ft (listed size)",
+    "sizeReference": {
+      "source": "listing-title",
+      "original": "13FT"
+    }
   },
   {
     "sku": "FENVI-CS-0028",
@@ -1365,7 +1631,9 @@
     "shippingWeightKg": 33.022,
     "sourceId": "1005011869459594",
     "sourceRow": 73,
-    "sourceImageUrl": "https://ae-pic-a1.aliexpress-media.com/kf/Sa3664e318f67459288f4da97b64b359aw.jpg"
+    "sourceImageUrl": "https://ae-pic-a1.aliexpress-media.com/kf/Sa3664e318f67459288f4da97b64b359aw.jpg",
+    "size": null,
+    "sizeReference": null
   },
   {
     "sku": "FENVI-WS-0025",
@@ -1377,7 +1645,9 @@
     "shippingWeightKg": 20,
     "sourceId": "1005011813836619",
     "sourceRow": 85,
-    "sourceImageUrl": "https://ae-pic-a1.aliexpress-media.com/kf/S1929263c33cd446499b6727c9b019682U.jpg"
+    "sourceImageUrl": "https://ae-pic-a1.aliexpress-media.com/kf/S1929263c33cd446499b6727c9b019682U.jpg",
+    "size": null,
+    "sizeReference": null
   },
   {
     "sku": "FENVI-WC-0026",
@@ -1389,7 +1659,9 @@
     "shippingWeightKg": 25,
     "sourceId": "1005011533163138",
     "sourceRow": 155,
-    "sourceImageUrl": "https://ae-pic-a1.aliexpress-media.com/kf/S23a0fc4af239409abebeb4e797addc738.jpg"
+    "sourceImageUrl": "https://ae-pic-a1.aliexpress-media.com/kf/S23a0fc4af239409abebeb4e797addc738.jpg",
+    "size": null,
+    "sizeReference": null
   },
   {
     "sku": "FENVI-CS-0029",
@@ -1401,7 +1673,9 @@
     "shippingWeightKg": 23,
     "sourceId": "1005011832248306",
     "sourceRow": 75,
-    "sourceImageUrl": "https://ae-pic-a1.aliexpress-media.com/kf/S87606032d025431689631112271d0d6fS.jpg"
+    "sourceImageUrl": "https://ae-pic-a1.aliexpress-media.com/kf/S87606032d025431689631112271d0d6fS.jpg",
+    "size": null,
+    "sizeReference": null
   },
   {
     "sku": "FENVI-WS-0026",
@@ -1413,7 +1687,9 @@
     "shippingWeightKg": 26,
     "sourceId": "1005011825558506",
     "sourceRow": 86,
-    "sourceImageUrl": "https://ae-pic-a1.aliexpress-media.com/kf/S9eff3cb7e567439f924d14495107c286w.jpg"
+    "sourceImageUrl": "https://ae-pic-a1.aliexpress-media.com/kf/S9eff3cb7e567439f924d14495107c286w.jpg",
+    "size": null,
+    "sizeReference": null
   },
   {
     "sku": "FENVI-WC-0027",
@@ -1425,7 +1701,12 @@
     "shippingWeightKg": 42,
     "sourceId": "1005011533284427",
     "sourceRow": 157,
-    "sourceImageUrl": "https://ae-pic-a1.aliexpress-media.com/kf/Se5215cbbd622492c9ce91b7aff7311fc0.jpg"
+    "sourceImageUrl": "https://ae-pic-a1.aliexpress-media.com/kf/Se5215cbbd622492c9ce91b7aff7311fc0.jpg",
+    "size": "≈ 3.66 × 3.05 × 3.05 m",
+    "sizeReference": {
+      "source": "listing-title",
+      "original": "12x10x10FT"
+    }
   },
   {
     "sku": "FENVI-CS-0030",
@@ -1437,7 +1718,9 @@
     "shippingWeightKg": 27,
     "sourceId": "1005011612163017",
     "sourceRow": 77,
-    "sourceImageUrl": "https://ae-pic-a1.aliexpress-media.com/kf/Sbec1c69c38ea45d19cb6c32bc4823b20W.jpg"
+    "sourceImageUrl": "https://ae-pic-a1.aliexpress-media.com/kf/Sbec1c69c38ea45d19cb6c32bc4823b20W.jpg",
+    "size": null,
+    "sizeReference": null
   },
   {
     "sku": "FENVI-WS-0027",
@@ -1449,7 +1732,9 @@
     "shippingWeightKg": 21,
     "sourceId": "1005011611028165",
     "sourceRow": 99,
-    "sourceImageUrl": "https://ae-pic-a1.aliexpress-media.com/kf/S83e1d814e6d349199564408fd02b2288K.jpg"
+    "sourceImageUrl": "https://ae-pic-a1.aliexpress-media.com/kf/S83e1d814e6d349199564408fd02b2288K.jpg",
+    "size": null,
+    "sizeReference": null
   },
   {
     "sku": "FENVI-WC-0028",
@@ -1461,7 +1746,9 @@
     "shippingWeightKg": 23,
     "sourceId": "1005011533110392",
     "sourceRow": 159,
-    "sourceImageUrl": "https://ae-pic-a1.aliexpress-media.com/kf/Sf1f1530d73d04d9a9eaa870ca0be7082P.jpg"
+    "sourceImageUrl": "https://ae-pic-a1.aliexpress-media.com/kf/Sf1f1530d73d04d9a9eaa870ca0be7082P.jpg",
+    "size": null,
+    "sizeReference": null
   },
   {
     "sku": "FENVI-CS-0031",
@@ -1473,7 +1760,9 @@
     "shippingWeightKg": 16,
     "sourceId": "1005011864924002",
     "sourceRow": 81,
-    "sourceImageUrl": "https://ae-pic-a1.aliexpress-media.com/kf/S36e5f2f23e4f4725a301592a32856376m.jpg"
+    "sourceImageUrl": "https://ae-pic-a1.aliexpress-media.com/kf/S36e5f2f23e4f4725a301592a32856376m.jpg",
+    "size": null,
+    "sizeReference": null
   },
   {
     "sku": "FENVI-WS-0028",
@@ -1485,7 +1774,9 @@
     "shippingWeightKg": 20.9,
     "sourceId": "1005011531877712",
     "sourceRow": 107,
-    "sourceImageUrl": "https://ae-pic-a1.aliexpress-media.com/kf/Sfc8094e74d874d64847f5e12b74b3c7cQ.jpg"
+    "sourceImageUrl": "https://ae-pic-a1.aliexpress-media.com/kf/Sfc8094e74d874d64847f5e12b74b3c7cQ.jpg",
+    "size": null,
+    "sizeReference": null
   },
   {
     "sku": "FENVI-WC-0029",
@@ -1497,7 +1788,9 @@
     "shippingWeightKg": 70,
     "sourceId": "1005011856977189",
     "sourceRow": 160,
-    "sourceImageUrl": "https://ae-pic-a1.aliexpress-media.com/kf/S9fa82a8c401043f9aa5dc4cdb2a8d2ccj.jpg"
+    "sourceImageUrl": "https://ae-pic-a1.aliexpress-media.com/kf/S9fa82a8c401043f9aa5dc4cdb2a8d2ccj.jpg",
+    "size": null,
+    "sizeReference": null
   },
   {
     "sku": "FENVI-CS-0032",
@@ -1509,7 +1802,9 @@
     "shippingWeightKg": 20,
     "sourceId": "1005011811519200",
     "sourceRow": 84,
-    "sourceImageUrl": "https://ae-pic-a1.aliexpress-media.com/kf/S9a50bb69a78840558660b9070761d465P.jpg"
+    "sourceImageUrl": "https://ae-pic-a1.aliexpress-media.com/kf/S9a50bb69a78840558660b9070761d465P.jpg",
+    "size": null,
+    "sizeReference": null
   },
   {
     "sku": "FENVI-WS-0029",
@@ -1521,7 +1816,9 @@
     "shippingWeightKg": 22.5,
     "sourceId": "1005011543834607",
     "sourceRow": 109,
-    "sourceImageUrl": "https://ae-pic-a1.aliexpress-media.com/kf/S671c0c5e86344fe6bdeaf88952b07429Z.jpg"
+    "sourceImageUrl": "https://ae-pic-a1.aliexpress-media.com/kf/S671c0c5e86344fe6bdeaf88952b07429Z.jpg",
+    "size": null,
+    "sizeReference": null
   },
   {
     "sku": "FENVI-WC-0030",
@@ -1533,7 +1830,9 @@
     "shippingWeightKg": 44,
     "sourceId": "1005012542164757",
     "sourceRow": 163,
-    "sourceImageUrl": "https://ae-pic-a1.aliexpress-media.com/kf/Sb30d4433e590449e8b308878aa3d4451J.jpg"
+    "sourceImageUrl": "https://ae-pic-a1.aliexpress-media.com/kf/Sb30d4433e590449e8b308878aa3d4451J.jpg",
+    "size": null,
+    "sizeReference": null
   },
   {
     "sku": "FENVI-CS-0033",
@@ -1545,7 +1844,9 @@
     "shippingWeightKg": 200,
     "sourceId": "1005011587809910",
     "sourceRow": 89,
-    "sourceImageUrl": "https://ae-pic-a1.aliexpress-media.com/kf/S3a91b7904082420eab249b6797a25ad5Q.jpg"
+    "sourceImageUrl": "https://ae-pic-a1.aliexpress-media.com/kf/S3a91b7904082420eab249b6797a25ad5Q.jpg",
+    "size": null,
+    "sizeReference": null
   },
   {
     "sku": "FENVI-WS-0030",
@@ -1557,7 +1858,9 @@
     "shippingWeightKg": 120,
     "sourceId": "1005012075443301",
     "sourceRow": 120,
-    "sourceImageUrl": "https://ae-pic-a1.aliexpress-media.com/kf/Sab347293e86e4d36b6b9e5fd2e7029c0A.jpg"
+    "sourceImageUrl": "https://ae-pic-a1.aliexpress-media.com/kf/Sab347293e86e4d36b6b9e5fd2e7029c0A.jpg",
+    "size": null,
+    "sizeReference": null
   },
   {
     "sku": "FENVI-WC-0031",
@@ -1569,7 +1872,12 @@
     "shippingWeightKg": 26,
     "sourceId": "1005012287993432",
     "sourceRow": 165,
-    "sourceImageUrl": "https://ae-pic-a1.aliexpress-media.com/kf/Sbb15055112984330bc9f48300223d680u.jpg"
+    "sourceImageUrl": "https://ae-pic-a1.aliexpress-media.com/kf/Sbb15055112984330bc9f48300223d680u.jpg",
+    "size": "19 ft (listed size)",
+    "sizeReference": {
+      "source": "listing-title",
+      "original": "19ft"
+    }
   },
   {
     "sku": "FENVI-CS-0034",
@@ -1581,7 +1889,9 @@
     "shippingWeightKg": 150,
     "sourceId": "1005012961205315",
     "sourceRow": 92,
-    "sourceImageUrl": "https://ae-pic-a1.aliexpress-media.com/kf/S91af4076c2a9498ea6cbdf690eb0bd955.jpg"
+    "sourceImageUrl": "https://ae-pic-a1.aliexpress-media.com/kf/S91af4076c2a9498ea6cbdf690eb0bd955.jpg",
+    "size": null,
+    "sizeReference": null
   },
   {
     "sku": "FENVI-WS-0031",
@@ -1593,7 +1903,9 @@
     "shippingWeightKg": 20,
     "sourceId": "1005011610995668",
     "sourceRow": 133,
-    "sourceImageUrl": "https://ae-pic-a1.aliexpress-media.com/kf/S9923de1c34a14b2d8e030ad4d72257baD.jpg"
+    "sourceImageUrl": "https://ae-pic-a1.aliexpress-media.com/kf/S9923de1c34a14b2d8e030ad4d72257baD.jpg",
+    "size": null,
+    "sizeReference": null
   },
   {
     "sku": "FENVI-WC-0032",
@@ -1605,7 +1917,9 @@
     "shippingWeightKg": 30,
     "sourceId": "1005012943555002",
     "sourceRow": 173,
-    "sourceImageUrl": "https://ae-pic-a1.aliexpress-media.com/kf/S7b57a12b31394cdebbb86a5c53fb0e80W.jpg"
+    "sourceImageUrl": "https://ae-pic-a1.aliexpress-media.com/kf/S7b57a12b31394cdebbb86a5c53fb0e80W.jpg",
+    "size": null,
+    "sizeReference": null
   },
   {
     "sku": "FENVI-CS-0035",
@@ -1617,7 +1931,9 @@
     "shippingWeightKg": 100,
     "sourceId": "1005013281726055",
     "sourceRow": 93,
-    "sourceImageUrl": "https://ae-pic-a1.aliexpress-media.com/kf/S830b802df9854ea095779444d3e82ad6c.jpg"
+    "sourceImageUrl": "https://ae-pic-a1.aliexpress-media.com/kf/S830b802df9854ea095779444d3e82ad6c.jpg",
+    "size": null,
+    "sizeReference": null
   },
   {
     "sku": "FENVI-WS-0032",
@@ -1629,7 +1945,9 @@
     "shippingWeightKg": 24,
     "sourceId": "1005011773223998",
     "sourceRow": 136,
-    "sourceImageUrl": "https://ae-pic-a1.aliexpress-media.com/kf/Se561653d1af7451ca54d00d585dcb5ee3.jpg"
+    "sourceImageUrl": "https://ae-pic-a1.aliexpress-media.com/kf/Se561653d1af7451ca54d00d585dcb5ee3.jpg",
+    "size": null,
+    "sizeReference": null
   },
   {
     "sku": "FENVI-WC-0033",
@@ -1641,7 +1959,12 @@
     "shippingWeightKg": 20,
     "sourceId": "1005010212638508",
     "sourceRow": 177,
-    "sourceImageUrl": "https://ae-pic-a1.aliexpress-media.com/kf/Se94a0a3e802f4d15a92cf0629cc2a79eD.jpg"
+    "sourceImageUrl": "https://ae-pic-a1.aliexpress-media.com/kf/Se94a0a3e802f4d15a92cf0629cc2a79eD.jpg",
+    "size": "≈ 3.96 × 2.44 × 2.44 m",
+    "sizeReference": {
+      "source": "listing-title",
+      "original": "13x8x8ft"
+    }
   },
   {
     "sku": "FENVI-CS-0036",
@@ -1653,7 +1976,9 @@
     "shippingWeightKg": 23,
     "sourceId": "1005011832062794",
     "sourceRow": 94,
-    "sourceImageUrl": "https://ae-pic-a1.aliexpress-media.com/kf/S80e7042a7f434675897f16805eeb96ca8.jpg"
+    "sourceImageUrl": "https://ae-pic-a1.aliexpress-media.com/kf/S80e7042a7f434675897f16805eeb96ca8.jpg",
+    "size": null,
+    "sizeReference": null
   },
   {
     "sku": "FENVI-WS-0033",
@@ -1665,7 +1990,9 @@
     "shippingWeightKg": 17,
     "sourceId": "1005011774670350",
     "sourceRow": 139,
-    "sourceImageUrl": "https://ae-pic-a1.aliexpress-media.com/kf/S2dec42fc84114521bded2e1b25799f06I.jpg"
+    "sourceImageUrl": "https://ae-pic-a1.aliexpress-media.com/kf/S2dec42fc84114521bded2e1b25799f06I.jpg",
+    "size": null,
+    "sizeReference": null
   },
   {
     "sku": "FENVI-WC-0034",
@@ -1677,7 +2004,12 @@
     "shippingWeightKg": 19,
     "sourceId": "1005010096118330",
     "sourceRow": 180,
-    "sourceImageUrl": "https://ae-pic-a1.aliexpress-media.com/kf/Se2466380617f4c9c93762721d3b8481dt.jpg"
+    "sourceImageUrl": "https://ae-pic-a1.aliexpress-media.com/kf/Se2466380617f4c9c93762721d3b8481dt.jpg",
+    "size": "4 m (listed size)",
+    "sizeReference": {
+      "source": "listing-title",
+      "original": "4m"
+    }
   },
   {
     "sku": "FENVI-CS-0037",
@@ -1689,7 +2021,9 @@
     "shippingWeightKg": 26,
     "sourceId": "1005011832244041",
     "sourceRow": 95,
-    "sourceImageUrl": "https://ae-pic-a1.aliexpress-media.com/kf/Sc1d063ebf4794071b13742c869fc6767k.jpg"
+    "sourceImageUrl": "https://ae-pic-a1.aliexpress-media.com/kf/Sc1d063ebf4794071b13742c869fc6767k.jpg",
+    "size": null,
+    "sizeReference": null
   },
   {
     "sku": "FENVI-WS-0034",
@@ -1701,7 +2035,9 @@
     "shippingWeightKg": 31.2,
     "sourceId": "1005011539767873",
     "sourceRow": 151,
-    "sourceImageUrl": "https://ae-pic-a1.aliexpress-media.com/kf/Sa5113655c2624f2887b1de7f130990eaU.jpg"
+    "sourceImageUrl": "https://ae-pic-a1.aliexpress-media.com/kf/Sa5113655c2624f2887b1de7f130990eaU.jpg",
+    "size": null,
+    "sizeReference": null
   },
   {
     "sku": "FENVI-WC-0035",
@@ -1713,7 +2049,9 @@
     "shippingWeightKg": 33,
     "sourceId": "1005010027080604",
     "sourceRow": 182,
-    "sourceImageUrl": "https://ae-pic-a1.aliexpress-media.com/kf/S9c71c095ed3841bea1f593b33c8cd3d3e.jpg"
+    "sourceImageUrl": "https://ae-pic-a1.aliexpress-media.com/kf/S9c71c095ed3841bea1f593b33c8cd3d3e.jpg",
+    "size": null,
+    "sizeReference": null
   },
   {
     "sku": "FENVI-CS-0038",
@@ -1725,7 +2063,9 @@
     "shippingWeightKg": 21,
     "sourceId": "1005011816732969",
     "sourceRow": 96,
-    "sourceImageUrl": "https://ae-pic-a1.aliexpress-media.com/kf/S6ee60100399d4ef3b402da1b7fe68227A.jpg"
+    "sourceImageUrl": "https://ae-pic-a1.aliexpress-media.com/kf/S6ee60100399d4ef3b402da1b7fe68227A.jpg",
+    "size": null,
+    "sizeReference": null
   },
   {
     "sku": "FENVI-WS-0035",
@@ -1737,7 +2077,9 @@
     "shippingWeightKg": 25,
     "sourceId": "1005011542519543",
     "sourceRow": 154,
-    "sourceImageUrl": "https://ae-pic-a1.aliexpress-media.com/kf/Scf6c95d60778498793a35f3bfe4ca238U.jpg"
+    "sourceImageUrl": "https://ae-pic-a1.aliexpress-media.com/kf/Scf6c95d60778498793a35f3bfe4ca238U.jpg",
+    "size": null,
+    "sizeReference": null
   },
   {
     "sku": "FENVI-WC-0036",
@@ -1749,7 +2091,12 @@
     "shippingWeightKg": 35.743,
     "sourceId": "1005009907517242",
     "sourceRow": 183,
-    "sourceImageUrl": "https://ae-pic-a1.aliexpress-media.com/kf/Sfefa487e73ba4bcda77a4976d3da081cX.jpg"
+    "sourceImageUrl": "https://ae-pic-a1.aliexpress-media.com/kf/Sfefa487e73ba4bcda77a4976d3da081cX.jpg",
+    "size": "≈ 5.18 × 3.35 × 3.05 m",
+    "sizeReference": {
+      "source": "listing-title",
+      "original": "17 * 11 * 10FT"
+    }
   },
   {
     "sku": "FENVI-CS-0039",
@@ -1761,7 +2108,9 @@
     "shippingWeightKg": 15,
     "sourceId": "1005011586747430",
     "sourceRow": 98,
-    "sourceImageUrl": "https://ae-pic-a1.aliexpress-media.com/kf/S726322e5ca644261a89647182a32ded4k.jpg"
+    "sourceImageUrl": "https://ae-pic-a1.aliexpress-media.com/kf/S726322e5ca644261a89647182a32ded4k.jpg",
+    "size": null,
+    "sizeReference": null
   },
   {
     "sku": "FENVI-WS-0036",
@@ -1773,7 +2122,9 @@
     "shippingWeightKg": 40,
     "sourceId": "1005013031973796",
     "sourceRow": 171,
-    "sourceImageUrl": "https://ae-pic-a1.aliexpress-media.com/kf/S791500e7f9fb4bb7bc62b40477629d7at.jpg"
+    "sourceImageUrl": "https://ae-pic-a1.aliexpress-media.com/kf/S791500e7f9fb4bb7bc62b40477629d7at.jpg",
+    "size": null,
+    "sizeReference": null
   },
   {
     "sku": "FENVI-WC-0037",
@@ -1785,7 +2136,9 @@
     "shippingWeightKg": 15,
     "sourceId": "1005009660228590",
     "sourceRow": 188,
-    "sourceImageUrl": "https://ae-pic-a1.aliexpress-media.com/kf/S3bdba5e761594d608c6774bb43b3c5fei.jpg"
+    "sourceImageUrl": "https://ae-pic-a1.aliexpress-media.com/kf/S3bdba5e761594d608c6774bb43b3c5fei.jpg",
+    "size": null,
+    "sizeReference": null
   },
   {
     "sku": "FENVI-CS-0040",
@@ -1797,7 +2150,12 @@
     "shippingWeightKg": 45,
     "sourceId": "1005011539644739",
     "sourceRow": 101,
-    "sourceImageUrl": "https://ae-pic-a1.aliexpress-media.com/kf/S222a1a6abac84155aaeb6921f0a0a1cf4.jpg"
+    "sourceImageUrl": "https://ae-pic-a1.aliexpress-media.com/kf/S222a1a6abac84155aaeb6921f0a0a1cf4.jpg",
+    "size": "6.5 × 3 × 2.5 m",
+    "sizeReference": {
+      "source": "listing-title",
+      "original": "6.5*3*2.5m"
+    }
   },
   {
     "sku": "FENVI-WS-0037",
@@ -1809,7 +2167,9 @@
     "shippingWeightKg": 30,
     "sourceId": "1005012951944321",
     "sourceRow": 172,
-    "sourceImageUrl": "https://ae-pic-a1.aliexpress-media.com/kf/S5337881fdb7a4a5389b062eb4f3ddafbQ.jpg"
+    "sourceImageUrl": "https://ae-pic-a1.aliexpress-media.com/kf/S5337881fdb7a4a5389b062eb4f3ddafbQ.jpg",
+    "size": null,
+    "sizeReference": null
   },
   {
     "sku": "FENVI-WC-0038",
@@ -1821,7 +2181,9 @@
     "shippingWeightKg": 21,
     "sourceId": "1005013380938270",
     "sourceRow": 193,
-    "sourceImageUrl": "https://ae-pic-a1.aliexpress-media.com/kf/Sabc561013a174a91b8ffdef6174b9f0e6.jpg"
+    "sourceImageUrl": "https://ae-pic-a1.aliexpress-media.com/kf/Sabc561013a174a91b8ffdef6174b9f0e6.jpg",
+    "size": null,
+    "sizeReference": null
   },
   {
     "sku": "FENVI-CS-0041",
@@ -1833,7 +2195,9 @@
     "shippingWeightKg": 20,
     "sourceId": "1005011541869237",
     "sourceRow": 108,
-    "sourceImageUrl": "https://ae-pic-a1.aliexpress-media.com/kf/S7bc26f224f3c4a44beddb80e1b1f6c6aj.jpg"
+    "sourceImageUrl": "https://ae-pic-a1.aliexpress-media.com/kf/S7bc26f224f3c4a44beddb80e1b1f6c6aj.jpg",
+    "size": null,
+    "sizeReference": null
   },
   {
     "sku": "FENVI-WS-0038",
@@ -1845,7 +2209,9 @@
     "shippingWeightKg": 21,
     "sourceId": "1005013380604697",
     "sourceRow": 194,
-    "sourceImageUrl": "https://ae-pic-a1.aliexpress-media.com/kf/Se85b4e553b35430aa2c1950fa95ee2fe5.jpg"
+    "sourceImageUrl": "https://ae-pic-a1.aliexpress-media.com/kf/Se85b4e553b35430aa2c1950fa95ee2fe5.jpg",
+    "size": null,
+    "sizeReference": null
   },
   {
     "sku": "FENVI-WC-0039",
@@ -1857,7 +2223,9 @@
     "shippingWeightKg": 40,
     "sourceId": "1005013376464460",
     "sourceRow": 198,
-    "sourceImageUrl": "https://ae-pic-a1.aliexpress-media.com/kf/S9673a10ec9a148b2802899b083d405deE.jpg"
+    "sourceImageUrl": "https://ae-pic-a1.aliexpress-media.com/kf/S9673a10ec9a148b2802899b083d405deE.jpg",
+    "size": null,
+    "sizeReference": null
   },
   {
     "sku": "FENVI-CS-0042",
@@ -1869,7 +2237,9 @@
     "shippingWeightKg": 25,
     "sourceId": "1005011533067606",
     "sourceRow": 110,
-    "sourceImageUrl": "https://ae-pic-a1.aliexpress-media.com/kf/Sf3f47d65f9164ce7b9cf85ce2c408dc2j.jpg"
+    "sourceImageUrl": "https://ae-pic-a1.aliexpress-media.com/kf/Sf3f47d65f9164ce7b9cf85ce2c408dc2j.jpg",
+    "size": null,
+    "sizeReference": null
   },
   {
     "sku": "FENVI-WS-0039",
@@ -1881,7 +2251,9 @@
     "shippingWeightKg": 24,
     "sourceId": "1005013376528038",
     "sourceRow": 197,
-    "sourceImageUrl": "https://ae-pic-a1.aliexpress-media.com/kf/Sf58fbc2a361440ee833a2eafe20498859.jpg"
+    "sourceImageUrl": "https://ae-pic-a1.aliexpress-media.com/kf/Sf58fbc2a361440ee833a2eafe20498859.jpg",
+    "size": null,
+    "sizeReference": null
   },
   {
     "sku": "FENVI-WC-0040",
@@ -1893,7 +2265,9 @@
     "shippingWeightKg": 18,
     "sourceId": "1005013376442657",
     "sourceRow": 199,
-    "sourceImageUrl": "https://ae-pic-a1.aliexpress-media.com/kf/Sbb58d0353fbc4f52b1e261d9f8c681cfP.jpg"
+    "sourceImageUrl": "https://ae-pic-a1.aliexpress-media.com/kf/Sbb58d0353fbc4f52b1e261d9f8c681cfP.jpg",
+    "size": null,
+    "sizeReference": null
   },
   {
     "sku": "FENVI-CS-0044",
@@ -1905,7 +2279,9 @@
     "shippingWeightKg": 17.6,
     "sourceId": "1005011543515510",
     "sourceRow": 112,
-    "sourceImageUrl": "https://ae-pic-a1.aliexpress-media.com/kf/S7982056a1691421e96962dc6ec91132dB.jpg"
+    "sourceImageUrl": "https://ae-pic-a1.aliexpress-media.com/kf/S7982056a1691421e96962dc6ec91132dB.jpg",
+    "size": null,
+    "sizeReference": null
   },
   {
     "sku": "FENVI-WS-0040",
@@ -1917,7 +2293,9 @@
     "shippingWeightKg": 21,
     "sourceId": "1005013375426433",
     "sourceRow": 209,
-    "sourceImageUrl": "https://ae-pic-a1.aliexpress-media.com/kf/S3be725c2aaf141e9bc106cc4622af441K.jpg"
+    "sourceImageUrl": "https://ae-pic-a1.aliexpress-media.com/kf/S3be725c2aaf141e9bc106cc4622af441K.jpg",
+    "size": null,
+    "sizeReference": null
   },
   {
     "sku": "FENVI-WC-0041",
@@ -1929,7 +2307,9 @@
     "shippingWeightKg": 46,
     "sourceId": "1005013376408490",
     "sourceRow": 201,
-    "sourceImageUrl": "https://ae-pic-a1.aliexpress-media.com/kf/S73f626ef04d64cff8cb8888f74704470I.jpg"
+    "sourceImageUrl": "https://ae-pic-a1.aliexpress-media.com/kf/S73f626ef04d64cff8cb8888f74704470I.jpg",
+    "size": null,
+    "sizeReference": null
   },
   {
     "sku": "FENVI-CS-0045",
@@ -1941,7 +2321,9 @@
     "shippingWeightKg": 26,
     "sourceId": "1005011543801715",
     "sourceRow": 114,
-    "sourceImageUrl": "https://ae-pic-a1.aliexpress-media.com/kf/S6492ea779bba4a1892408eb4471e110aW.jpg"
+    "sourceImageUrl": "https://ae-pic-a1.aliexpress-media.com/kf/S6492ea779bba4a1892408eb4471e110aW.jpg",
+    "size": null,
+    "sizeReference": null
   },
   {
     "sku": "FENVI-WS-0041",
@@ -1953,7 +2335,9 @@
     "shippingWeightKg": 26,
     "sourceId": "1005013375400465",
     "sourceRow": 210,
-    "sourceImageUrl": "https://ae-pic-a1.aliexpress-media.com/kf/Sd65c0ced54a444ada25451a252b8b4fer.jpg"
+    "sourceImageUrl": "https://ae-pic-a1.aliexpress-media.com/kf/Sd65c0ced54a444ada25451a252b8b4fer.jpg",
+    "size": null,
+    "sizeReference": null
   },
   {
     "sku": "FENVI-WC-0042",
@@ -1965,7 +2349,12 @@
     "shippingWeightKg": 58,
     "sourceId": "1005013376326950",
     "sourceRow": 203,
-    "sourceImageUrl": "https://ae-pic-a1.aliexpress-media.com/kf/Sfd77eef0ae0e4a7692e66ff16d17fed97.jpg"
+    "sourceImageUrl": "https://ae-pic-a1.aliexpress-media.com/kf/Sfd77eef0ae0e4a7692e66ff16d17fed97.jpg",
+    "size": "≈ 4 × 4 × 3 m",
+    "sizeReference": {
+      "source": "listing-title",
+      "original": "13.1×13.1×9.8 FT"
+    }
   },
   {
     "sku": "FENVI-CS-0046",
@@ -1977,7 +2366,9 @@
     "shippingWeightKg": 21,
     "sourceId": "1005011611560113",
     "sourceRow": 116,
-    "sourceImageUrl": "https://ae-pic-a1.aliexpress-media.com/kf/S5f42064fec1146eea8e5dc13d171b632h.jpg"
+    "sourceImageUrl": "https://ae-pic-a1.aliexpress-media.com/kf/S5f42064fec1146eea8e5dc13d171b632h.jpg",
+    "size": null,
+    "sizeReference": null
   },
   {
     "sku": "FENVI-WS-0042",
@@ -1989,7 +2380,9 @@
     "shippingWeightKg": 45,
     "sourceId": "1005013368194277",
     "sourceRow": 216,
-    "sourceImageUrl": "https://ae-pic-a1.aliexpress-media.com/kf/S92b9543636f047588a6bb0b1cb13bb2dv.jpg"
+    "sourceImageUrl": "https://ae-pic-a1.aliexpress-media.com/kf/S92b9543636f047588a6bb0b1cb13bb2dv.jpg",
+    "size": null,
+    "sizeReference": null
   },
   {
     "sku": "FENVI-WC-0043",
@@ -2001,7 +2394,12 @@
     "shippingWeightKg": 18,
     "sourceId": "1005013376276395",
     "sourceRow": 207,
-    "sourceImageUrl": "https://ae-pic-a1.aliexpress-media.com/kf/S92fd58a543bb4e95a716895838510d65q.jpg"
+    "sourceImageUrl": "https://ae-pic-a1.aliexpress-media.com/kf/S92fd58a543bb4e95a716895838510d65q.jpg",
+    "size": "≈ 2.74 × 2.74 × 2.13 m",
+    "sizeReference": {
+      "source": "main-image",
+      "original": "9ft × 9ft × 7ft"
+    }
   },
   {
     "sku": "FENVI-CS-0047",
@@ -2013,7 +2411,9 @@
     "shippingWeightKg": 23,
     "sourceId": "1005011542055679",
     "sourceRow": 118,
-    "sourceImageUrl": "https://ae-pic-a1.aliexpress-media.com/kf/S6c81b72f14a141338f1463dc184340a5U.jpg"
+    "sourceImageUrl": "https://ae-pic-a1.aliexpress-media.com/kf/S6c81b72f14a141338f1463dc184340a5U.jpg",
+    "size": null,
+    "sizeReference": null
   },
   {
     "sku": "FENVI-WS-0043",
@@ -2025,7 +2425,9 @@
     "shippingWeightKg": 23,
     "sourceId": "1005013367828201",
     "sourceRow": 219,
-    "sourceImageUrl": "https://ae-pic-a1.aliexpress-media.com/kf/S3e85fdf10e3f4ba58b4c29585e910c0aG.jpg"
+    "sourceImageUrl": "https://ae-pic-a1.aliexpress-media.com/kf/S3e85fdf10e3f4ba58b4c29585e910c0aG.jpg",
+    "size": null,
+    "sizeReference": null
   },
   {
     "sku": "FENVI-WC-0044",
@@ -2037,7 +2439,9 @@
     "shippingWeightKg": 80,
     "sourceId": "1005013376226266",
     "sourceRow": 208,
-    "sourceImageUrl": "https://ae-pic-a1.aliexpress-media.com/kf/S66bb62173c9b4f338593f81bc4b630c0N.jpg"
+    "sourceImageUrl": "https://ae-pic-a1.aliexpress-media.com/kf/S66bb62173c9b4f338593f81bc4b630c0N.jpg",
+    "size": null,
+    "sizeReference": null
   },
   {
     "sku": "FENVI-CS-0048",
@@ -2049,7 +2453,9 @@
     "shippingWeightKg": 22.181,
     "sourceId": "1005011774930638",
     "sourceRow": 119,
-    "sourceImageUrl": "https://ae-pic-a1.aliexpress-media.com/kf/S84d532eb4e154116aec4a44fbb3fdc41s.jpg"
+    "sourceImageUrl": "https://ae-pic-a1.aliexpress-media.com/kf/S84d532eb4e154116aec4a44fbb3fdc41s.jpg",
+    "size": null,
+    "sizeReference": null
   },
   {
     "sku": "FENVI-WC-0045",
@@ -2061,7 +2467,9 @@
     "shippingWeightKg": 18,
     "sourceId": "1005013372894909",
     "sourceRow": 211,
-    "sourceImageUrl": "https://ae-pic-a1.aliexpress-media.com/kf/Sd58f28cb04a8446287209fa168860e4cj.jpg"
+    "sourceImageUrl": "https://ae-pic-a1.aliexpress-media.com/kf/Sd58f28cb04a8446287209fa168860e4cj.jpg",
+    "size": null,
+    "sizeReference": null
   },
   {
     "sku": "FENVI-CS-0049",
@@ -2073,7 +2481,9 @@
     "shippingWeightKg": 112,
     "sourceId": "1005012118557164",
     "sourceRow": 125,
-    "sourceImageUrl": "https://ae-pic-a1.aliexpress-media.com/kf/Sd997f01e2a0b4219aa012252e2fa270ce.jpg"
+    "sourceImageUrl": "https://ae-pic-a1.aliexpress-media.com/kf/Sd997f01e2a0b4219aa012252e2fa270ce.jpg",
+    "size": null,
+    "sizeReference": null
   },
   {
     "sku": "FENVI-WC-0046",
@@ -2085,7 +2495,9 @@
     "shippingWeightKg": 40,
     "sourceId": "1005013372536938",
     "sourceRow": 213,
-    "sourceImageUrl": "https://ae-pic-a1.aliexpress-media.com/kf/S8a5e6dc1ae3f4387a74b67947d7e87d90.jpg"
+    "sourceImageUrl": "https://ae-pic-a1.aliexpress-media.com/kf/S8a5e6dc1ae3f4387a74b67947d7e87d90.jpg",
+    "size": null,
+    "sizeReference": null
   },
   {
     "sku": "FENVI-CS-0050",
@@ -2097,7 +2509,9 @@
     "shippingWeightKg": 19,
     "sourceId": "1005011542302779",
     "sourceRow": 129,
-    "sourceImageUrl": "https://ae-pic-a1.aliexpress-media.com/kf/Sb82ad764308c4f689211bd189fdc5b23B.jpg"
+    "sourceImageUrl": "https://ae-pic-a1.aliexpress-media.com/kf/Sb82ad764308c4f689211bd189fdc5b23B.jpg",
+    "size": null,
+    "sizeReference": null
   },
   {
     "sku": "FENVI-WC-0047",
@@ -2109,7 +2523,12 @@
     "shippingWeightKg": 18,
     "sourceId": "1005013368272070",
     "sourceRow": 214,
-    "sourceImageUrl": "https://ae-pic-a1.aliexpress-media.com/kf/Sb5273ffb629a4279872e193a6b8ccb2by.jpg"
+    "sourceImageUrl": "https://ae-pic-a1.aliexpress-media.com/kf/Sb5273ffb629a4279872e193a6b8ccb2by.jpg",
+    "size": "≈ 2.74 × 2.74 × 2.13 m",
+    "sizeReference": {
+      "source": "main-image",
+      "original": "9ft × (3ft + 6ft) × 7ft"
+    }
   },
   {
     "sku": "FENVI-CS-0051",
@@ -2121,7 +2540,9 @@
     "shippingWeightKg": 25,
     "sourceId": "1005011774680141",
     "sourceRow": 131,
-    "sourceImageUrl": "https://ae-pic-a1.aliexpress-media.com/kf/Sb0c2b41b37dc46a19ca3e16cfdf2d766y.jpg"
+    "sourceImageUrl": "https://ae-pic-a1.aliexpress-media.com/kf/Sb0c2b41b37dc46a19ca3e16cfdf2d766y.jpg",
+    "size": null,
+    "sizeReference": null
   },
   {
     "sku": "FENVI-WC-0048",
@@ -2133,7 +2554,12 @@
     "shippingWeightKg": 23,
     "sourceId": "1005013368204590",
     "sourceRow": 215,
-    "sourceImageUrl": "https://ae-pic-a1.aliexpress-media.com/kf/S99f3de9a7e7e4a74aa024d63ae18a5d64.jpg"
+    "sourceImageUrl": "https://ae-pic-a1.aliexpress-media.com/kf/S99f3de9a7e7e4a74aa024d63ae18a5d64.jpg",
+    "size": "5.6 × 3.3 × 3 m",
+    "sizeReference": {
+      "source": "listing-title",
+      "original": "5.6x3.3x3M"
+    }
   },
   {
     "sku": "FENVI-CS-0052",
@@ -2145,7 +2571,9 @@
     "shippingWeightKg": 15,
     "sourceId": "1005011610228972",
     "sourceRow": 132,
-    "sourceImageUrl": "https://ae-pic-a1.aliexpress-media.com/kf/S4d525bec742e442caf3070108151abe4i.jpg"
+    "sourceImageUrl": "https://ae-pic-a1.aliexpress-media.com/kf/S4d525bec742e442caf3070108151abe4i.jpg",
+    "size": null,
+    "sizeReference": null
   },
   {
     "sku": "FENVI-WC-0049",
@@ -2157,7 +2585,9 @@
     "shippingWeightKg": 26,
     "sourceId": "1005013368130373",
     "sourceRow": 218,
-    "sourceImageUrl": "https://ae-pic-a1.aliexpress-media.com/kf/Sb78e59108ec345348080d12f64607d05m.jpg"
+    "sourceImageUrl": "https://ae-pic-a1.aliexpress-media.com/kf/Sb78e59108ec345348080d12f64607d05m.jpg",
+    "size": null,
+    "sizeReference": null
   },
   {
     "sku": "FENVI-CS-0053",
@@ -2169,7 +2599,9 @@
     "shippingWeightKg": 18.9,
     "sourceId": "1005011540135066",
     "sourceRow": 138,
-    "sourceImageUrl": "https://ae-pic-a1.aliexpress-media.com/kf/Sbf9a0a92dd6144dfb921376c31a43be2P.jpg"
+    "sourceImageUrl": "https://ae-pic-a1.aliexpress-media.com/kf/Sbf9a0a92dd6144dfb921376c31a43be2P.jpg",
+    "size": null,
+    "sizeReference": null
   },
   {
     "sku": "FENVI-CS-0054",
@@ -2181,7 +2613,9 @@
     "shippingWeightKg": 21,
     "sourceId": "1005011773777637",
     "sourceRow": 140,
-    "sourceImageUrl": "https://ae-pic-a1.aliexpress-media.com/kf/S1aea59e365aa411e9f981b57df16e1f7H.jpg"
+    "sourceImageUrl": "https://ae-pic-a1.aliexpress-media.com/kf/S1aea59e365aa411e9f981b57df16e1f7H.jpg",
+    "size": null,
+    "sizeReference": null
   },
   {
     "sku": "FENVI-CS-0056",
@@ -2193,7 +2627,9 @@
     "shippingWeightKg": 20,
     "sourceId": "1005011610866422",
     "sourceRow": 142,
-    "sourceImageUrl": "https://ae-pic-a1.aliexpress-media.com/kf/S89bd4d79a2b94f12b66f4e0aaa12f3f7P.jpg"
+    "sourceImageUrl": "https://ae-pic-a1.aliexpress-media.com/kf/S89bd4d79a2b94f12b66f4e0aaa12f3f7P.jpg",
+    "size": null,
+    "sizeReference": null
   },
   {
     "sku": "FENVI-CS-0057",
@@ -2205,7 +2641,9 @@
     "shippingWeightKg": 30,
     "sourceId": "1005011611496343",
     "sourceRow": 146,
-    "sourceImageUrl": "https://ae-pic-a1.aliexpress-media.com/kf/Sf292a28d6808461e9fe87d3f8449338ep.jpg"
+    "sourceImageUrl": "https://ae-pic-a1.aliexpress-media.com/kf/Sf292a28d6808461e9fe87d3f8449338ep.jpg",
+    "size": null,
+    "sizeReference": null
   },
   {
     "sku": "FENVI-CS-0059",
@@ -2217,7 +2655,9 @@
     "shippingWeightKg": 21.8,
     "sourceId": "1005011543675752",
     "sourceRow": 148,
-    "sourceImageUrl": "https://ae-pic-a1.aliexpress-media.com/kf/S42faa953599b4f9e8dec7e265550c5cdx.jpg"
+    "sourceImageUrl": "https://ae-pic-a1.aliexpress-media.com/kf/S42faa953599b4f9e8dec7e265550c5cdx.jpg",
+    "size": null,
+    "sizeReference": null
   },
   {
     "sku": "FENVI-CS-0060",
@@ -2229,7 +2669,9 @@
     "shippingWeightKg": 19,
     "sourceId": "1005011540731289",
     "sourceRow": 149,
-    "sourceImageUrl": "https://ae-pic-a1.aliexpress-media.com/kf/See5658edcb684cae951d1e3920ac1498b.jpg"
+    "sourceImageUrl": "https://ae-pic-a1.aliexpress-media.com/kf/See5658edcb684cae951d1e3920ac1498b.jpg",
+    "size": null,
+    "sizeReference": null
   },
   {
     "sku": "FENVI-CS-0061",
@@ -2241,7 +2683,9 @@
     "shippingWeightKg": 21.3,
     "sourceId": "1005011543535459",
     "sourceRow": 152,
-    "sourceImageUrl": "https://ae-pic-a1.aliexpress-media.com/kf/S26a0c263b06147849fe1b71169107439B.jpg"
+    "sourceImageUrl": "https://ae-pic-a1.aliexpress-media.com/kf/S26a0c263b06147849fe1b71169107439B.jpg",
+    "size": null,
+    "sizeReference": null
   },
   {
     "sku": "FENVI-CS-0062",
@@ -2253,7 +2697,9 @@
     "shippingWeightKg": 17,
     "sourceId": "1005011540235973",
     "sourceRow": 153,
-    "sourceImageUrl": "https://ae-pic-a1.aliexpress-media.com/kf/S03050a3b8dbc48e58a0a2590be08e9a14.jpg"
+    "sourceImageUrl": "https://ae-pic-a1.aliexpress-media.com/kf/S03050a3b8dbc48e58a0a2590be08e9a14.jpg",
+    "size": null,
+    "sizeReference": null
   },
   {
     "sku": "FENVI-CS-0063",
@@ -2265,7 +2711,9 @@
     "shippingWeightKg": 18.5,
     "sourceId": "1005011540396493",
     "sourceRow": 156,
-    "sourceImageUrl": "https://ae-pic-a1.aliexpress-media.com/kf/Sb44a9bea9a8643b39a12c5ad2e55d41dL.jpg"
+    "sourceImageUrl": "https://ae-pic-a1.aliexpress-media.com/kf/Sb44a9bea9a8643b39a12c5ad2e55d41dL.jpg",
+    "size": null,
+    "sizeReference": null
   },
   {
     "sku": "FENVI-CS-0064",
@@ -2277,7 +2725,9 @@
     "shippingWeightKg": 15,
     "sourceId": "1005011543612473",
     "sourceRow": 161,
-    "sourceImageUrl": "https://ae-pic-a1.aliexpress-media.com/kf/Sa5f63280efa64e9a85c1896ac3f19a68r.jpg"
+    "sourceImageUrl": "https://ae-pic-a1.aliexpress-media.com/kf/Sa5f63280efa64e9a85c1896ac3f19a68r.jpg",
+    "size": null,
+    "sizeReference": null
   },
   {
     "sku": "FENVI-CS-0065",
@@ -2289,7 +2739,12 @@
     "shippingWeightKg": 19,
     "sourceId": "1005010138194624",
     "sourceRow": 178,
-    "sourceImageUrl": "https://ae-pic-a1.aliexpress-media.com/kf/S78e235ab36c84eb293b02e6769ca2538P.jpg"
+    "sourceImageUrl": "https://ae-pic-a1.aliexpress-media.com/kf/S78e235ab36c84eb293b02e6769ca2538P.jpg",
+    "size": "≈ 3.66 × 2.74 × 2.44 m",
+    "sizeReference": {
+      "source": "listing-title",
+      "original": "12ft x 9ft x 8ft"
+    }
   },
   {
     "sku": "FENVI-CS-0066",
@@ -2301,7 +2756,12 @@
     "shippingWeightKg": 35,
     "sourceId": "1005009907371329",
     "sourceRow": 185,
-    "sourceImageUrl": "https://ae-pic-a1.aliexpress-media.com/kf/Sdab63832a80c4f35ba5728841ae055c08.jpg"
+    "sourceImageUrl": "https://ae-pic-a1.aliexpress-media.com/kf/Sdab63832a80c4f35ba5728841ae055c08.jpg",
+    "size": "4.5 m (listed size)",
+    "sizeReference": {
+      "source": "listing-title",
+      "original": "4.5M"
+    }
   },
   {
     "sku": "FENVI-CS-0067",
@@ -2313,7 +2773,9 @@
     "shippingWeightKg": 1,
     "sourceId": "1005009282145825",
     "sourceRow": 191,
-    "sourceImageUrl": "https://ae-pic-a1.aliexpress-media.com/kf/S55720d32364b4462958bc8c1d02f9893s.jpg"
+    "sourceImageUrl": "https://ae-pic-a1.aliexpress-media.com/kf/S55720d32364b4462958bc8c1d02f9893s.jpg",
+    "size": null,
+    "sizeReference": null
   },
   {
     "sku": "FENVI-CS-0068",
@@ -2325,7 +2787,9 @@
     "shippingWeightKg": 22,
     "sourceId": "1005013380466361",
     "sourceRow": 196,
-    "sourceImageUrl": "https://ae-pic-a1.aliexpress-media.com/kf/Scaa6e50d8adf42268d20583c91585e34q.jpg"
+    "sourceImageUrl": "https://ae-pic-a1.aliexpress-media.com/kf/Scaa6e50d8adf42268d20583c91585e34q.jpg",
+    "size": null,
+    "sizeReference": null
   },
   {
     "sku": "FENVI-CS-0069",
@@ -2337,7 +2801,9 @@
     "shippingWeightKg": 112,
     "sourceId": "1005013376352955",
     "sourceRow": 202,
-    "sourceImageUrl": "https://ae-pic-a1.aliexpress-media.com/kf/S3f6b0858e65f4ba9a8d7fdea9a9402eeR.jpg"
+    "sourceImageUrl": "https://ae-pic-a1.aliexpress-media.com/kf/S3f6b0858e65f4ba9a8d7fdea9a9402eeR.jpg",
+    "size": null,
+    "sizeReference": null
   },
   {
     "sku": "FENVI-CS-0070",
@@ -2349,6 +2815,8 @@
     "shippingWeightKg": 30,
     "sourceId": "1005013368182430",
     "sourceRow": 217,
-    "sourceImageUrl": "https://ae-pic-a1.aliexpress-media.com/kf/S9535ded5a6c049508ec8d3385569a0dc6.jpg"
+    "sourceImageUrl": "https://ae-pic-a1.aliexpress-media.com/kf/S9535ded5a6c049508ec8d3385569a0dc6.jpg",
+    "size": null,
+    "sizeReference": null
   }
 ]

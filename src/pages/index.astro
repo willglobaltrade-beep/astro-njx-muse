@@ -31,14 +31,14 @@ const quote = (p: {sku:string;name:string}) => `${whatsapp}?text=${encodeURIComp
       <div class="hero-emblem" aria-hidden="true"><div class="emblem-frame"><img src={logo} width="1536" height="1024" alt="" fetchpriority="high"/></div></div>
     </section>
     <section class="catalog" id="catalog" aria-labelledby="collection-title">
-      <div class="section-head" id="collection"><div><h2 id="collection-title">Explore the collection.</h2></div><p class="preview-note">Approximate shipping weights are for reference. Confirm sizes, final specifications and availability with FENVI.</p></div>
+      <div class="section-head" id="collection"><div><h2 id="collection-title">Explore the collection.</h2></div><p class="preview-note">Sizes and shipping weights are for reference. Contact FENVI for exact dimensions, customization and availability.</p></div>
       <div class="toolbar"><label class="search" for="product-search"><span>Search products or model</span><input id="product-search" type="search" placeholder="e.g. Wedding castle" autocomplete="off"/></label><label class="select" for="category"><span>Category</span><select id="category"><option value="all">All categories</option>{categories.filter(([key])=>products.some(p=>p.category===key)).map(([key,name])=><option value={key}>{name}</option>)}</select></label></div>
       <div class="categories" aria-label="Product categories"><button class="chip active" data-filter="all" aria-pressed="true">All <span>{products.length}</span></button>{categories.filter(([key])=>products.some(p=>p.category===key)).map(([key,name])=><button class="chip" data-filter={key} aria-pressed="false">{name} <span>{products.filter(p=>p.category===key).length}</span></button>)}</div>
       <p class="result-count" id="count" aria-live="polite">Showing {Math.min(firstPage,products.length)} of {products.length} designs</p>
       <div class="product-grid" id="product-grid">
         {products.map((product,i)=><article class="product" data-product data-category={product.category} data-query={`${product.name} ${product.sku} ${label(product.category)}`.toLowerCase()} hidden={i>=firstPage}>
           <a class="product-image" href={product.image} target="_blank" rel="noopener noreferrer" aria-label={`View photo of ${product.name} (${product.sku})`}><img src={product.image} width={product.width} height={product.height} alt={`${product.name} - ${product.sku}`} loading="lazy" decoding="async"/></a>
-          <div class="product-body"><p class="product-category">{label(product.category)}</p><h3>{product.name}</h3><dl class="product-specs"><div><dt>Model</dt><dd>{product.sku}</dd></div><div><dt>Approx. shipping weight</dt><dd>{product.shippingWeightKg} kg</dd></div></dl><a class="quote" href={quote(product)} target="_blank" rel="noopener noreferrer">Request a quote <span aria-hidden="true">→</span></a></div>
+          <div class="product-body"><p class="product-category">{label(product.category)}</p><h3>{product.name}</h3><dl class="product-specs"><div><dt>Model</dt><dd>{product.sku}</dd></div><div class="size-spec"><dt>Size</dt><dd>{product.size ? product.size : <a class="size-inquiry" href={`${whatsapp}?text=${encodeURIComponent(`Hello FENVI, please confirm the available dimensions for ${product.name} (${product.sku}).`)}`} target="_blank" rel="noopener noreferrer">Contact us</a>}</dd></div><div><dt>Approx. shipping weight</dt><dd>{product.shippingWeightKg} kg</dd></div></dl><a class="quote" href={quote(product)} target="_blank" rel="noopener noreferrer">Request a quote <span aria-hidden="true">→</span></a></div>
         </article>)}
       </div>
       <p id="empty" hidden>No matching designs. Try another keyword or category.</p>
@@ -95,6 +95,7 @@ const quote = (p: {sku:string;name:string}) => `${whatsapp}?text=${encodeURIComp
     .quote{padding-top:12px}
     @media(max-width:700px){.product-body{padding:12px;min-height:192px}.product h3{font-size:14px;min-height:36px}.product-category{font-size:9px;letter-spacing:.04em}.product-specs{font-size:11px;gap:7px}.product-specs div{gap:3px;display:grid}.product-specs dd{font-size:11px}.product-image{aspect-ratio:1}}
     @media(prefers-reduced-motion:reduce){.product-image img{transition:none}}
+      .size-spec dd{line-height:1.4;overflow-wrap:anywhere}.size-inquiry{color:#806638;text-decoration:underline;text-underline-offset:3px}.product-specs .size-spec{align-items:start}.product-body{min-height:222px}@media(max-width:700px){.product-body{min-height:233px}}
   </style>
 </body>
 </html>
