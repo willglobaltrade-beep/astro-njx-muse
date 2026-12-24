@@ -5,8 +5,8 @@ export type Product = (typeof products)[number];
 export const logo = '/fenvi-assets/fenvi-logo.webp';
 export const company = 'Guangzhou Liwei Air Model Co., Ltd.';
 export const email = 'sales@fenvi.fun';
-export const phone = '+86 188 4572 1930';
-export const whatsapp = 'https://wa.me/8618845721930';
+export const phone = '+86 13825495248';
+export const whatsapp = 'https://wa.me/8613825495248';
 export const origin = 'https://fenvi.fun';
 export const categories = [
   {slug:'wedding-castles', name:'Wedding Castles', keys:['wedding-castles']},
