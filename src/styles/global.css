@@ -27,3 +27,41 @@
 @media(max-width:760px){.process-grid li{display:grid;grid-template-columns:minmax(100px,35%) 1fr;align-items:stretch;column-gap:0}.step-image{width:100%;height:100%;min-height:120px;object-fit:cover;aspect-ratio:auto}.step-copy{padding:12px}.step-copy h3{margin:5px 0;font-size:15px}.step-copy .step-number{font-size:18px}.step-copy p{font-size:12px;line-height:1.5}}
 
 @media(min-width:761px){.site-footer .footer-bottom{padding-right:max(clamp(24px,4.4vw,64px),180px)}}
+
+
+/* Compact multilingual navigation, with a native disclosure for keyboard and touch. */
+.language-menu{position:relative;flex:none;color:var(--ink)}
+.language-menu>summary{display:flex;align-items:center;justify-content:center;gap:5px;min-height:44px;padding:0 5px;list-style:none;cursor:pointer;font-size:13px;font-weight:600;white-space:nowrap}
+.language-menu>summary::-webkit-details-marker{display:none}
+.language-menu>summary:hover,.language-menu[open]>summary{color:var(--gold-dark)}
+.language-menu>summary:focus-visible,.language-dropdown a:focus-visible{outline:2px solid #B89A62;outline-offset:2px}
+.language-chevron{font-size:13px}
+.language-dropdown{position:absolute;inset-inline-end:0;top:100%;z-index:60;background:#fff;border:1px solid var(--line);border-radius:4px;box-shadow:0 10px 28px #28231b1a;min-width:165px;padding:6px;max-height:70vh;overflow:auto}
+.language-dropdown a{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:42px;padding:8px 11px;font-size:14px;font-weight:500;border-radius:3px;text-align:start;white-space:nowrap}
+.language-dropdown a:hover,.language-dropdown a[aria-current=true]{background:var(--tint);color:var(--gold-dark)}
+.language-dropdown a[aria-current=true]::after{content:'✓';color:var(--gold-dark);font-weight:700}
+.locale-note{margin:0;padding:7px 20px;text-align:center;font-size:12px;background:#faf8f3;color:var(--muted)}
+html[dir=rtl] .nav-dropdown{left:auto;right:-14px}
+html[dir=rtl] .nav-actions{margin-right:auto;margin-left:0}
+html[dir=rtl] .hero-copy{text-align:right}
+html[dir=rtl] .hero-slide>img{direction:ltr}
+html[dir=rtl] .product-model,html[dir=rtl] .detail-model{direction:ltr;unicode-bidi:isolate;text-align:right}
+html[dir=rtl] .floating-contact{right:auto;left:14px}
+@media(min-width:761px) and (max-width:1180px){
+ .nav-shell{gap:10px}.site-nav{gap:14px;font-size:13px}.nav-actions{gap:6px}.brand img{width:105px}
+}
+/* Translated labels can be longer, so collapse before the header can overflow. */
+@media(min-width:761px) and (max-width:1100px){
+ .nav-shell{position:relative}.menu-button{display:grid;place-items:center;border:0;background:white;color:var(--ink);width:40px;height:44px;order:3}
+ .nav-actions{margin-inline-start:auto}.site-nav{display:none;position:absolute;top:100%;left:0;right:0;padding:8px 22px 16px;background:white;box-shadow:0 10px 20px #0001;border-bottom:1px solid var(--line);max-height:80vh;overflow:auto}
+ .site-nav.open{display:block}.site-nav>a,.nav-products>summary{padding:10px 3px;border-bottom:1px solid var(--line);min-height:44px}
+ .nav-products .nav-dropdown{position:static;box-shadow:none;border:0;background:var(--tint);min-width:0}
+}
+@media(min-width:1101px){html[lang]:not([lang=en]) .site-nav{gap:clamp(11px,1.4vw,22px);font-size:13px}html[lang]:not([lang=en]) .nav-actions{gap:8px}}
+@media(max-width:760px){
+ .language-menu>summary{padding:0 4px;gap:3px;font-size:12px}.language-menu .line-icon{width:18px;height:18px}.language-chevron{display:none}
+ .language-dropdown{inset-inline-end:-15px}.nav-shell{gap:4px}.nav-actions{gap:1px}
+ .nav-actions .button{max-width:100px;white-space:normal;text-align:center;line-height:1.2;padding:7px 9px}.brand img{width:94px}
+ html[dir=rtl] .hero-copy{text-align:center}
+}
+@media(max-width:390px){.brand img{width:83px}.search-link{width:28px}.menu-button{width:32px}.nav-actions .button{max-width:78px;font-size:10px;padding-inline:5px}}

@@ -9,7 +9,7 @@ import {products,categories} from '../lib/fenvi';
   <div class="catalog-title"><h1>Our Collections</h1><p>Explore {products.length} inflatable designs. Listed sizes and shipping weights are for reference; contact us for exact specifications and pricing.</p></div>
   <div class="catalog-controls"><label>Search products or model<input type="search" id="product-search" placeholder="e.g. white castle or FENVI-WC" autocomplete="off"/></label><label>Category<select id="category"><option value="all">All categories</option>{categories.map(c=><option value={c.slug}>{c.name}</option>)}</select></label><label>Size availability<select id="size-filter"><option value="all">All sizes</option><option value="yes">Listed sizes</option></select></label></div>
   <div class="category-chips"><button data-filter="all" aria-pressed="true">All</button>{categories.map(c=><button data-filter={c.slug} aria-pressed="false">{c.name}</button>)}</div>
-  <p id="count" class="result-count" aria-live="polite">{products.length} designs</p>
+  <p id="count" class="result-count" aria-live="polite" data-count-template="Showing {shown} of {matches} designs">{products.length} designs</p>
   <div class="product-grid" id="catalog-grid">{products.map(product=><ProductCard product={product} filterable={true}/>)}</div>
   <p id="empty" hidden>No matching designs. Try another keyword or category.</p>
   <div class="center-actions"><button class="button secondary" type="button" id="load-more">Load More Designs</button></div>
@@ -20,10 +20,11 @@ import {products,categories} from '../lib/fenvi';
   const qs=new URLSearchParams(location.search);if([...cat.options].some(o=>o.value===qs.get('cat')))cat.value=qs.get('cat');if(qs.has('q'))search.value=qs.get('q');let limit=24;
   function render(reset){if(reset)limit=24;let matches=0,shown=0;const words=search.value.trim().toLowerCase().split(/\s+/).filter(Boolean);
     cards.forEach(card=>{const match=(cat.value==='all'||cat.value===card.dataset.category)&&(size.value==='all'||size.value===card.dataset.sized)&&words.every(w=>card.dataset.query.includes(w));if(match)matches++;const show=match&&matches<=limit;card.hidden=!show;if(show)shown++});
-    count.textContent='Showing '+shown+' of '+matches+' designs';empty.hidden=matches!==0;more.hidden=shown>=matches;chips.forEach(c=>c.setAttribute('aria-pressed',String(c.dataset.filter===cat.value)));
+    count.textContent=count.dataset.countTemplate.replace('{shown}',shown).replace('{matches}',matches);empty.hidden=matches!==0;more.hidden=shown>=matches;chips.forEach(c=>c.setAttribute('aria-pressed',String(c.dataset.filter===cat.value)));
   }
   function update(){const url=new URL(location.href);if(cat.value==='all')url.searchParams.delete('cat');else url.searchParams.set('cat',cat.value);if(search.value.trim())url.searchParams.set('q',search.value.trim());else url.searchParams.delete('q');history.replaceState(null,'',url);render(true)}
   search.addEventListener('input',update);cat.addEventListener('change',update);size.addEventListener('change',()=>render(true));chips.forEach(c=>c.addEventListener('click',()=>{cat.value=c.dataset.filter;update()}));more.addEventListener('click',()=>{limit+=24;render(false)});render(true)
 })();
 </script>
 </Layout>
+
