@@ -42,7 +42,7 @@ const footer=[['About FENVI','/about/'],['Why Choose Us','/about/#why'],['Custom
       <details class="footer-column" open><summary>Company &amp; Support</summary><ul>{footer.map(([name,href])=><li><a href={href}>{name}</a></li>)}</ul></details>
       <div class="footer-contact"><h3>Contact Us</h3><p class="legal-name">{company}</p><p><Icon name="pin" size={17}/> Guangzhou, China</p><p><Icon name="chat" size={17}/><a href={whatsapp} target="_blank" rel="noopener noreferrer">{phone}</a></p><p><Icon name="mail" size={17}/><a href={'mailto:'+email}>{email}</a></p><p><Icon name="globe" size={17}/><a href="/">fenvi.fun</a></p><a class="button footer-button" href={quoteURL()} target="_blank" rel="noopener noreferrer">Get a Quote <Icon name="arrow" size={16}/></a></div>
     </div>
-    <div class="wrap footer-bottom"><span>© <span data-copyright-year>{new Date().getUTCFullYear()}</span> FENVI. All rights reserved.</span><div><a href="/privacy/">Privacy Notice</a><a href="/terms/">Sales Information</a></div></div>
+    <div class="wrap footer-bottom"><span>© <span data-copyright-year>{new Date().getUTCFullYear()}</span> FENVI. All rights reserved.</span><div><a href="/privacy/">Privacy Notice</a><a href="/terms/">Sales Information</a><button type="button" class="fenvi-cookie-settings" data-analytics-settings>Cookie settings</button></div></div>
   </footer>
   <a class="floating-contact" href={whatsapp} target="_blank" rel="noopener noreferrer" aria-label="Contact FENVI on WhatsApp"><Icon name="chat" size={24}/><span>WhatsApp</span></a>
   <script is:inline>
@@ -61,5 +61,28 @@ const footer=[['About FENVI','/about/'],['Why Choose Us','/about/#why'],['Custom
       if(matchMedia('(max-width: 760px)').matches)document.querySelectorAll('.footer-column').forEach(d=>d.removeAttribute('open'));
     })();
   </script>
+  <section id="fenvi-consent-banner" class="fenvi-consent" aria-label="Analytics cookies" hidden>
+    <h2>Analytics cookies</h2>
+    <p>With your permission, we use Google Analytics to understand website visits and improve our products and services. Optional analytics cookies are off unless you accept.</p>
+    <a href="/privacy/">Privacy Notice</a>
+    <div class="fenvi-consent-actions">
+      <button type="button" data-analytics-choice="reject">Reject optional cookies</button>
+      <button type="button" data-analytics-choice="accept">Accept analytics</button>
+    </div>
+  </section>
+  <style is:global>
+    .fenvi-consent[hidden]{display:none!important}
+    .fenvi-consent{position:fixed;inset-inline-start:16px;bottom:16px;z-index:1000;width:min(420px,calc(100% - 32px));max-height:calc(100dvh - 32px);overflow:auto;background:#fff;color:#24312b;border:1px solid #d7d9d5;border-radius:14px;padding:20px;box-shadow:0 8px 30px #0002;font-size:14px;line-height:1.55;text-align:start}
+    .fenvi-consent h2{font-size:18px;line-height:1.3;margin:0 0 8px;color:#24312b}
+    .fenvi-consent p{margin:0 0 8px}
+    .fenvi-consent a,.fenvi-cookie-settings{text-decoration:underline;text-underline-offset:3px}
+    .fenvi-consent-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+    .fenvi-consent-actions button{flex:1 1 145px;padding:10px 12px;background:#fff;color:#24312b;border:1px solid #8b938d;border-radius:7px;cursor:pointer;font-size:14px;font-weight:600;line-height:1.4}
+    .fenvi-consent-actions button:hover{background:#f0f2ee}
+    .fenvi-cookie-settings{background:none;border:0;color:inherit;font:inherit;cursor:pointer;padding:0;white-space:normal}
+    .fenvi-consent button:focus-visible,.fenvi-cookie-settings:focus-visible{outline:2px solid #8a6c33;outline-offset:3px}
+    @media(max-width:600px){.fenvi-consent{bottom:68px;inset-inline-start:12px;width:calc(100% - 24px);padding:16px}}
+  </style>
+  <script is:inline src="/fenvi-analytics.js" defer></script>
 </body></html>
 
