@@ -2,6 +2,7 @@ import fs from 'node:fs/promises';
 import path from 'node:path';
 import {fileURLToPath} from 'node:url';
 import {locales,localPath} from './locale.mjs';
+import {writeIndexNowManifest} from '../indexnow-manifest.mjs';
 
 const origin='https://fenvi.fun';
 const dictionaryFiles=['ui.txt','home.txt','about.txt','faq.txt','products.txt'];
@@ -163,6 +164,7 @@ export async function buildLocales(dir){
  }
  const sitemap='<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">'+[...sitemapPaths].flatMap(p=>locales.map(([l])=>'<url><loc>'+origin+localPath(p,l)+'</loc>'+locales.map(([a])=>'<xhtml:link rel="alternate" hreflang="'+a+'" href="'+origin+localPath(p,a)+'"/>').join('')+'<xhtml:link rel="alternate" hreflang="x-default" href="'+origin+p+'"/></url>')).join('')+'</urlset>';
  await fs.writeFile(path.join(dir,'sitemap.xml'),sitemap);
+ await writeIndexNowManifest(dir,sitemap);
  console.log('FENVI i18n: generated '+(sitemapPaths.size*locales.length)+' localized URLs across '+locales.length+' languages.');
 }
 export default function fenviLocales(){

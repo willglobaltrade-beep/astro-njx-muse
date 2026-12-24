@@ -1,0 +1,48 @@
+name: FENVI IndexNow
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+  schedule:
+    - cron: '23 3 * * *'
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: fenvi-indexnow-production
+  cancel-in-progress: false
+jobs:
+  notify:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Restore last accepted production snapshot
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          mkdir -p previous
+          result=$(gh api "repos/$GITHUB_REPOSITORY/actions/artifacts?name=fenvi-indexnow-state&per_page=100")
+          run_id=$(jq -r --arg run "$GITHUB_RUN_ID" '[.artifacts[] | select(.expired == false and (.workflow_run.id|tostring) != $run)] | sort_by(.created_at) | last | .workflow_run.id // empty' <<< "$result")
+          if [ -n "$run_id" ]; then
+            gh run download "$run_id" -R "$GITHUB_REPOSITORY" -n fenvi-indexnow-state -D previous
+            test -s previous/indexnow-state.json
+          else
+            echo 'No previous accepted snapshot; initial submission.'
+          fi
+      - name: Submit changed production URLs
+        run: node scripts/indexnow-submit.mjs previous/indexnow-state.json
+      - name: Preserve accepted snapshot for the next deployment
+        uses: actions/upload-artifact@v4
+        with:
+          name: fenvi-indexnow-state
+          path: indexnow-state.json
+          if-no-files-found: error
+          retention-days: 90
