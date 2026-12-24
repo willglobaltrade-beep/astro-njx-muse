@@ -1,0 +1,17 @@
+---
+import {categoryOf,productURL,quoteURL,type Product} from '../lib/fenvi';
+import Icon from './Icon.astro';
+const {product:p,filterable=false} = Astro.props as {product:Product;filterable?:boolean};
+const group=categoryOf(p.category);
+---
+<article class="product-card" data-product={filterable?'true':undefined} data-category={group?.slug} data-query={filterable?`${p.name} ${p.sku} ${group?.name}`.toLowerCase():undefined} data-sized={p.size?'yes':'no'}>
+  <a class="product-photo" href={productURL(p)} aria-label={'View '+p.name}><img src={p.image} width={p.width} height={p.height} alt={p.name+' — '+p.sku} loading="lazy" decoding="async"/></a>
+  <div class="product-content">
+    <p class="product-type">{group?.name||'Inflatables'}</p>
+    <h3><a href={productURL(p)}>{p.name}</a></h3>
+    <p class="product-model">{p.sku}</p>
+    <dl class="specs"><div><dt>Size</dt><dd>{p.size||'Contact us'}</dd></div>{p.shippingWeightKg!=null&&<div><dt>Shipping weight</dt><dd>{p.shippingWeightKg} kg</dd></div>}</dl>
+    <a class="product-quote" href={quoteURL(p)} target="_blank" rel="noopener noreferrer">Request a quote <Icon name="arrow" size={16}/></a>
+    <a class="detail-link" href={productURL(p)}>View details</a>
+  </div>
+</article>

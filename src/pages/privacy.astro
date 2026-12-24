@@ -1,0 +1,7 @@
+---
+import Layout from '../layouts/Layout.astro';
+import {company,email} from '../lib/fenvi';
+---
+<Layout title="Privacy Notice | FENVI" description="Information about enquiries sent to FENVI.">
+<main class="section wrap legal" id="main-content"><h1>Privacy Notice</h1><p>This website is operated by {company}. The website provides product information and contact links; it does not require an account or process online payments.</p><h2>Contacting FENVI</h2><p>If you contact us through email or WhatsApp, we receive the information you choose to share so that we can respond to your enquiry and discuss an order. Avoid sending payment credentials or unnecessary sensitive information.</p><h2>Third-party services</h2><p>WhatsApp and email links are handled by their respective services. Their own privacy terms apply. Our hosting service may process technical information required to deliver and secure the website.</p><h2>Privacy enquiries</h2><p>For questions or requests concerning the information you have sent to FENVI, contact <a href={'mailto:'+email}>{email}</a>.</p></main>
+</Layout>

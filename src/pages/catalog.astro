@@ -1,111 +1,29 @@
 ---
-// Catalog — a single filterable grid: category / size / colour selects, a max
-// price slider and sorting, matching the prototype's slim filter bar. Reads
-// ?cat= and ?tag= (NEW IN / LAST CHANCE) from the URL.
 import Layout from '../layouts/Layout.astro';
+import ProductCard from '../components/ProductCard.astro';
+import {products,categories} from '../lib/fenvi';
 ---
-
-<Layout title="Clothing — NOBLE MUSE" description="The Noble Muse catalogue: dresses, blouses, knitwear, tailoring and denim in ink, cream and mulberry.">
-  <main class="mx-auto max-w-[1640px] px-4 pt-[84px] sm:px-5 sm:pt-[80px] lg:px-9">
-    <div class="mb-11 flex flex-col gap-3">
-      <div class="cap-xs text-muted">HOME / <span data-crumb>CLOTHING</span></div>
-      <h1 class="m-0 text-[30px] font-normal tracking-[0.2em]" data-title>CLOTHING</h1>
-      <div class="text-[11px] tracking-[0.08em] text-soft" data-count></div>
-    </div>
-
-    <div class="mb-6 border-y border-line py-3 sm:mb-11 sm:py-4">
-      <details data-f-details open>
-        <summary class="cap flex cursor-pointer list-none items-center justify-between text-muted sm:hidden [&::-webkit-details-marker]:hidden">
-          <span>Filters &amp; sort</span><span class="text-[10px]">▾</span>
-        </summary>
-        <div class="flex flex-col gap-4 pt-4 sm:flex-row sm:flex-wrap sm:items-center sm:justify-between sm:gap-6 sm:pt-0">
-          <div class="flex flex-col gap-4 sm:flex-row sm:flex-wrap sm:items-center sm:gap-6">
-            <select data-f-cat class="cap border-none bg-transparent"></select>
-            <select data-f-size class="cap border-none bg-transparent"></select>
-            <select data-f-color class="cap border-none bg-transparent"></select>
-            <div class="flex items-center gap-3">
-              <span class="cap text-muted">Max</span>
-              <input data-f-price type="range" min="40" max="300" step="10" value="300" class="w-[130px]" />
-              <span class="text-[11px]" data-f-price-label>€300</span>
-            </div>
-          </div>
-          <select data-f-sort class="cap border-none bg-transparent">
-            <option value="newest">Sort: Newest</option>
-            <option value="low">Sort: Price low to high</option>
-            <option value="high">Sort: Price high to low</option>
-          </select>
-        </div>
-      </details>
-      <script is:inline>
-        (function () {
-          var d = document.querySelector('[data-f-details]');
-          if (d && window.matchMedia('(max-width: 639px)').matches) d.removeAttribute('open');
-        })();
-      </script>
-    </div>
-
-    <div data-grid class="grid grid-cols-2 gap-4 lg:grid-cols-4"></div>
-  </main>
-
-  <script>
-    import { wishlist } from '../lib/stores';
-    import { esc, cardHTML } from '../lib/card';
-
-    const DATA = JSON.parse(document.body.dataset.muse!);
-    const PRODUCTS: any[] = DATA.products;
-    const CATS: string[] = DATA.cats;
-    const $ = <T extends HTMLElement = HTMLElement>(s: string) => document.querySelector(s) as T | null;
-
-    const qs = new URLSearchParams(location.search);
-    const F = {
-      cat: qs.get('cat') && CATS.includes(qs.get('cat')!) ? qs.get('cat')! : 'All',
-      tag: qs.get('tag') ?? '',
-      size: 'All', color: 'All', price: 300, sort: 'newest',
-    };
-
-    const sizes = ['All', 'XS', 'S', 'M', 'L', 'XL', '26', '27', '28', '29', '30', '31', 'ONE SIZE'];
-    const colors = ['All', ...new Set(PRODUCTS.flatMap((p) => p.colors.map((c: any) => c.name)))];
-    ($('[data-f-cat]') as HTMLSelectElement).innerHTML = ['All', ...CATS].map((c) => `<option value="${esc(c)}" ${c === F.cat ? 'selected' : ''}>${c === 'All' ? 'Category: All' : esc(c)}</option>`).join('');
-    ($('[data-f-size]') as HTMLSelectElement).innerHTML = sizes.map((s) => `<option value="${esc(s)}">${s === 'All' ? 'Size: All' : esc(s)}</option>`).join('');
-    ($('[data-f-color]') as HTMLSelectElement).innerHTML = colors.map((c) => `<option value="${esc(c)}">${c === 'All' ? 'Colour: All' : esc(c)}</option>`).join('');
-
-    function title() {
-      if (F.tag === 'NEW IN') return 'NEW IN';
-      if (F.tag === 'LAST CHANCE') return 'LAST CHANCE';
-      return F.cat === 'All' ? 'CLOTHING' : F.cat.toUpperCase();
-    }
-    function render() {
-      let list = PRODUCTS.filter((p) =>
-        (F.cat === 'All' || p.cat === F.cat) &&
-        (F.size === 'All' || p.sizes.includes(F.size)) &&
-        (F.color === 'All' || p.colors.some((c: any) => c.name === F.color)) &&
-        p.price <= F.price
-      );
-      if (F.tag === 'NEW IN') list = list.filter((p) => p.badge === 'NEW IN');
-      if (F.tag === 'LAST CHANCE') list = list.filter((p) => p.badge === 'LAST CHANCE' || p.oldPrice);
-      list = [...list].sort((a, b) =>
-        F.sort === 'low' ? a.price - b.price :
-        F.sort === 'high' ? b.price - a.price :
-        Number(b.badge === 'NEW IN') - Number(a.badge === 'NEW IN'));
-      $('[data-title]')!.textContent = title();
-      $('[data-crumb]')!.textContent = title();
-      $('[data-count]')!.textContent = list.length + ' pieces';
-      $('[data-grid]')!.innerHTML = list.length
-        ? list.map((p) => `<div class="mb-10">${cardHTML(p, wishlist.get().includes(p.handle))}</div>`).join('')
-        : `<div class="cap-tag col-span-full py-20 text-center text-muted">Nothing matches those filters.</div>`;
-    }
-
-    $('[data-f-cat]')?.addEventListener('change', (e) => { F.cat = (e.target as HTMLSelectElement).value; F.tag = ''; render(); });
-    $('[data-f-size]')?.addEventListener('change', (e) => { F.size = (e.target as HTMLSelectElement).value; render(); });
-    $('[data-f-color]')?.addEventListener('change', (e) => { F.color = (e.target as HTMLSelectElement).value; render(); });
-    $('[data-f-price]')?.addEventListener('input', (e) => {
-      F.price = Number((e.target as HTMLInputElement).value);
-      $('[data-f-price-label]')!.textContent = '€' + F.price;
-      render();
-    });
-    $('[data-f-sort]')?.addEventListener('change', (e) => { F.sort = (e.target as HTMLSelectElement).value; render(); });
-    wishlist.subscribe(render);
-
-    render();
-  </script>
+<Layout title="Inflatable Product Catalog | FENVI" description="Explore FENVI wedding castles, bounce houses, water slides, bubble houses, obstacle courses, interactive games and custom inflatables. Browse by category and request a quote.">
+<main class="section wrap catalog-page" id="main-content">
+  <p class="breadcrumb"><a href="/">Home</a> / Products</p>
+  <div class="catalog-title"><h1>Our Collections</h1><p>Explore {products.length} inflatable designs. Listed sizes and shipping weights are for reference; contact us for exact specifications and pricing.</p></div>
+  <div class="catalog-controls"><label>Search products or model<input type="search" id="product-search" placeholder="e.g. white castle or FENVI-WC" autocomplete="off"/></label><label>Category<select id="category"><option value="all">All categories</option>{categories.map(c=><option value={c.slug}>{c.name}</option>)}</select></label><label>Size availability<select id="size-filter"><option value="all">All sizes</option><option value="yes">Listed sizes</option></select></label></div>
+  <div class="category-chips"><button data-filter="all" aria-pressed="true">All</button>{categories.map(c=><button data-filter={c.slug} aria-pressed="false">{c.name}</button>)}</div>
+  <p id="count" class="result-count" aria-live="polite">{products.length} designs</p>
+  <div class="product-grid" id="catalog-grid">{products.map(product=><ProductCard product={product} filterable={true}/>)}</div>
+  <p id="empty" hidden>No matching designs. Try another keyword or category.</p>
+  <div class="center-actions"><button class="button secondary" type="button" id="load-more">Load More Designs</button></div>
+</main>
+<script is:inline>
+(function(){
+  const cards=[...document.querySelectorAll('[data-product]')],search=document.querySelector('#product-search'),cat=document.querySelector('#category'),size=document.querySelector('#size-filter'),count=document.querySelector('#count'),empty=document.querySelector('#empty'),more=document.querySelector('#load-more'),chips=[...document.querySelectorAll('[data-filter]')];
+  const qs=new URLSearchParams(location.search);if([...cat.options].some(o=>o.value===qs.get('cat')))cat.value=qs.get('cat');if(qs.has('q'))search.value=qs.get('q');let limit=24;
+  function render(reset){if(reset)limit=24;let matches=0,shown=0;const words=search.value.trim().toLowerCase().split(/\s+/).filter(Boolean);
+    cards.forEach(card=>{const match=(cat.value==='all'||cat.value===card.dataset.category)&&(size.value==='all'||size.value===card.dataset.sized)&&words.every(w=>card.dataset.query.includes(w));if(match)matches++;const show=match&&matches<=limit;card.hidden=!show;if(show)shown++});
+    count.textContent='Showing '+shown+' of '+matches+' designs';empty.hidden=matches!==0;more.hidden=shown>=matches;chips.forEach(c=>c.setAttribute('aria-pressed',String(c.dataset.filter===cat.value)));
+  }
+  function update(){const url=new URL(location.href);if(cat.value==='all')url.searchParams.delete('cat');else url.searchParams.set('cat',cat.value);if(search.value.trim())url.searchParams.set('q',search.value.trim());else url.searchParams.delete('q');history.replaceState(null,'',url);render(true)}
+  search.addEventListener('input',update);cat.addEventListener('change',update);size.addEventListener('change',()=>render(true));chips.forEach(c=>c.addEventListener('click',()=>{cat.value=c.dataset.filter;update()}));more.addEventListener('click',()=>{limit+=24;render(false)});render(true)
+})();
+</script>
 </Layout>
