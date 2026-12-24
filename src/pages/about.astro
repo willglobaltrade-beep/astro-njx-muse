@@ -70,7 +70,7 @@ const service=[
         </div>
         <figure class="about-figure">
           <div class="about-image about-design-image" style="--position:0% 0%" role="img" aria-label="AI concept illustration of an inflatable manufacturing workshop"></div>
-          <figcaption>Manufacturing concept illustration.</figcaption>
+
         </figure>
       </div>
     </section>
@@ -85,7 +85,7 @@ const service=[
       <div class="about-cards about-design-cards">
         {design.map((step,i)=><article class="about-card"><div class="about-image about-design-image" style={'--position:'+step.pos} role="img" aria-label={step.alt}></div><div class="about-card-copy"><span class="about-step">{String(i+1).padStart(2,'0')}</span><h3>{step.title}</h3><p>{step.desc}</p></div></article>)}
       </div>
-      <p class="about-caption">Design concept illustrations.</p>
+
       <div class="about-customization"><h3>Customize Your Inflatable</h3><ul>{customization.map(item=><li><Icon name="check" size={17}/>{item}</li>)}</ul><a class="button" href={quoteURL()} target="_blank" rel="noopener noreferrer">Start Your Custom Project <Icon name="arrow" size={18}/></a></div>
     </section>
     <section class="section tint about-section" id="manufacturing">
@@ -94,7 +94,7 @@ const service=[
         <div class="about-cards about-process-cards">
           {process.map((step,i)=><article class="about-card"><div class="about-process-frame"><div class="about-image about-process-image" style={'--position:'+step.pos} role="img" aria-label={step.alt}></div></div><div class="about-card-copy"><span class="about-step">{String(i+1).padStart(2,'0')}</span><h3>{step.title}</h3><p>{step.desc}</p></div></article>)}
         </div>
-        <p class="about-caption">Illustrative manufacturing workflow.</p>
+
       </div>
     </section>
     <section class="section wrap about-section" id="quality">
