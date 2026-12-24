@@ -85,7 +85,7 @@ const service=[
       <div class="about-cards about-design-cards">
         {design.map((step,i)=><article class="about-card"><div class="about-image about-design-image" style={'--position:'+step.pos} role="img" aria-label={step.alt}></div><div class="about-card-copy"><span class="about-step">{String(i+1).padStart(2,'0')}</span><h3>{step.title}</h3><p>{step.desc}</p></div></article>)}
       </div>
-      <p class="about-caption">AI-generated design concept illustrations, not completed customer projects.</p>
+      <p class="about-caption">Design concept illustrations.</p>
       <div class="about-customization"><h3>Customize Your Inflatable</h3><ul>{customization.map(item=><li><Icon name="check" size={17}/>{item}</li>)}</ul><a class="button" href={quoteURL()} target="_blank" rel="noopener noreferrer">Start Your Custom Project <Icon name="arrow" size={18}/></a></div>
     </section>
     <section class="section tint about-section" id="manufacturing">
@@ -94,12 +94,12 @@ const service=[
         <div class="about-cards about-process-cards">
           {process.map((step,i)=><article class="about-card"><div class="about-process-frame"><div class="about-image about-process-image" style={'--position:'+step.pos} role="img" aria-label={step.alt}></div></div><div class="about-card-copy"><span class="about-step">{String(i+1).padStart(2,'0')}</span><h3>{step.title}</h3><p>{step.desc}</p></div></article>)}
         </div>
-        <p class="about-caption">AI-generated workflow illustrations — not photographs of our factory, equipment or individual inspection records.</p>
+        <p class="about-caption">Illustrative manufacturing workflow.</p>
       </div>
     </section>
     <section class="section wrap about-section" id="quality">
       <div class="split about-quality">
-        <figure class="about-figure"><div class="about-quality-frame"><div class="about-image about-process-image" style="--position:0% 100%" role="img" aria-label="AI illustration of stitching and reinforced anchoring point on an inflatable"></div></div><figcaption>AI-generated detail illustration. Actual materials and construction depend on the product specification.</figcaption></figure>
+        <figure class="about-figure"><div class="about-quality-frame"><div class="about-image about-process-image" style="--position:0% 100%" role="img" aria-label="AI illustration of stitching and reinforced anchoring point on an inflatable"></div></div><figcaption>Construction detail illustration. Actual materials and construction depend on the product specification.</figcaption></figure>
         <div class="split-copy"><p class="eyebrow">Quality &amp; Safety</p><h2>Quality in Every Detail.</h2><p>From materials and workmanship to packaging and accessories, we focus on the details that matter to your intended use. Ask us to confirm product-specific specifications and inspection arrangements before ordering.</p><ul class="about-checks">{checks.map(check=><li><Icon name="check" size={18}/>{check}</li>)}</ul></div>
       </div>
     </section>
