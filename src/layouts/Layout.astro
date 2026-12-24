@@ -6,7 +6,35 @@ const languages=[['en','English'],['de','Deutsch'],['fr','Français'],['it','Ita
 interface Props {title?:string;description?:string;ogImage?:string;noindex?:boolean}
 const {title='FENVI | Create Your Vibe.',description='Explore premium inflatables and custom designs for weddings, parties, commercial entertainment and rental businesses.',ogImage=marketing.wedding,noindex=false}=Astro.props;
 const canonical=new URL(Astro.url.pathname,origin).href;
-const organization={'@context':'https://schema.org','@type':'Organization',name:'FENVI',legalName:company,url:origin,logo:origin+logo,email,telephone:phone,address:{'@type':'PostalAddress',addressLocality:'Guangzhou',addressCountry:'CN'}};
+const organizationId=origin+'/#organization';
+const brandId=origin+'/#brand';
+const serviceDefinitions=[
+  ['design','Design & Customization','Personalize sizes, colors, shapes, materials and branding.','/about/#design'],
+  ['manufacturing','Factory Direct','Discuss direct manufacturing options and competitive production pricing.','/about/#manufacturing'],
+  ['inspection','Quality Inspection','Review the finished product and perform applicable checks.','/about/#quality'],
+  ['compliance','Quality & Certifications','Compliance requirements vary by product, intended use and destination. Contact us to confirm applicable documentation.','/about/#certifications'],
+  ['shipping','International Shipping','Express, air, rail and sea freight options depend on the product and destination.','/about/#delivery'],
+  ['stock','Regional Stock','Ask about available overseas stock and local delivery in Europe and Australia.','/about/#delivery'],
+  ['support','Customer Support','Product guidance, delivery coordination and after-sales support for your project.','/about/#contact'],
+];
+const organizationDescription='FENVI is a professional inflatable brand dedicated to creative, customizable inflatable products for customers worldwide. From wedding castles and water slides to interactive games and commercial designs, we help bring your ideas to life through product consultation, customized manufacturing and global delivery.';
+const organization={
+  '@context':'https://schema.org','@type':'Organization','@id':organizationId,
+  name:'FENVI',legalName:company,url:origin+'/',logo:origin+logo,
+  brand:{'@type':'Brand','@id':brandId,name:'FENVI',logo:origin+logo},
+  slogan:'Create Your Vibe.',description:organizationDescription,
+  email,telephone:phone,address:{'@type':'PostalAddress',addressLocality:'Guangzhou',addressCountry:'CN'},
+  areaServed:'Worldwide',
+  contactPoint:{'@type':'ContactPoint',contactType:'sales',telephone:phone,email,url:whatsapp},
+  ...(Astro.url.pathname==='/'||Astro.url.pathname==='/about/' ? {
+    hasOfferCatalog:{'@type':'OfferCatalog','@id':origin+'/#services',name:'Services',
+      itemListElement:serviceDefinitions.map(([id,name,description,href])=>({
+        '@type':'Offer',itemOffered:{'@type':'Service','@id':origin+'/#service-'+id,name,description,
+          url:origin+href,provider:{'@id':organizationId},areaServed:'Worldwide'}
+      }))
+    }
+  }:{}),
+};
 const nav=[['Home','/'],['Custom Design','/#custom'],['About Us','/about/'],['Contact','/#contact']];
 const footer=[['About FENVI','/about/'],['Why Choose Us','/about/#why'],['Custom Design','/#custom'],['Quality & Certifications','/about/#certifications'],['Shipping & Delivery','/about/#delivery'],['FAQs','/#faq']];
 ---

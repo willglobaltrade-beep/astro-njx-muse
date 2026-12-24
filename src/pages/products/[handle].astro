@@ -8,7 +8,7 @@ const {product:p}=Astro.props as {product:Product};
 const category=categoryOf(p.category);
 const related=products.filter(x=>x.sku!==p.sku && category?.keys.includes(x.category)).slice(0,4);
 const description=p.name+' — '+p.sku+(p.size?' | Listed size: '+p.size:'')+'. Request specifications, customization and shipping quotation from FENVI.';
-const ld={'@context':'https://schema.org','@type':'Product',name:p.name,sku:p.sku,image:origin+p.image,description,brand:{'@type':'Brand',name:'FENVI'}};
+const ld={'@context':'https://schema.org','@type':'Product',name:p.name,sku:p.sku,image:origin+p.image,description,brand:{'@type':'Brand','@id':origin+'/#brand',name:'FENVI'}};
 ---
 <Layout title={p.name+' | '+p.sku+' | FENVI'} description={description} ogImage={p.image}>
 <main class="section wrap" id="main-content">

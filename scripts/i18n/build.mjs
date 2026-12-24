@@ -86,6 +86,25 @@ export function localizeHtml(html,page,i,dict,names){
  // Preserve scripts, CSS and comments; localize only text and selected attributes.
  const token=/(<!--[\s\S]*?-->|<script\b[^>]*>[\s\S]*?<\/script\s*>|<style\b[^>]*>[\s\S]*?<\/style\s*>|<(?:[^>"']|"[^"]*"|'[^']*')+>|[^<]+)/gi;
  html=html.replace(token,part=>{
+   if(/^<script\b/i.test(part)&&/\btype=["']application\/ld\+json["']/i.test(part)){
+     // Localize the Organization vocabulary without changing identity or contact facts.
+     return part.replace(/^(<script\b[^>]*>)([\s\S]*?)(<\/script\s*>)$/i,(_,open,body,close)=>{
+       const data=JSON.parse(body);
+       if(data['@type']!=='Organization')return part;
+       const localize=value=>dict.get(value)||value;
+       for(const key of ['description','areaServed']) if(data[key])data[key]=localize(data[key]);
+       const catalog=data.hasOfferCatalog;
+       if(catalog){
+         catalog.name=localize(catalog.name);
+         for(const offer of catalog.itemListElement){
+           const service=offer.itemOffered;
+           for(const key of ['name','description','areaServed'])service[key]=localize(service[key]);
+           if(service.url.startsWith(origin+'/')) service.url=origin+localizedHref(service.url.slice(origin.length),lang);
+         }
+       }
+       return open+JSON.stringify(data).replace(/</g,'\\u003c')+close;
+     });
+   }
    if(/^<(?:script|style)\b|^<!--/i.test(part))return part;
    if(part.startsWith('<')){
      if(/^<html\b/i.test(part)) return '<html lang="'+lang+'"'+(lang==='ar'?' dir="rtl"':'')+'>';
