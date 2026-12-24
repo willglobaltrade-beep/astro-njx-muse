@@ -5,7 +5,7 @@ import {locales,localPath} from './locale.mjs';
 import {writeIndexNowManifest} from '../indexnow-manifest.mjs';
 
 const origin='https://fenvi.fun';
-const dictionaryFiles=['ui.txt','home.txt','about.txt','faq.txt','products.txt'];
+const dictionaryFiles=['ui.txt','home.txt','about.txt','faq.txt','products.txt','product-detail.txt'];
 const decode=s=>s.replace(/&(?:amp|lt|gt|quot|apos|#39|#x27|nbsp|#\d+|#x[0-9a-f]+);/gi,m=>{
   const name=m.slice(1,-1).toLowerCase();
   if(name.startsWith('#')) return String.fromCodePoint(name.startsWith('#x')?parseInt(name.slice(2),16):Number(name.slice(1)));
@@ -13,6 +13,10 @@ const decode=s=>s.replace(/&(?:amp|lt|gt|quot|apos|#39|#x27|nbsp|#\d+|#x[0-9a-f]
 });
 const esc=s=>String(s).replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[m]);
 const norm=s=>decode(s).trim().replace(/\s+/g,' ');
+function localizeSize(value,dict){
+ return value.replace(/\((listed size|height|diameter|size options)\)/g,(_,key)=>'('+ (dict.get(key)||key)+')')
+   .replace(/\b(Castle|bubble):/g,(_,key)=>(dict.get(key)||key)+':');
+}
 export async function loadDictionaries(){
  const dicts=locales.map(()=>new Map());
  for(const filename of dictionaryFiles){
@@ -68,8 +72,12 @@ function translation(value,dict,i,names){
  if(number)return countTemplates[i].replace('{n}',number[1])+' '+(dict.get(number[2])||number[2]);
  const design=key.match(/^(\d+) designs$/);if(design)return design[1]+' '+dict.get('designs');
  const model=key.match(/^Model (FENVI-[\w-]+)$/);if(model)return dict.get('Model')+' '+model[1];
- const size=key.match(/^(.+) \(listed size\)$/);if(size)return size[1]+' ('+dict.get('listed size')+')';
- const d=key.match(/^(.+?) — (FENVI-[\w-]+)(.*)$/);if(d&&names.has(d[1]))return names.get(d[1])+' — '+d[2]+d[3];
+ if(/\((listed size|height|diameter|size options)\)|\b(Castle|bubble):/.test(key))return localizeSize(key,dict);
+ const d=key.match(/^(.+?) — (FENVI-[\w-]+)(.*)$/);if(d&&names.has(d[1])){
+   const tail=d[3];
+   if(tail.startsWith('. ')&&dict.has(tail.slice(2)))return names.get(d[1])+' — '+d[2]+'. '+dict.get(tail.slice(2));
+   return names.get(d[1])+' — '+d[2]+tail;
+ }
  if(key.startsWith('View ')&&names.has(key.slice(5)))return dict.get('View details')+' — '+names.get(key.slice(5));
  return value;
 }
@@ -79,6 +87,21 @@ function attribute(tag,name,fn){
 }
 function alternateLinks(page){
  return locales.map(([l])=>'<link rel="alternate" hreflang="'+l+'" href="'+origin+localPath(page,l)+'">').join('')+'<link rel="alternate" hreflang="x-default" href="'+origin+page+'">';
+}
+function localizedProduct(data,lang,dict,names){
+ if(lang==="en")return data;
+ const name=data.name, prefix=name+' — '+data.sku+'. ';
+ const text=data.description.startsWith(prefix)?data.description.slice(prefix.length):data.description;
+ data.name=names.get(name)||name;
+ data.description=data.name+' — '+data.sku+'. '+(dict.get(text)||text);
+ if(data.category)data.category=dict.get(data.category)||data.category;
+ data.url=origin+localPath(new URL(data.url).pathname,lang);
+ for(const property of data.additionalProperty||[]){
+   const key=property.name;
+   property.name=dict.get(key)||key;
+   if(typeof property.value==='string')property.value=key==='Listed size'?localizeSize(property.value,dict):(dict.get(property.value)||property.value);
+ }
+ return data;
 }
 export function localizeHtml(html,page,i,dict,names){
  const [lang,label,short]=locales[i];
@@ -90,6 +113,9 @@ export function localizeHtml(html,page,i,dict,names){
      // Localize the Organization vocabulary without changing identity or contact facts.
      return part.replace(/^(<script\b[^>]*>)([\s\S]*?)(<\/script\s*>)$/i,(_,open,body,close)=>{
        const data=JSON.parse(body);
+       if(data['@type']==='Product'){
+         return open+JSON.stringify(localizedProduct(data,lang,dict,names)).replace(/</g,'\\u003c')+close;
+       }
        if(data['@type']!=='Organization')return part;
        const localize=value=>dict.get(value)||value;
        for(const key of ['description','areaServed']) if(data[key])data[key]=localize(data[key]);
