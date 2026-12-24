@@ -1,0 +1,215 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Icon from '../components/Icon.astro';
+import {company,email,phone,whatsapp,quoteURL,marketing} from '../lib/fenvi';
+
+const assets='/fenvi-assets/marketing/';
+const benefits=[
+  {icon:'factory',title:'Factory Direct',desc:'Discuss direct manufacturing options and competitive production pricing.'},
+  {icon:'design',title:'Custom Design',desc:'Personalize sizes, colors, shapes, materials and branding.'},
+  {icon:'shield',title:'Quality & Safety',desc:'Product specifications, material selection and applicable checks.'},
+  {icon:'design',title:'Creative Innovation',desc:'Explore new concepts for distinctive events and entertainment.'},
+  {icon:'globe',title:'Global Delivery',desc:'Flexible shipping solutions based on your destination and product.'},
+  {icon:'headset',title:'Professional Support',desc:'Practical help with consultation, delivery and after-sales questions.'},
+];
+const design=[
+  {title:'Concept Design',desc:'Discuss your idea, dimensions and intended use.',pos:'100% 0%',alt:'Illustrated pencil design sketch for an inflatable wedding castle'},
+  {title:'3D Modeling',desc:'Review the proposed shape, structure and appearance.',pos:'0% 100%',alt:'Illustrated computer screen with a 3D inflatable castle model'},
+  {title:'Visual Rendering',desc:'Confirm the design direction before production.',pos:'100% 100%',alt:'Illustrated rendered white inflatable wedding castle'},
+];
+const customization=['Custom Size','Custom Colors','Custom Shapes','Custom Logo','Material Options','Custom Features'];
+const process=[
+  {title:'Material Selection',desc:'Select suitable PVC or fabric specifications for the intended product.',pos:'0% 0%',alt:'Rolls of pastel and white material in an illustrative workshop'},
+  {title:'Precision Cutting',desc:'Prepare and cut panels according to the confirmed design.',pos:'50% 0%',alt:'Illustrative industrial cutting table with vinyl material'},
+  {title:'Sewing & Welding',desc:'Join material panels using suitable production techniques.',pos:'100% 0%',alt:'Illustrative sewing machine stitching two white PVC panels'},
+  {title:'Assembly & Reinforcement',desc:'Assemble product features and reinforce key areas where required.',pos:'0% 100%',alt:'Illustrative close-up of a reinforced inflatable anchoring patch'},
+  {title:'Quality Inspection',desc:'Review the finished product and perform applicable checks.',pos:'50% 100%',alt:'Illustrative white inflatable castle inflated for inspection'},
+  {title:'Packing & Shipping',desc:'Prepare the product, accessories and packaging for delivery.',pos:'100% 100%',alt:'Illustrative packed inflatable product and cartons on a pallet'},
+];
+const checks=['Material specifications','Reinforced stitching and key connection points','Anchoring system and structural details','Inflation and applicable stability checks','Blower and accessories check','Pre-shipment inspection'];
+const documents=[
+  ['EN 14960','Relevant inflatable play equipment safety documentation, where applicable.'],
+  ['EU conformity / CE','Applicable declarations and supporting product documents, if required.'],
+  ['EN 71','Relevant toy safety testing documentation, where applicable.'],
+  ['ASTM F963','Relevant U.S. toy safety testing documentation, where applicable.'],
+  ['Material testing','Available material and fire-resistance documentation as applicable.'],
+  ['Blower documentation','Applicable electrical safety and EMC documentation.'],
+];
+const regions=['Europe','North America','Oceania','Middle East','Latin America','Asia'];
+const service=[
+  {icon:'globe',title:'International Shipping',desc:'Express, air, rail and sea freight options depend on the product and destination.'},
+  {icon:'warehouse',title:'Regional Stock',desc:'Ask about available overseas stock and local delivery in Europe and Australia.'},
+  {icon:'headset',title:'Customer Support',desc:'Product guidance, delivery coordination and after-sales support for your project.'},
+];
+---
+<Layout title="About FENVI | Custom Inflatable Design & Global Supply" description="Learn about FENVI, our custom inflatable design and manufacturing approach, quality and documentation support, and international shipping options." ogImage={marketing.wedding}>
+  <main class="about-page" id="main-content">
+    <section class="about-hero" aria-labelledby="about-title">
+      <img src={marketing.wedding} alt="Elegant white inflatable wedding castle in a garden, AI-generated scene illustration" width="1920" height="640" loading="eager" fetchpriority="high"/>
+      <div class="about-hero-shade"></div>
+      <div class="wrap about-hero-copy">
+        <h1 id="about-title">About FENVI</h1>
+        <p class="about-hero-slogan">Create Your Vibe.</p>
+        <p>Designed for Joy. Built for Possibilities.</p>
+      </div>
+      <span class="concept-note">AI-generated scene illustration</span>
+    </section>
+    <section class="section wrap about-section" id="who-we-are">
+      <div class="split">
+        <div class="split-copy">
+          <p class="eyebrow">Who We Are</p>
+          <h2>More Than Inflatables.</h2>
+          <p>FENVI is a professional inflatable brand dedicated to creative, customizable products for customers worldwide. We bring design, craftsmanship and joyful experiences together.</p>
+          <p>From elegant wedding castles and bounce houses to slides, obstacle courses, bubble houses, interactive games and commercial inflatables, we help create experiences for rental businesses, events and entertainment venues.</p>
+          <p>Our approach brings together product consultation, custom design, manufacturing coordination, international delivery and after-sales support.</p>
+          <dl class="about-facts">
+            <div><dt>Brand</dt><dd>FENVI</dd></div>
+            <div><dt>Company</dt><dd>{company}</dd></div>
+            <div><dt>Location</dt><dd>Guangzhou, China</dd></div>
+            <div><dt>Services</dt><dd>OEM / ODM / Customization</dd></div>
+          </dl>
+        </div>
+        <figure class="about-figure">
+          <div class="about-image about-design-image" style="--position:0% 0%" role="img" aria-label="AI concept illustration of an inflatable manufacturing workshop"></div>
+          <figcaption>AI-generated manufacturing illustration — not a photograph of our facilities.</figcaption>
+        </figure>
+      </div>
+    </section>
+    <section class="section tint about-section" id="why">
+      <div class="wrap">
+        <div class="section-heading"><h2>Why Choose FENVI</h2><p>Solutions designed around your needs, from the first idea to delivery.</p></div>
+        <div class="advantages-grid about-benefits">{benefits.map(b=><article class="advantage"><Icon name={b.icon} size={37}/><h3>{b.title}</h3><p>{b.desc}</p></article>)}</div>
+      </div>
+    </section>
+    <section class="section wrap about-section" id="design">
+      <div class="section-heading"><p class="eyebrow">Design &amp; Customization</p><h2>From Your Idea to Reality.</h2><p>Share a reference, a sketch, a size or an idea. We will discuss the requirements and design possibilities for your inflatable.</p></div>
+      <div class="about-cards about-design-cards">
+        {design.map((step,i)=><article class="about-card"><div class="about-image about-design-image" style={'--position:'+step.pos} role="img" aria-label={step.alt}></div><div class="about-card-copy"><span class="about-step">{String(i+1).padStart(2,'0')}</span><h3>{step.title}</h3><p>{step.desc}</p></div></article>)}
+      </div>
+      <p class="about-caption">AI-generated design concept illustrations, not completed customer projects.</p>
+      <div class="about-customization"><h3>Customize Your Inflatable</h3><ul>{customization.map(item=><li><Icon name="check" size={17}/>{item}</li>)}</ul><a class="button" href={quoteURL()} target="_blank" rel="noopener noreferrer">Start Your Custom Project <Icon name="arrow" size={18}/></a></div>
+    </section>
+    <section class="section tint about-section" id="manufacturing">
+      <div class="wrap">
+        <div class="section-heading"><p class="eyebrow">Manufacturing Process</p><h2>Crafted with Care.<br/>Built for Performance.</h2><p>A product-focused production workflow, from material preparation to packaging and delivery. Processes vary by product and agreed specifications.</p></div>
+        <div class="about-cards about-process-cards">
+          {process.map((step,i)=><article class="about-card"><div class="about-process-frame"><div class="about-image about-process-image" style={'--position:'+step.pos} role="img" aria-label={step.alt}></div></div><div class="about-card-copy"><span class="about-step">{String(i+1).padStart(2,'0')}</span><h3>{step.title}</h3><p>{step.desc}</p></div></article>)}
+        </div>
+        <p class="about-caption">AI-generated workflow illustrations — not photographs of our factory, equipment or individual inspection records.</p>
+      </div>
+    </section>
+    <section class="section wrap about-section" id="quality">
+      <div class="split about-quality">
+        <figure class="about-figure"><div class="about-quality-frame"><div class="about-image about-process-image" style="--position:0% 100%" role="img" aria-label="AI illustration of stitching and reinforced anchoring point on an inflatable"></div></div><figcaption>AI-generated detail illustration. Actual materials and construction depend on the product specification.</figcaption></figure>
+        <div class="split-copy"><p class="eyebrow">Quality &amp; Safety</p><h2>Quality in Every Detail.</h2><p>From materials and workmanship to packaging and accessories, we focus on the details that matter to your intended use. Ask us to confirm product-specific specifications and inspection arrangements before ordering.</p><ul class="about-checks">{checks.map(check=><li><Icon name="check" size={18}/>{check}</li>)}</ul></div>
+      </div>
+    </section>
+    <section class="section tint about-section" id="certifications">
+      <div class="wrap">
+        <div class="section-heading"><p class="eyebrow">Certifications &amp; Testing</p><h2>Committed to Quality and Safety.</h2><p>Compliance depends on product type, intended use and destination market. Please contact us to confirm the applicable requirements and available documentation for your specific order.</p></div>
+        <div class="about-document-grid">{documents.map(([name,desc])=><article><Icon name="file" size={36}/><h3>{name}</h3><p>{desc}</p></article>)}</div>
+        <p class="about-caption">The references above describe potential documentation categories, not claims of product-wide certification.</p>
+        <div class="center-actions"><a class="button secondary" href={'mailto:'+email+'?subject=FENVI%20Product%20Compliance%20Documentation'}>Request Compliance Documents <Icon name="arrow" size={17}/></a></div>
+      </div>
+    </section>
+    <section class="section wrap about-section" id="delivery">
+      <div class="section-heading"><p class="eyebrow">Global Reach</p><h2>Made in China. Connected to the World.</h2><p>Discuss your destination and delivery requirements with our team.</p></div>
+      <div class="about-global">
+        <img src={assets+'about-world-map.webp'} alt="" loading="lazy" decoding="async" width="1536" height="1024"/>
+        <ul class="about-regions" aria-label="Regions for international delivery inquiries">{regions.map(region=><li>{region}</li>)}</ul>
+      </div>
+      <div class="about-services">{service.map(s=><article><Icon name={s.icon} size={32}/><h3>{s.title}</h3><p>{s.desc}</p></article>)}</div>
+      <div class="center-actions"><a href={quoteURL()} class="text-link" target="_blank" rel="noopener noreferrer">Discuss Your Delivery Options <Icon name="arrow" size={17}/></a></div>
+    </section>
+    <section class="about-vision tint" id="vision">
+      <div class="wrap"><p class="eyebrow">Our Vision</p><h2>Create Your Vibe.</h2><p class="about-vision-lead">Creating Joy. Inspiring Possibilities.</p><p>We believe inflatables are more than products. They bring people together, transform occasions and turn imagination into memorable experiences. Our goal is to combine creativity, thoughtful design and professional support to create lasting value for our customers.</p></div>
+    </section>
+    <section class="contact-section about-contact" id="contact"><div class="wrap"><h2>Let's Create Something Amazing.</h2><p>Have an idea or looking for an inflatable supplier? Tell us about your next project and let’s bring it to life.</p><div class="contact-buttons"><a class="button" href={whatsapp} target="_blank" rel="noopener noreferrer"><Icon name="chat" size={19}/> WhatsApp Us</a><a class="button secondary" href={'mailto:'+email}><Icon name="mail" size={19}/> Contact Us</a></div><p class="contact-email">{company}<br/>{email} · {phone}<br/>Guangzhou, China</p></div></section>
+  </main>
+</Layout>
+
+<style>
+.about-page .about-section{padding-block:clamp(48px,6vw,88px)}
+.about-hero{position:relative;isolation:isolate;display:grid;place-items:center;min-height:clamp(370px,39vw,600px);overflow:hidden;background:#d8d0c0;text-align:center}
+.about-hero>img,.about-hero-shade{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-1}
+.about-hero>img{object-position:center 55%}
+.about-hero-shade{background:linear-gradient(0deg,#17150fb3,#17150f73 56%,#17150f5c)}
+.about-hero-copy{padding-block:45px;color:white;max-width:920px}
+.about-hero-copy h1{font-size:clamp(47px,6.2vw,88px);letter-spacing:-.035em}
+.about-hero-copy p{color:#fff;font-size:clamp(15px,1.6vw,20px);margin-top:12px}
+.about-hero-copy .about-hero-slogan{font-family:Georgia,'Times New Roman',serif;color:#f0ddba;font-size:clamp(22px,2.7vw,37px);margin-top:13px}
+.about-hero .concept-note{bottom:12px;right:16px}
+.about-page .section-heading .eyebrow{color:var(--gold-dark);margin:0 0 12px;font-size:11px}
+.about-facts{display:grid;grid-template-columns:1fr 1fr;gap:14px 20px;margin:25px 0 0;border-top:1px solid var(--line);padding-top:20px}
+.about-facts div{min-width:0}
+.about-facts dt{font-size:12px;color:var(--muted)}
+.about-facts dd{font-size:14px;font-weight:600;margin:3px 0 0;overflow-wrap:anywhere}
+.about-image{width:100%;background-repeat:no-repeat;background-position:var(--position);background-color:#e6dfd3}
+.about-design-image{aspect-ratio:3/2;background-image:url('/fenvi-assets/marketing/about-design.webp');background-size:200% 200%}
+.about-figure .about-image{border-radius:4px}
+.about-figure figcaption,.about-caption{color:var(--muted);font-size:12px;line-height:1.6;margin-top:10px}
+.about-caption{text-align:center;margin:18px auto 0;max-width:760px}
+.about-benefits{gap:15px 22px}
+.about-benefits>.advantage{background:white;border:1px solid var(--line);border-radius:4px;padding:32px 20px}
+.about-cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
+.about-card{min-width:0;display:flex;flex-direction:column;background:white;border:1px solid var(--line);border-radius:4px;overflow:hidden}
+.about-card-copy{padding:20px 21px 24px;flex:1}
+.about-card-copy h3{margin:5px 0 8px;font-size:18px}
+.about-card-copy p{font-size:14px;line-height:1.6}
+.about-step{color:var(--gold-dark);font-size:12px;font-weight:700;letter-spacing:.1em}
+.about-customization{text-align:center;border-top:1px solid var(--line);margin-top:36px;padding-top:30px}
+.about-customization h3{font-size:20px}
+.about-customization ul{display:flex;flex-wrap:wrap;justify-content:center;gap:12px 18px;list-style:none;padding:0;margin:20px auto 25px}
+.about-customization li{padding:9px 15px;border:1px solid var(--line);display:flex;align-items:center;gap:8px;font-size:14px;border-radius:3px}
+.about-customization .line-icon,.about-checks .line-icon{color:var(--gold-dark)}
+.about-process-frame,.about-quality-frame{aspect-ratio:4/3;position:relative;overflow:hidden;background:#e6dfd3}
+.about-process-image{position:absolute;left:0;top:50%;transform:translateY(-50%);aspect-ratio:1;background-image:url('/fenvi-assets/marketing/about-process.webp');background-size:300% 200%}
+.about-quality-frame{border-radius:4px}
+.about-checks{list-style:none;display:grid;gap:12px;padding:0;margin:23px 0 0}
+.about-checks li{display:flex;gap:11px;align-items:flex-start;color:var(--ink);font-size:15px}
+.about-checks .line-icon{margin-top:2px}
+.about-document-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.about-document-grid article{min-width:0;padding:24px 20px;text-align:center;background:white;border:1px solid var(--line);border-radius:4px}
+.about-document-grid .line-icon,.about-services .line-icon{color:var(--gold);margin-bottom:14px}
+.about-document-grid h3,.about-services h3{margin-bottom:9px;font-size:17px}
+.about-document-grid p,.about-services p{font-size:14px;line-height:1.65}
+.about-global{max-width:1020px;margin:auto;border:1px solid var(--line);background:var(--tint);overflow:hidden;border-radius:4px}
+.about-global img{display:block;width:100%;height:auto;aspect-ratio:3/2;object-fit:contain}
+.about-regions{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));list-style:none;margin:0;padding:0;background:white;border-top:1px solid var(--line)}
+.about-regions li{text-align:center;padding:13px 8px;font-size:14px;font-weight:600;border-bottom:1px solid var(--line)}
+.about-regions li:nth-child(n+4){border-bottom:0}
+.about-services{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:25px;text-align:center;margin:34px auto 0}
+.about-services article{padding:11px 20px}
+.about-vision{text-align:center;padding-block:clamp(60px,8vw,110px)}
+.about-vision h2{font-size:clamp(42px,6vw,72px);color:var(--gold-dark)}
+.about-vision-lead{font-size:clamp(18px,2vw,24px);color:var(--ink);margin:18px 0 12px;font-weight:600}
+.about-vision p:last-child{max-width:690px;margin:0 auto;line-height:1.8;font-size:16px}
+.about-contact .contact-email{font-size:13px;line-height:1.8}
+@media(max-width:760px){
+  .about-hero{min-height:350px}
+  .about-hero-copy h1{font-size:48px}
+  .about-page .section-heading{margin-bottom:26px}
+  .about-page .split{gap:28px}
+  .about-cards,.about-document-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+  .about-benefits{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+  .about-benefits>.advantage{padding:20px 12px}
+  .about-benefits h3{font-size:16px}
+  .about-benefits p{font-size:13px}
+  .about-card-copy{padding:13px 12px 16px}
+  .about-card-copy h3{font-size:15px;margin:3px 0 6px}
+  .about-card-copy p{font-size:13px}
+  .about-customization ul{gap:7px;margin:18px auto 21px}
+  .about-customization li{font-size:12px;padding:8px 10px;gap:5px}
+  .about-document-grid article{padding:18px 12px}
+  .about-document-grid h3{font-size:15px}
+  .about-document-grid p{font-size:13px}
+  .about-regions{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .about-regions li:nth-child(n+4){border-bottom:1px solid var(--line)}
+  .about-regions li:nth-child(n+5){border-bottom:0}
+  .about-services{grid-template-columns:1fr;gap:0}
+  .about-services article{padding:18px 10px;border-bottom:1px solid var(--line)}
+  .about-services article:last-child{border-bottom:0}
+  .about-vision p:last-child{font-size:15px}
+}
+@media(max-width:360px){.about-design-cards{grid-template-columns:1fr}.about-facts{grid-template-columns:1fr}.about-hero-copy h1{font-size:43px}}
+</style>

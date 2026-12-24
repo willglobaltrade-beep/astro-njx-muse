@@ -6,8 +6,8 @@ interface Props {title?:string;description?:string;ogImage?:string;noindex?:bool
 const {title='FENVI | Create Your Vibe.',description='Explore premium inflatables and custom designs for weddings, parties, commercial entertainment and rental businesses.',ogImage=marketing.wedding,noindex=false}=Astro.props;
 const canonical=new URL(Astro.url.pathname,origin).href;
 const organization={'@context':'https://schema.org','@type':'Organization',name:'FENVI',legalName:company,url:origin,logo:origin+logo,email,telephone:phone,address:{'@type':'PostalAddress',addressLocality:'Guangzhou',addressCountry:'CN'}};
-const nav=[['Home','/'],['Custom Design','/#custom'],['About Us','/#about'],['Contact','/#contact']];
-const footer=[['About FENVI','/#about'],['Why Choose Us','/#why'],['Custom Design','/#custom'],['Quality & Certifications','/#quality'],['Shipping & Delivery','/#delivery'],['FAQs','/#faq']];
+const nav=[['Home','/'],['Custom Design','/#custom'],['About Us','/about/'],['Contact','/#contact']];
+const footer=[['About FENVI','/about/'],['Why Choose Us','/about/#why'],['Custom Design','/#custom'],['Quality & Certifications','/about/#certifications'],['Shipping & Delivery','/about/#delivery'],['FAQs','/#faq']];
 ---
 <!doctype html>
 <html lang="en">
@@ -28,7 +28,7 @@ const footer=[['About FENVI','/#about'],['Why Choose Us','/#why'],['Custom Desig
       <nav class="site-nav" id="main-nav" aria-label="Main navigation">
         <a href="/">Home</a>
         <details class="nav-products"><summary>Products <span aria-hidden="true">⌄</span></summary><div class="nav-dropdown"><a href="/catalog/">All Products</a>{categories.map(c=><a href={categoryURL(c.slug)}>{c.name}</a>)}</div></details>
-        {nav.slice(1).map(([name,href])=><a href={href}>{name}</a>)}
+        {nav.slice(1).map(([name,href])=><a href={href} aria-current={href===Astro.url.pathname?"page":undefined}>{name}</a>)}
       </nav>
       <div class="nav-actions"><a class="search-link" href="/catalog/#product-search" aria-label="Search products"><Icon name="search" size={22}/></a><a class="button small" href={quoteURL()} target="_blank" rel="noopener noreferrer">Get a Quote</a></div>
     </div>
