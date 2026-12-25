@@ -1,3 +1,4 @@
 User-agent: *
 Allow: /
 Sitemap: https://fenvi.fun/sitemap.xml
+Sitemap: https://fenvi.fun/sitemap-images.xml
