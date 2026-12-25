@@ -20,23 +20,13 @@ const categoryDescriptions:Record<string,string>={
 const categoryDescription=categoryDescriptions[category?.slug||'event-inflatables'];
 const customization='Discuss available sizes, colors, shapes, materials, branding and features for this design.';
 const description=p.name+' — '+p.sku+'. '+categoryDescription;
-const url=origin+productURL(p);
-const ld={
-  '@context':'https://schema.org','@type':'Product','@id':url+'#product',url,
-  name:p.name,sku:p.sku,image:origin+p.image,description,
-  category:category?.name,brand:{'@type':'Brand','@id':origin+'/#brand',name:'FENVI'},
-  additionalProperty:[
-    ...(p.size?[{'@type':'PropertyValue',name:'Listed size',value:p.size}]:[]),
-    ...(p.shippingWeightKg!=null?[{'@type':'PropertyValue',name:'Shipping weight (reference)',value:p.shippingWeightKg,unitCode:'KGM',unitText:'kg'}]:[]),
-    {'@type':'PropertyValue',name:'Customization options',value:customization},
-  ],
-};
+// Quote-only products have no public offer or product-specific rating.
+// Use page and breadcrumb markup until eligible product data is available.
 ---
 <Layout title={p.name+' | '+p.sku+' | FENVI Inflatables'} description={description} ogImage={p.image}>
-<main class="section wrap" id="main-content">
-  <script type="application/ld+json" set:html={JSON.stringify(ld)}/>
-  <p class="breadcrumb"><a href="/">Home</a> / <a href="/catalog/">Products</a> / {category&&<a href={categoryURL(category.slug)}>{category.name}</a>}</p>
-  <article class="detail-grid"><a class="detail-photo" href={p.image} target="_blank" rel="noopener noreferrer" aria-label="Open full product image"><img src={p.image} alt={p.name+' — '+p.sku} width={p.width} height={p.height} fetchpriority="high"/></a><div class="detail-copy"><p class="eyebrow">{category?.name}</p><h1>{p.name}</h1><p class="detail-model">Model {p.sku}</p><p>{categoryDescription}</p><p class="detail-price">Request a Quote</p><dl class="detail-specs"><div><dt>Listed size</dt><dd>{p.size||'Contact us for size'}</dd></div><div><dt>Shipping weight (reference)</dt><dd>{p.shippingWeightKg!=null?p.shippingWeightKg+' kg':'Contact us'}</dd></div></dl><p>{customization}</p><p>Tell us your intended use, destination, quantity and customization requirements. We will confirm exact dimensions, configuration, price and delivery options.</p><div class="detail-actions"><a class="button" href={quoteURL(p)} target="_blank" rel="noopener noreferrer"><Icon name="chat" size={19}/> Request via WhatsApp</a><a class="button secondary" href={'mailto:'+email+'?subject='+encodeURIComponent('Quotation: '+p.name+' '+p.sku)+'&body='+encodeURIComponent('Hello FENVI Inflatables, I would like a quote for '+p.name+' ('+p.sku+'). '+origin+productURL(p))}><Icon name="mail" size={18}/> Email Inquiry</a></div><p class="small-note">Product specifications and availability are confirmed in your quotation.</p></div></article>
+<main class="section wrap" id="main-content" itemscope itemtype="https://schema.org/WebPage">
+  <p class="breadcrumb" itemprop="breadcrumb" itemscope itemtype="https://schema.org/BreadcrumbList"><span itemprop="itemListElement" itemscope itemtype="https://schema.org/ListItem"><a itemprop="item" href="/"><span itemprop="name">Home</span></a><meta itemprop="position" content="1"/></span> / <span itemprop="itemListElement" itemscope itemtype="https://schema.org/ListItem"><a itemprop="item" href="/catalog/"><span itemprop="name">Products</span></a><meta itemprop="position" content="2"/></span> / {category&&<span itemprop="itemListElement" itemscope itemtype="https://schema.org/ListItem"><a itemprop="item" href={categoryURL(category.slug)}><span itemprop="name">{category.name}</span></a><meta itemprop="position" content="3"/></span>}</p>
+  <article class="detail-grid"><a class="detail-photo" href={p.image} target="_blank" rel="noopener noreferrer" aria-label="Open full product image"><img src={p.image} alt={p.name+' — '+p.sku} width={p.width} height={p.height} fetchpriority="high"/></a><div class="detail-copy"><p class="eyebrow">{category?.name}</p><h1 itemprop="name">{p.name}</h1><p class="detail-model">Model {p.sku}</p><p itemprop="description">{categoryDescription}</p><p class="detail-price">Request a Quote</p><dl class="detail-specs"><div><dt>Listed size</dt><dd>{p.size||'Contact us for size'}</dd></div><div><dt>Shipping weight (reference)</dt><dd>{p.shippingWeightKg!=null?p.shippingWeightKg+' kg':'Contact us'}</dd></div></dl><p>{customization}</p><p>Tell us your intended use, destination, quantity and customization requirements. We will confirm exact dimensions, configuration, price and delivery options.</p><div class="detail-actions"><a class="button" href={quoteURL(p)} target="_blank" rel="noopener noreferrer"><Icon name="chat" size={19}/> Request via WhatsApp</a><a class="button secondary" href={'mailto:'+email+'?subject='+encodeURIComponent('Quotation: '+p.name+' '+p.sku)+'&body='+encodeURIComponent('Hello FENVI Inflatables, I would like a quote for '+p.name+' ('+p.sku+'). '+origin+productURL(p))}><Icon name="mail" size={18}/> Email Inquiry</a></div><p class="small-note">Product specifications and availability are confirmed in your quotation.</p></div></article>
   {related.length>0&&<section class="related"><div class="section-heading"><h2>Explore More Designs</h2></div><div class="product-grid">{related.map(product=><ProductCard product={product}/>)}</div></section>}
 </main>
 </Layout>
