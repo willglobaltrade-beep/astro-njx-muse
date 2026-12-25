@@ -19,7 +19,7 @@ export const categories = [
   {slug:'event-inflatables', name:'Event & Custom Inflatables', keys:['event-inflatables','other-inflatables']},
 ];
 export const categoryOf = (key:string) => categories.find(c=>c.keys.includes(key));
-export const categoryURL = (slug:string) => '/catalog/?cat='+encodeURIComponent(slug);
+export const categoryURL = (slug:string) => '/collections/'+slug+'/';
 export const productURL = (p:Product) => '/products/'+p.sku.toLowerCase()+'/';
 export const quoteURL = (p?:Product) => whatsapp+'?text='+encodeURIComponent(p
   ? 'Hello FENVI Inflatables, I would like a quote for '+p.name+' ('+p.sku+'). '+origin+productURL(p)+' Please confirm the specifications, price and shipping options.'

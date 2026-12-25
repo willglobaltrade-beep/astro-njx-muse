@@ -1,0 +1,49 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import ProductCard from '../../components/ProductCard.astro';
+import Icon from '../../components/Icon.astro';
+import { categories, products, categoryURL, categoryCover, quoteURL } from '../../lib/fenvi';
+type Category = (typeof categories)[number];
+export function getStaticPaths() {
+  return categories.map(category => ({params:{slug:category.slug},props:{category}}));
+}
+const {category} = Astro.props as {category:Category};
+const designs = products.filter(product => category.keys.includes(product.category));
+const descriptions:Record<string,string> = {
+  'wedding-castles': 'Explore wedding bounce houses for celebrations, photography and event rentals. FENVI Inflatables offers custom sizes, colors and details to suit your venue and event theme.',
+  'bounce-houses': 'Explore inflatable bounce houses and play combos for parties, rental businesses and recreation. Discuss your preferred size, features and custom design with FENVI Inflatables.',
+  'water-slides': 'Discover inflatable water slides for events, rental businesses and recreational venues. FENVI Inflatables can discuss slide layouts, dimensions and customization for your project.',
+  'bubble-houses': 'Explore inflatable bubble houses for celebrations, photography and immersive event experiences. Discuss the size, layout and accessories you need with FENVI Inflatables.',
+  'obstacle-courses': 'Explore inflatable obstacle courses for group activities, events and commercial entertainment. Discuss course layout, intended use and customization with FENVI Inflatables.',
+  'sports-inflatables': 'Discover interactive inflatable games for sports, events, team activities and rental businesses. FENVI Inflatables can discuss custom game formats, sizes and branding.',
+  'inflatable-parks': 'Explore inflatable park designs for larger entertainment and commercial projects. Discuss available space, layout, operating requirements and custom configurations with FENVI Inflatables.',
+  'event-inflatables': 'Explore event inflatables and custom designs for promotions, celebrations and special projects. FENVI Inflatables can discuss bespoke shapes, colors, branding and manufacturing options.'
+};
+const description = descriptions[category.slug];
+---
+<Layout title={category.name+' | FENVI Inflatables'} description={description} ogImage={categoryCover(category.slug)?.image}>
+  <main class="section wrap collection-page" id="main-content">
+    <nav class="breadcrumb" aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/catalog/">Products</a> / <span aria-current="page">{category.name}</span></nav>
+    <div class="catalog-title">
+      <h1>{category.name}</h1>
+      <p>{description}</p>
+      <div class="collection-actions">
+        <a class="button" href={quoteURL()} target="_blank" rel="noopener noreferrer">Get a Quote <Icon name="arrow" size={16}/></a>
+        <a class="button secondary" href="/catalog/">All Products</a>
+      </div>
+    </div>
+    <nav class="collection-links" aria-label="Our Collections">
+      {categories.map(c=><a href={categoryURL(c.slug)} aria-current={c.slug===category.slug?'page':undefined}>{c.name}</a>)}
+    </nav>
+    <p class="result-count">{designs.length} designs</p>
+    <div class="product-grid">{designs.map(product=><ProductCard product={product}/>)}</div>
+  </main>
+</Layout>
+<style>
+  .collection-actions{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 28px}
+  .collection-links{display:flex;flex-wrap:wrap;gap:8px;margin:20px 0}
+  .collection-links a{display:inline-flex;align-items:center;min-height:40px;border:1px solid var(--line);border-radius:3px;padding:9px 13px;font-size:13px;color:var(--ink);background:#fff}
+  .collection-links a[aria-current=page]{background:#806438;border-color:#806438;color:#fff}
+  .collection-links a:hover{border-color:var(--gold-dark)}
+  @media(max-width:480px){.collection-actions .button{flex:1 1 130px}}
+</style>

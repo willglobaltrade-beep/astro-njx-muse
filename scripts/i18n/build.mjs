@@ -5,7 +5,7 @@ import {locales,localPath} from './locale.mjs';
 import {writeIndexNowManifest} from '../indexnow-manifest.mjs';
 
 const origin='https://fenvi.fun';
-const dictionaryFiles=['ui.txt','home.txt','about.txt','faq.txt','products.txt','product-detail.txt'];
+const dictionaryFiles=['ui.txt','home.txt','about.txt','faq.txt','products.txt','product-detail.txt','collections.txt'];
 const decode=s=>s.replace(/&(?:amp|lt|gt|quot|apos|#39|#x27|nbsp|#\d+|#x[0-9a-f]+);/gi,m=>{
   const name=m.slice(1,-1).toLowerCase();
   if(name.startsWith('#')) return String.fromCodePoint(name.startsWith('#x')?parseInt(name.slice(2),16):Number(name.slice(1)));
@@ -53,7 +53,7 @@ const titleMap={
  'Sales Information':'Sales Information'
 };
 const sitemapPaths=new Set();
-const isPage=p=>p==='/'||['/about/','/catalog/','/privacy/','/terms/','/catalog-preview/'].includes(p)||/^\/products\/[^/]+\/$/.test(p);
+const isPage=p=>p==='/'||['/about/','/catalog/','/privacy/','/terms/','/catalog-preview/'].includes(p)||/^\/(?:products|collections)\/[^/]+\/$/.test(p);
 function splitHref(href){
  const m=href.match(/^(\/[^?#]*)(.*)$/);if(!m)return null;
  const p=m[1].endsWith('/')?m[1]:m[1]+'/';return isPage(p)?[p,m[2]]:null;
@@ -67,6 +67,7 @@ function translation(value,dict,i,names){
  if(title){
    if(names.has(title[1]))return names.get(title[1])+' | '+title[2];
    if(titleMap[title[1]])return dict.get(titleMap[title[1]])+' | FENVI Inflatables';
+   if(dict.has(title[1]))return dict.get(title[1])+' | '+title[2];
  }
  const number=key.match(/^Explore (\d+) inflatable designs\. (.+)$/);
  if(number)return countTemplates[i].replace('{n}',number[1])+' '+(dict.get(number[2])||number[2]);
