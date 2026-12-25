@@ -22,8 +22,8 @@ export const categoryOf = (key:string) => categories.find(c=>c.keys.includes(key
 export const categoryURL = (slug:string) => '/catalog/?cat='+encodeURIComponent(slug);
 export const productURL = (p:Product) => '/products/'+p.sku.toLowerCase()+'/';
 export const quoteURL = (p?:Product) => whatsapp+'?text='+encodeURIComponent(p
-  ? 'Hello FENVI, I would like a quote for '+p.name+' ('+p.sku+'). '+origin+productURL(p)+' Please confirm the specifications, price and shipping options.'
-  : 'Hello FENVI, I would like a quote for an inflatable. Please help me with product options and delivery.');
+  ? 'Hello FENVI Inflatables, I would like a quote for '+p.name+' ('+p.sku+'). '+origin+productURL(p)+' Please confirm the specifications, price and shipping options.'
+  : 'Hello FENVI Inflatables, I would like a quote for an inflatable. Please help me with product options and delivery.');
 export const featured = categories.map(c => products.find(p=>c.keys.includes(p.category) && p.size) || products.find(p=>c.keys.includes(p.category))).filter((p):p is Product=>!!p);
 export const categoryCover = (slug:string) => {
   const c=categories.find(c=>c.slug===slug);

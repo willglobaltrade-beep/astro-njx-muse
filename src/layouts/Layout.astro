@@ -4,7 +4,7 @@ import {categories,categoryURL,company,email,phone,whatsapp,quoteURL,logo,origin
 import Icon from '../components/Icon.astro';
 const languages=[['en','English'],['de','Deutsch'],['fr','Français'],['it','Italiano'],['es','Español'],['pt','Português'],['nl','Nederlands'],['pl','Polski'],['ar','العربية'],['zh-CN','简体中文']];
 interface Props {title?:string;description?:string;ogImage?:string;noindex?:boolean}
-const {title='FENVI | Create Your Vibe.',description='Explore premium inflatables and custom designs for weddings, parties, commercial entertainment and rental businesses.',ogImage=marketing.wedding,noindex=false}=Astro.props;
+const {title='FENVI Inflatables – Custom Inflatable Manufacturer',description='FENVI Inflatables designs, manufactures and customizes premium inflatables for weddings, parties, commercial entertainment and rental businesses.',ogImage=marketing.wedding,noindex=false}=Astro.props;
 const canonical=new URL(Astro.url.pathname,origin).href;
 const organizationId=origin+'/#organization';
 const brandId=origin+'/#brand';
@@ -17,10 +17,10 @@ const serviceDefinitions=[
   ['stock','Regional Stock','Ask about available overseas stock and local delivery in Europe and Australia.','/about/#delivery'],
   ['support','Customer Support','Product guidance, delivery coordination and after-sales support for your project.','/about/#contact'],
 ];
-const organizationDescription='FENVI is a professional inflatable brand dedicated to creative, customizable inflatable products for customers worldwide. From wedding castles and water slides to interactive games and commercial designs, we help bring your ideas to life through product consultation, customized manufacturing and global delivery.';
+const organizationDescription='FENVI Inflatables is a professional inflatable brand dedicated to creative, customizable inflatable products for customers worldwide. From wedding castles and water slides to interactive games and commercial designs, we help bring your ideas to life through product consultation, customized manufacturing and global delivery.';
 const organization={
   '@context':'https://schema.org','@type':'Organization','@id':organizationId,
-  name:'FENVI',legalName:company,url:origin+'/',logo:origin+logo,
+  name:'FENVI Inflatables',alternateName:'FENVI',legalName:company,url:origin+'/',logo:origin+logo,
   brand:{'@type':'Brand','@id':brandId,name:'FENVI',logo:origin+logo},
   slogan:'Create Your Vibe.',description:organizationDescription,
   email,telephone:phone,address:{'@type':'PostalAddress',addressLocality:'Guangzhou',addressCountry:'CN'},
@@ -35,8 +35,9 @@ const organization={
     }
   }:{}),
 };
+const website={'@context':'https://schema.org','@type':'WebSite','@id':origin+'/#website',url:origin+'/',name:'FENVI Inflatables',alternateName:'FENVI',publisher:{'@id':organizationId}};
 const nav=[['Home','/'],['Custom Design','/#custom'],['About Us','/about/'],['Contact','/#contact']];
-const footer=[['About FENVI','/about/'],['Why Choose Us','/about/#why'],['Custom Design','/#custom'],['Quality & Certifications','/about/#certifications'],['Shipping & Delivery','/about/#delivery'],['FAQs','/#faq']];
+const footer=[['About FENVI Inflatables','/about/'],['Why Choose Us','/about/#why'],['Custom Design','/#custom'],['Quality & Certifications','/about/#certifications'],['Shipping & Delivery','/about/#delivery'],['FAQs','/#faq']];
 ---
 <!doctype html>
 <html lang="en">
@@ -45,14 +46,15 @@ const footer=[['About FENVI','/about/'],['Why Choose Us','/about/#why'],['Custom
   <meta name="theme-color" content="#ffffff"/><title>{title}</title><meta name="description" content={description}/>
   <link rel="canonical" href={canonical}/><link rel="icon" type="image/webp" href={logo}/>
   {noindex&&<meta name="robots" content="noindex,follow"/>}
-  <meta property="og:type" content="website"/><meta property="og:site_name" content="FENVI"/><meta property="og:title" content={title}/><meta property="og:description" content={description}/><meta property="og:url" content={canonical}/><meta property="og:image" content={new URL(ogImage,origin).href}/><meta name="twitter:card" content="summary_large_image"/>
+  <meta property="og:type" content="website"/><meta property="og:site_name" content="FENVI Inflatables"/><meta property="og:title" content={title}/><meta property="og:description" content={description}/><meta property="og:url" content={canonical}/><meta property="og:image" content={new URL(ogImage,origin).href}/><meta name="twitter:card" content="summary_large_image"/>
   <script type="application/ld+json" set:html={JSON.stringify(organization)}/>
+  {Astro.url.pathname==='/'&&<script type="application/ld+json" set:html={JSON.stringify(website)}/>}
 </head>
 <body>
   <a class="skip-link" href="#main-content">Skip to content</a>
   <header class="site-header">
     <div class="nav-shell wrap">
-      <a href="/" class="brand" aria-label="FENVI home"><img src={logo} alt="FENVI" width="1536" height="1024"/></a>
+      <a href="/" class="brand" aria-label="FENVI Inflatables home"><img src={logo} alt="FENVI Inflatables" width="1536" height="1024"/></a>
       <button class="menu-button" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="main-nav"><Icon name="menu" size={24}/></button>
       <nav class="site-nav" id="main-nav" aria-label="Main navigation">
         <a href="/">Home</a>
@@ -65,14 +67,14 @@ const footer=[['About FENVI','/about/'],['Why Choose Us','/about/#why'],['Custom
   <slot/>
   <footer class="site-footer">
     <div class="wrap footer-grid">
-      <div class="brand-footer"><a href="/" class="footer-wordmark" aria-label="FENVI home"><img src={logo} alt="FENVI" width="1536" height="1024" loading="lazy"/></a><p class="footer-slogan">Create Your Vibe.</p><p>Premium inflatables. Custom creations.<br/>Unforgettable experiences.</p></div>
+      <div class="brand-footer"><a href="/" class="footer-wordmark" aria-label="FENVI Inflatables home"><img src={logo} alt="FENVI Inflatables" width="1536" height="1024" loading="lazy"/></a><p><strong>FENVI Inflatables</strong></p><p class="footer-slogan">Create Your Vibe.</p><p>Premium inflatables. Custom creations.<br/>Unforgettable experiences.</p></div>
       <details class="footer-column" open><summary>Our Products</summary><ul>{categories.map(c=><li><a href={categoryURL(c.slug)}>{c.name}</a></li>)}</ul></details>
       <details class="footer-column" open><summary>Company &amp; Support</summary><ul>{footer.map(([name,href])=><li><a href={href}>{name}</a></li>)}</ul></details>
       <div class="footer-contact"><h3>Contact Us</h3><p class="legal-name">{company}</p><p><Icon name="pin" size={17}/> Guangzhou, China</p><p><Icon name="chat" size={17}/><a href={whatsapp} target="_blank" rel="noopener noreferrer">{phone}</a></p><p><Icon name="mail" size={17}/><a href={'mailto:'+email}>{email}</a></p><p><Icon name="globe" size={17}/><a href="/">fenvi.fun</a></p><a class="button footer-button" href={quoteURL()} target="_blank" rel="noopener noreferrer">Get a Quote <Icon name="arrow" size={16}/></a></div>
     </div>
-    <div class="wrap footer-bottom"><span>© <span data-copyright-year>{new Date().getUTCFullYear()}</span> FENVI. All rights reserved.</span><div><a href="/privacy/">Privacy Notice</a><a href="/terms/">Sales Information</a><button type="button" class="fenvi-cookie-settings" data-analytics-settings>Cookie settings</button></div></div>
+    <div class="wrap footer-bottom"><span>© <span data-copyright-year>{new Date().getUTCFullYear()}</span> FENVI Inflatables. All rights reserved.</span><div><a href="/privacy/">Privacy Notice</a><a href="/terms/">Sales Information</a><button type="button" class="fenvi-cookie-settings" data-analytics-settings>Cookie settings</button></div></div>
   </footer>
-  <a class="floating-contact" href={whatsapp} target="_blank" rel="noopener noreferrer" aria-label="Contact FENVI on WhatsApp"><Icon name="chat" size={24}/><span>WhatsApp</span></a>
+  <a class="floating-contact" href={whatsapp} target="_blank" rel="noopener noreferrer" aria-label="Contact FENVI Inflatables on WhatsApp"><Icon name="chat" size={24}/><span>WhatsApp</span></a>
   <script is:inline>
     (function(){
       const b=document.querySelector('.menu-button'), nav=document.getElementById('main-nav'), dropdown=document.querySelector('.nav-products'), language=document.querySelector('.language-menu');

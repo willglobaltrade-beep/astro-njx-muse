@@ -48,7 +48,7 @@ const countTemplates=['Explore {n} inflatable designs.','Entdecken Sie {n} aufbl
 const fallbackNote=['','Einige ergänzende Inhalte sind derzeit auf Englisch verfügbar.','Certains contenus complémentaires restent disponibles en anglais.','Alcuni contenuti aggiuntivi sono ancora disponibili in inglese.','Algunos contenidos adicionales todavía están disponibles en inglés.','Alguns conteúdos complementares ainda estão disponíveis em inglês.','Aanvullende inhoud is deels nog in het Engels beschikbaar.','Niektóre dodatkowe treści są nadal dostępne w języku angielskim.','بعض المحتويات الإضافية متاحة حاليًا باللغة الإنجليزية.','部分补充内容暂以英文显示。'];
 const titleMap={
  'Inflatable Product Catalog':'Our Collections',
- 'About FENVI':'About FENVI',
+ 'About FENVI Inflatables':'About FENVI Inflatables',
  'Privacy Notice':'Privacy Notice',
  'Sales Information':'Sales Information'
 };
@@ -66,7 +66,7 @@ function translation(value,dict,i,names){
  const title=key.match(/^(.+?) \| (.+)$/);
  if(title){
    if(names.has(title[1]))return names.get(title[1])+' | '+title[2];
-   if(titleMap[title[1]])return dict.get(titleMap[title[1]])+' | FENVI';
+   if(titleMap[title[1]])return dict.get(titleMap[title[1]])+' | FENVI Inflatables';
  }
  const number=key.match(/^Explore (\d+) inflatable designs\. (.+)$/);
  if(number)return countTemplates[i].replace('{n}',number[1])+' '+(dict.get(number[2])||number[2]);
