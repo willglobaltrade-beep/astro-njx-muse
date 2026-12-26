@@ -144,4 +144,9 @@ html[dir=rtl] .floating-contact{right:auto;left:14px}
  .company-workshop-pair,.about-quality .quality-photo-grid{gap:8px}
  #custom .process-grid,.about-design-cards,.company-process-grid{max-width:100%}
 }
-.company-photo-note{grid-column:1/-1;text-align:center;font-size:11px;line-height:1.4;color:var(--muted);margin:0}
+
+/* Three workshop images: a broad lead view and two supporting details. */
+#about .company-workshop-pair>.company-photo:first-child,#who-we-are .company-workshop-pair>.company-photo:first-child{grid-column:1/-1}
+.company-workshop-grid{grid-template-columns:repeat(3,minmax(0,1fr));max-width:1220px;margin-inline:auto}
+@media(max-width:760px){.company-workshop-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.company-workshop-grid>figure:first-child{grid-column:1/-1}}
+.company-process-grid{max-width:1220px}

@@ -1,15 +1,18 @@
 ---
 import type {CompanyPhoto} from '../data/company-media';
+import {companyIllustrations} from '../data/company-illustrations';
 const {photo,ratio='',class:className=''}=Astro.props as {photo:CompanyPhoto;ratio?:string;class?:string};
 const {src,sw,sh,x,y,w,h,alt}=photo;
 const [rw,rh]=(ratio||w+'/'+h).split('/').map(Number);
 const displayRatio=rw/rh;
 const panel=src.split('/').at(-1)?.replace('.webp','');
-const individual=(panel==='workshop'||panel==='process')?`/fenvi-assets/company/enhanced/${panel}-${x}-${y}.webp`:null;
+const photoKey=`${panel}-${x}-${y}`;
+const hd=companyIllustrations[photoKey];
+const individual=hd?`/fenvi-assets/company/hd/${photoKey}.webp`:(panel==='workshop'||panel==='process')?`/fenvi-assets/company/enhanced/${photoKey}.webp`:null;
 const cropScale=Math.max(1,(w/h)/displayRatio)*100;
 ---
 <div class:list={['company-photo',className]} style={`--photo-ratio:${rw}/${rh};--source-ratio:${w}/${h};--crop-scale:${cropScale}%;--source-width:${sw/w*100}%;--source-left:${-x/w*100}%;--source-top:${-y/h*100}%`}>
-  {individual ? <img class="company-photo-detail" src={individual} width={1024} height={Math.round(1024*h/w)} alt={`AI-enhanced company image: ${alt}`} loading="lazy" decoding="async"/> : <div class="company-photo-crop"><img src={src} width={sw} height={sh} alt={alt} loading="lazy" decoding="async"/></div>}
+  {individual ? <img class="company-photo-detail" src={individual} width={hd?.width??1024} height={hd?.height??Math.round(1024*h/w)} alt={hd?`AI-generated process illustration: ${alt}`:`AI-enhanced company image: ${alt}`} loading="lazy" decoding="async"/> : <div class="company-photo-crop"><img src={src} width={sw} height={sh} alt={alt} loading="lazy" decoding="async"/></div>}
 </div>
 <style>
 .company-photo{position:relative;width:100%;aspect-ratio:var(--photo-ratio);overflow:hidden;background:var(--tint)}

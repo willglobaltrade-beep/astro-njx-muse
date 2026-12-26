@@ -9,7 +9,6 @@ export const workshopPhotos=[
  {title:'Production Workshop',photo:workshop(36,27,474,285,'Inflatable production workshop')},
  {title:'Sewing & Assembly',photo:workshop(545,27,474,285,'Sewing production line')},
  {title:'Material Customization',photo:workshop(36,446,474,285,'Custom material processing')},
- {title:'Skilled Craftsmanship',photo:workshop(544,446,474,285,'Technician working with material on production equipment')},
 ];
 export const productionPhotos=[
  {title:'Design Team',photo:process(58,48,274,207,'Design Team')},
