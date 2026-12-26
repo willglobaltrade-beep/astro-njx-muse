@@ -132,3 +132,15 @@ html[dir=rtl] .floating-contact{right:auto;left:14px}
  #custom .process-grid li{display:flex;flex-direction:column}
  #custom .step-image,#custom .company-photo.step-image{width:100%;height:auto!important;min-height:0;aspect-ratio:16/9!important}
 }
+
+/* Keep low-resolution photo panels near their native detail level.
+   The real workshop and QC panels fill a balanced four-photo mosaic. */
+#about .company-workshop-pair,#who-we-are .company-workshop-pair{grid-template-columns:repeat(2,minmax(0,1fr));max-width:620px;margin-inline:auto;width:100%}
+#about .company-workshop-pair>.company-photo:first-child,#who-we-are .company-workshop-pair>.company-photo:first-child{grid-column:auto}
+.about-quality .quality-photo-grid{grid-template-columns:repeat(2,minmax(0,1fr));width:100%;max-width:530px;margin-inline:auto}
+.company-process-grid{max-width:1060px;margin-inline:auto}
+#custom .process-grid,.about-design-cards{max-width:1080px;margin-inline:auto}
+@media(max-width:760px){
+ .company-workshop-pair,.about-quality .quality-photo-grid{gap:8px}
+ #custom .process-grid,.about-design-cards,.company-process-grid{max-width:100%}
+}

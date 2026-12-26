@@ -61,7 +61,7 @@ const service=[
             <div><dt>Services</dt><dd>OEM / ODM / Customization</dd></div>
           </dl>
         </div>
-        <div class="company-workshop-pair"><CompanyPhoto photo={workshopPhotos[0].photo}/><CompanyPhoto photo={workshopPhotos[1].photo}/><CompanyPhoto photo={workshopPhotos[2].photo}/></div>
+        <div class="company-workshop-pair">{workshopPhotos.map(item=><CompanyPhoto photo={item.photo}/>)}</div>
       </div>
     </section>
     <section class="section tint about-section" id="why">
@@ -88,7 +88,7 @@ const service=[
     </section>
     <section class="section wrap about-section" id="quality">
       <div class="split about-quality">
-        <div class="company-workshop-pair"><CompanyPhoto photo={productionPhotos[3].photo}/><div class="company-photo-grid quality-photo-grid"><CompanyPhoto photo={qualityPhoto}/><CompanyPhoto photo={packingPhoto}/></div></div>
+        <div class="company-workshop-pair quality-photo-grid"><CompanyPhoto photo={productionPhotos[3].photo} ratio="3/2"/><CompanyPhoto photo={productionPhotos[4].photo} ratio="3/2"/><CompanyPhoto photo={qualityPhoto} ratio="3/2"/><CompanyPhoto photo={packingPhoto} ratio="3/2"/></div>
         <div class="split-copy"><p class="eyebrow">Quality &amp; Safety</p><h2>Quality in Every Detail.</h2><p>From materials and workmanship to packaging and accessories, we focus on the details that matter to your intended use. Ask us to confirm product-specific specifications and inspection arrangements before ordering.</p><ul class="about-checks">{checks.map(check=><li><Icon name="check" size={18}/>{check}</li>)}</ul></div>
       </div>
     </section>
