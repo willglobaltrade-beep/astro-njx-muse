@@ -144,3 +144,4 @@ html[dir=rtl] .floating-contact{right:auto;left:14px}
  .company-workshop-pair,.about-quality .quality-photo-grid{gap:8px}
  #custom .process-grid,.about-design-cards,.company-process-grid{max-width:100%}
 }
+.company-photo-note{grid-column:1/-1;text-align:center;font-size:11px;line-height:1.4;color:var(--muted);margin:0}
