@@ -1,9 +1,10 @@
 ---
 import Layout from '../layouts/Layout.astro';
 import Icon from '../components/Icon.astro';
+import CompanyPhoto from '../components/CompanyPhoto.astro';
+import {workshopPhotos,productionPhotos,exhibitionPhotos,clientPhotos,qualityPhoto,packingPhoto,marketPhoto,documentPhoto} from '../data/company-media';
 import {company,email,phone,whatsapp,quoteURL,marketing} from '../lib/fenvi';
 
-const assets='/fenvi-assets/marketing/';
 const benefits=[
   {icon:'factory',title:'Factory Direct',desc:'Discuss direct manufacturing options and competitive production pricing.'},
   {icon:'design',title:'Custom Design',desc:'Personalize sizes, colors, shapes, materials and branding.'},
@@ -18,14 +19,6 @@ const design=[
   {title:'Visual Rendering',desc:'Confirm the design direction before production.',pos:'100% 100%',alt:'Illustrated rendered white inflatable wedding castle'},
 ];
 const customization=['Custom Size','Custom Colors','Custom Shapes','Custom Logo','Material Options','Custom Features'];
-const process=[
-  {title:'Material Selection',desc:'Select suitable PVC or fabric specifications for the intended product.',pos:'0% 0%',alt:'Rolls of pastel and white material in an illustrative workshop'},
-  {title:'Precision Cutting',desc:'Prepare and cut panels according to the confirmed design.',pos:'50% 0%',alt:'Illustrative industrial cutting table with vinyl material'},
-  {title:'Sewing & Welding',desc:'Join material panels using suitable production techniques.',pos:'100% 0%',alt:'Illustrative sewing machine stitching two white PVC panels'},
-  {title:'Assembly & Reinforcement',desc:'Assemble product features and reinforce key areas where required.',pos:'0% 100%',alt:'Illustrative close-up of a reinforced inflatable anchoring patch'},
-  {title:'Quality Inspection',desc:'Review the finished product and perform applicable checks.',pos:'50% 100%',alt:'Illustrative white inflatable castle inflated for inspection'},
-  {title:'Packing & Shipping',desc:'Prepare the product, accessories and packaging for delivery.',pos:'100% 100%',alt:'Illustrative packed inflatable product and cartons on a pallet'},
-];
 const checks=['Material specifications','Reinforced stitching and key connection points','Anchoring system and structural details','Inflation and applicable stability checks','Blower and accessories check','Pre-shipment inspection'];
 const documents=[
   ['EN 14960','Relevant inflatable play equipment safety documentation, where applicable.'],
@@ -68,10 +61,7 @@ const service=[
             <div><dt>Services</dt><dd>OEM / ODM / Customization</dd></div>
           </dl>
         </div>
-        <figure class="about-figure">
-          <div class="about-image about-design-image" style="--position:0% 0%" role="img" aria-label="AI concept illustration of an inflatable manufacturing workshop"></div>
-
-        </figure>
+        <div class="company-workshop-pair"><CompanyPhoto photo={workshopPhotos[0].photo}/><CompanyPhoto photo={workshopPhotos[1].photo}/><CompanyPhoto photo={workshopPhotos[2].photo}/></div>
       </div>
     </section>
     <section class="section tint about-section" id="why">
@@ -83,7 +73,7 @@ const service=[
     <section class="section wrap about-section" id="design">
       <div class="section-heading"><p class="eyebrow">Design &amp; Customization</p><h2>From Your Idea to Reality.</h2><p>Share a reference, a sketch, a size or an idea. We will discuss the requirements and design possibilities for your inflatable.</p></div>
       <div class="about-cards about-design-cards">
-        {design.map((step,i)=><article class="about-card"><div class="about-image about-design-image" style={'--position:'+step.pos} role="img" aria-label={step.alt}></div><div class="about-card-copy"><span class="about-step">{String(i+1).padStart(2,'0')}</span><h3>{step.title}</h3><p>{step.desc}</p></div></article>)}
+        {design.map((step,i)=><article class="about-card">{i===0?<CompanyPhoto photo={productionPhotos[0].photo} ratio="3/2"/>:<div class="about-image about-design-image" style={'--position:'+step.pos} role="img" aria-label={step.alt}></div>}<div class="about-card-copy"><span class="about-step">{String(i+1).padStart(2,'0')}</span><h3>{step.title}</h3><p>{step.desc}</p></div></article>)}
       </div>
 
       <div class="about-customization"><h3>Customize Your Inflatable</h3><ul>{customization.map(item=><li><Icon name="check" size={17}/>{item}</li>)}</ul><a class="button" href={quoteURL()} target="_blank" rel="noopener noreferrer">Start Your Custom Project <Icon name="arrow" size={18}/></a></div>
@@ -91,22 +81,21 @@ const service=[
     <section class="section tint about-section" id="manufacturing">
       <div class="wrap">
         <div class="section-heading"><p class="eyebrow">Manufacturing Process</p><h2>Crafted with Care.<br/>Built for Performance.</h2><p>A product-focused production workflow, from material preparation to packaging and delivery. Processes vary by product and agreed specifications.</p></div>
-        <div class="about-cards about-process-cards">
-          {process.map((step,i)=><article class="about-card"><div class="about-process-frame"><div class="about-image about-process-image" style={'--position:'+step.pos} role="img" aria-label={step.alt}></div></div><div class="about-card-copy"><span class="about-step">{String(i+1).padStart(2,'0')}</span><h3>{step.title}</h3><p>{step.desc}</p></div></article>)}
-        </div>
+        <div class="company-photo-grid company-workshop-grid">{workshopPhotos.map(item=><figure><CompanyPhoto photo={item.photo}/><figcaption>{item.title}</figcaption></figure>)}</div>
+        <div class="company-photo-grid company-process-grid">{productionPhotos.map((item,i)=><figure><CompanyPhoto photo={item.photo}/><figcaption><span class="about-step">{String(i+1).padStart(2,'0')}</span> {item.title}</figcaption></figure>)}</div>
 
       </div>
     </section>
     <section class="section wrap about-section" id="quality">
       <div class="split about-quality">
-        <figure class="about-figure"><div class="about-quality-frame"><div class="about-image about-process-image" style="--position:0% 100%" role="img" aria-label="AI illustration of stitching and reinforced anchoring point on an inflatable"></div></div><figcaption>Construction detail illustration. Actual materials and construction depend on the product specification.</figcaption></figure>
+        <div class="company-workshop-pair"><CompanyPhoto photo={productionPhotos[3].photo}/><div class="company-photo-grid quality-photo-grid"><CompanyPhoto photo={qualityPhoto}/><CompanyPhoto photo={packingPhoto}/></div></div>
         <div class="split-copy"><p class="eyebrow">Quality &amp; Safety</p><h2>Quality in Every Detail.</h2><p>From materials and workmanship to packaging and accessories, we focus on the details that matter to your intended use. Ask us to confirm product-specific specifications and inspection arrangements before ordering.</p><ul class="about-checks">{checks.map(check=><li><Icon name="check" size={18}/>{check}</li>)}</ul></div>
       </div>
     </section>
     <section class="section tint about-section" id="certifications">
       <div class="wrap">
         <div class="section-heading"><p class="eyebrow">Certifications &amp; Testing</p><h2>Committed to Quality and Safety.</h2><p>Compliance depends on product type, intended use and destination market. Please contact us to confirm the applicable requirements and available documentation for your specific order.</p></div>
-        <div class="about-document-grid">{documents.map(([name,desc])=><article><Icon name="file" size={36}/><h3>{name}</h3><p>{desc}</p></article>)}</div>
+        <div class="company-docs-preview"><CompanyPhoto photo={documentPhoto}/><p>Documentation references issued to named entities; confirm validity and product scope with our team.</p></div><div class="about-document-grid">{documents.map(([name,desc])=><article><Icon name="file" size={36}/><h3>{name}</h3><p>{desc}</p></article>)}</div>
         <p class="about-caption">The references above describe potential documentation categories, not claims of product-wide certification.</p>
         <div class="center-actions"><a class="button secondary" href={'mailto:'+email+'?subject=FENVI%20Inflatables%20Product%20Compliance%20Documentation'}>Request Compliance Documents <Icon name="arrow" size={17}/></a></div>
       </div>
@@ -114,12 +103,14 @@ const service=[
     <section class="section wrap about-section" id="delivery">
       <div class="section-heading"><p class="eyebrow">Global Reach</p><h2>Made in China. Connected to the World.</h2><p>Discuss your destination and delivery requirements with our team.</p></div>
       <div class="about-global">
-        <img src={assets+'about-world-map.webp'} alt="" loading="lazy" decoding="async" width="1536" height="1024"/>
+        <div class="company-market-preview"><CompanyPhoto photo={marketPhoto}/><div class="company-market-stat"><p class="market-scope">Company Network</p><strong>100+</strong><span>Countries &amp; Regions Reached</span><strong>50+</strong><span>Customer Countries</span></div></div>
         <ul class="about-regions" aria-label="Regions for international delivery inquiries">{regions.map(region=><li>{region}</li>)}</ul>
       </div>
       <div class="about-services">{service.map(s=><article><Icon name={s.icon} size={32}/><h3>{s.title}</h3><p>{s.desc}</p></article>)}</div>
       <div class="center-actions"><a href={quoteURL()} class="text-link" target="_blank" rel="noopener noreferrer">Discuss Your Delivery Options <Icon name="arrow" size={17}/></a></div>
     </section>
+    <section class="section tint about-section" id="exhibitions"><div class="wrap"><div class="section-heading"><h2>International Trade Shows</h2><p>Exhibition moments from our company network.</p></div><div class="company-fair-row company-fair-first">{exhibitionPhotos.slice(0,3).map(item=><figure><CompanyPhoto photo={item.photo}/><figcaption>{item.title}</figcaption></figure>)}</div><div class="company-fair-row company-fair-second">{exhibitionPhotos.slice(3).map(item=><figure><CompanyPhoto photo={item.photo}/><figcaption>{item.title}</figcaption></figure>)}</div></div></section>
+    <section class="section wrap about-section" id="customers"><div class="section-heading"><h2>Customer Visits &amp; Projects</h2><p>Customer visits and international projects.</p></div><div class="company-photo-grid company-client-grid">{clientPhotos.map(photo=><CompanyPhoto photo={photo}/>)}</div></section>
     <section class="about-vision tint" id="vision">
       <div class="wrap"><p class="eyebrow">Our Vision</p><h2>Create Your Vibe.</h2><p class="about-vision-lead">Creating Joy. Inspiring Possibilities.</p><p>We believe inflatables are more than products. They bring people together, transform occasions and turn imagination into memorable experiences. Our goal is to combine creativity, thoughtful design and professional support to create lasting value for our customers.</p></div>
     </section>
