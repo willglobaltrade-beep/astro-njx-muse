@@ -176,3 +176,8 @@ html[dir=rtl] .brand img{object-position:right center}
   .search-link{width:28px}
   .menu-button{width:32px}
 }
+
+/* Homepage custom workflow: intrinsic image dimensions must not stretch the cards. */
+#custom .custom-lead figure > img{display:block;width:100%;height:auto;aspect-ratio:3/2;object-fit:cover}
+#custom .process-grid > li{display:flex;flex-direction:column;min-width:0}
+#custom .process-grid > li > .step-image{display:block;flex:none;width:100%;height:auto!important;min-height:0;aspect-ratio:16/9!important;object-fit:cover}
