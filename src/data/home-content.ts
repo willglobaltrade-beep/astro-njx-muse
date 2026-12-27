@@ -1,6 +1,6 @@
 import {marketing} from '../lib/fenvi';
 export const heroSlides=[
-  {image:marketing.wedding,alt:'Concept image of an elegant white wedding inflatable castle on a garden lawn',title:'Create Your Vibe.',subtitle:'Premium inflatables for unforgettable experiences.',pos:'68% center'},
+  {image:marketing.wedding,alt:'Concept image of an elegant white wedding inflatable castle on a garden lawn',title:'Custom Inflatables by FENVI',subtitle:'Wedding bounce houses, water slides and custom designs for events and rental businesses.',pos:'68% center'},
   {image:marketing.party,alt:'Concept image of a pastel inflatable party setup',title:'Make every moment pop.',subtitle:'Playful designs for parties, celebrations and unforgettable events.',pos:'70% center'},
   {image:marketing.commercial,alt:'Concept image of a professional inflatable obstacle course',title:'Built to bring people together.',subtitle:'Explore inflatables for rental businesses and commercial entertainment.',pos:'72% center'},
 ];

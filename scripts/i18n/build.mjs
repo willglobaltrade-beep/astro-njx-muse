@@ -47,7 +47,7 @@ function productName(source,dict){
 const countTemplates=['Explore {n} inflatable designs.','Entdecken Sie {n} aufblasbare Designs.','Découvrez {n} modèles gonflables.','Scopri {n} modelli gonfiabili.','Explora {n} diseños hinchables.','Explore {n} modelos insufláveis.','Ontdek {n} opblaasontwerpen.','Poznaj {n} dmuchanych projektów.','استكشف {n} تصميمًا قابلًا للنفخ.','探索 {n} 款充气产品。'];
 const fallbackNote=['','Einige ergänzende Inhalte sind derzeit auf Englisch verfügbar.','Certains contenus complémentaires restent disponibles en anglais.','Alcuni contenuti aggiuntivi sono ancora disponibili in inglese.','Algunos contenidos adicionales todavía están disponibles en inglés.','Alguns conteúdos complementares ainda estão disponíveis em inglês.','Aanvullende inhoud is deels nog in het Engels beschikbaar.','Niektóre dodatkowe treści są nadal dostępne w języku angielskim.','بعض المحتويات الإضافية متاحة حاليًا باللغة الإنجليزية.','部分补充内容暂以英文显示。'];
 const titleMap={
- 'Inflatable Product Catalog':'Our Collections',
+ 'Inflatable Product Catalog':'Inflatable Product Catalog',
  'About FENVI Inflatables':'About FENVI Inflatables',
  'Privacy Notice':'Privacy Notice',
  'Sales Information':'Sales Information'
