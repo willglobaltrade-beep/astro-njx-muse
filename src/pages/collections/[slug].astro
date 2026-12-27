@@ -10,10 +10,10 @@ export function getStaticPaths() {
 const {category} = Astro.props as {category:Category};
 const designs = products.filter(product => category.keys.includes(product.category));
 const descriptions:Record<string,string> = {
-  'wedding-castles': 'Explore wedding bounce houses for celebrations, photography and event rentals. FENVI Inflatables offers custom sizes, colors and details to suit your venue and event theme.',
-  'bounce-houses': 'Explore inflatable bounce houses and play combos for parties, rental businesses and recreation. Discuss your preferred size, features and custom design with FENVI Inflatables.',
-  'water-slides': 'Discover inflatable water slides for events, rental businesses and recreational venues. FENVI Inflatables can discuss slide layouts, dimensions and customization for your project.',
-  'bubble-houses': 'Explore inflatable bubble houses for celebrations, photography and immersive event experiences. Discuss the size, layout and accessories you need with FENVI Inflatables.',
+  'wedding-castles': 'Shop white wedding bounce houses, also known as bouncy castles or jumping castles. Compare designs with slides and ball pits, and request a quote for your venue or rental business.',
+  'bounce-houses': 'Looking to buy a bouncy castle, jumping castle or bounce house with a slide? Explore themed inflatables and play combos, then ask about size, material, custom options and delivery.',
+  'water-slides': 'Compare inflatable water slides for sale, including splash pool and double slide designs. Request pricing, dimensions and delivery options for your event or rental business.',
+  'bubble-houses': 'Explore inflatable bubble houses and bubble tents for parties, weddings and photo booths. Compare designs and ask about the size, entrance, accessories and delivery.',
   'obstacle-courses': 'Explore inflatable obstacle courses for group activities, events and commercial entertainment. Discuss course layout, intended use and customization with FENVI Inflatables.',
   'sports-inflatables': 'Discover interactive inflatable games for sports, events, team activities and rental businesses. FENVI Inflatables can discuss custom game formats, sizes and branding.',
   'inflatable-parks': 'Explore inflatable park designs for larger entertainment and commercial projects. Discuss available space, layout, operating requirements and custom configurations with FENVI Inflatables.',
@@ -21,21 +21,21 @@ const descriptions:Record<string,string> = {
 };
 const description = descriptions[category.slug];
 const seoTitles:Record<string,string> = {
-  'wedding-castles':'Wedding Bounce House Manufacturer',
-  'bounce-houses':'Custom Bounce Houses & Combos',
-  'water-slides':'Inflatable Water Slide Manufacturer',
-  'bubble-houses':'Custom Inflatable Bubble Houses',
-  'obstacle-courses':'Inflatable Obstacle Course Manufacturer',
-  'sports-inflatables':'Inflatable Sports & Interactive Games',
-  'inflatable-parks':'Custom Inflatable Parks',
-  'event-inflatables':'Custom Event Inflatables'
+  'wedding-castles':'Wedding Bounce Houses & Bouncy Castles for Sale',
+  'bounce-houses':'Inflatable Bounce Houses & Combos for Sale',
+  'water-slides':'Inflatable Water Slides for Sale',
+  'bubble-houses':'Inflatable Bubble Houses & Bubble Tents for Sale',
+  'obstacle-courses':'Inflatable Obstacle Courses for Sale',
+  'sports-inflatables':'Inflatable Sports Games for Sale',
+  'inflatable-parks':'Custom Inflatable Playgrounds & Parks',
+  'event-inflatables':'Custom Event Inflatables for Sale'
 };
 ---
 <Layout title={seoTitles[category.slug]+' | FENVI Inflatables'} description={description} ogImage={categoryCover(category.slug)?.image}>
   <main class="section wrap collection-page" id="main-content">
     <nav class="breadcrumb" aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/catalog/">Products</a> / <span aria-current="page">{category.name}</span></nav>
     <div class="catalog-title">
-      <h1>{category.name}</h1>
+      <h1>{seoTitles[category.slug]}</h1>
       <p>{description}</p>
       <div class="collection-actions">
         <a class="button" href={quoteURL()} target="_blank" rel="noopener noreferrer">Get a Quote <Icon name="arrow" size={16}/></a>
@@ -57,3 +57,4 @@ const seoTitles:Record<string,string> = {
   .collection-links a:hover{border-color:var(--gold-dark)}
   @media(max-width:480px){.collection-actions .button{flex:1 1 130px}}
 </style>
+

@@ -18,7 +18,7 @@ import {products,categories} from '../lib/fenvi';
 (function(){
   const cards=[...document.querySelectorAll('[data-product]')],search=document.querySelector('#product-search'),cat=document.querySelector('#category'),size=document.querySelector('#size-filter'),count=document.querySelector('#count'),empty=document.querySelector('#empty'),more=document.querySelector('#load-more'),chips=[...document.querySelectorAll('[data-filter]')];
   const qs=new URLSearchParams(location.search);if([...cat.options].some(o=>o.value===qs.get('cat')))cat.value=qs.get('cat');if(qs.has('q'))search.value=qs.get('q');let limit=24;
-  function render(reset){if(reset)limit=24;let matches=0,shown=0;const words=search.value.trim().toLowerCase().split(/\s+/).filter(Boolean);
+  function render(reset){if(reset)limit=24;let matches=0,shown=0;const words=search.value.trim().toLowerCase().replace(/\bfor sale\b|\bbuy\b/g,' ').split(/\s+/).filter(Boolean);
     cards.forEach(card=>{const match=(cat.value==='all'||cat.value===card.dataset.category)&&(size.value==='all'||size.value===card.dataset.sized)&&words.every(w=>card.dataset.query.includes(w));if(match)matches++;const show=match&&matches<=limit;card.hidden=!show;if(show)shown++});
     count.textContent=count.dataset.countTemplate.replace('{shown}',shown).replace('{matches}',matches);empty.hidden=matches!==0;more.hidden=shown>=matches;chips.forEach(c=>c.setAttribute('aria-pressed',String(c.dataset.filter===cat.value)));
   }
@@ -27,4 +27,5 @@ import {products,categories} from '../lib/fenvi';
 })();
 </script>
 </Layout>
+
 

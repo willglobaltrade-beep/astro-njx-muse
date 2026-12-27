@@ -3,8 +3,21 @@ import {categoryOf,productURL,quoteURL,type Product} from '../lib/fenvi';
 import Icon from './Icon.astro';
 const {product:p,filterable=false} = Astro.props as {product:Product;filterable?:boolean};
 const group=categoryOf(p.category);
+// Search aliases reflect regional terminology and the product's actual category.
+const regionalAliases:Record<string,string>={
+  'wedding-castles':'wedding bouncy castle jumping castle wedding jumper',
+  'bounce-houses':'bouncy castle jumping castle jumper moonwalk',
+  'combo-inflatables':'bouncy castle jumping castle jumper moonwalk combo',
+  'bubble-houses':'bubble tent bubble dome bubble house',
+  'water-slides':'water chute waterslide',
+  'obstacle-courses':'obstacle challenge course',
+  'inflatable-parks':'inflatable playground inflatable amusement park'
+};
+const sportsAlias=/soccer/i.test(p.name)?'football': '';
+const listedSize=p.size? p.size+' '+p.size.replace(/\s*×\s*/g,'x'):'';
+const searchQuery=[p.name,p.sku,regionalAliases[p.category],sportsAlias,listedSize,group?.name].filter(Boolean).join(' ').toLowerCase();
 ---
-<article class="product-card" data-product={filterable?'true':undefined} data-category={group?.slug} data-query={filterable?`${p.name} ${p.sku} ${group?.name}`.toLowerCase():undefined} data-sized={p.size?'yes':'no'}>
+<article class="product-card" data-product={filterable?'true':undefined} data-category={group?.slug} data-query={filterable?searchQuery:undefined} data-sized={p.size?'yes':'no'}>
   <a class="product-photo" href={productURL(p)} aria-label={'View '+p.name}><img src={p.image} width={p.width} height={p.height} alt={p.name+' — '+p.sku} loading="lazy" decoding="async"/></a>
   <div class="product-content">
     <p class="product-type">{group?.name||'Inflatables'}</p>
@@ -15,3 +28,4 @@ const group=categoryOf(p.category);
     <a class="detail-link" href={productURL(p)}>View details</a>
   </div>
 </article>
+
