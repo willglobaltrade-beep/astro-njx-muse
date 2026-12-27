@@ -74,12 +74,14 @@ function translation(value,dict,i,names){
  if(number)return countTemplates[i].replace('{n}',number[1])+' '+(dict.get(number[2])||number[2]);
  const design=key.match(/^(\d+) designs$/);if(design)return design[1]+' '+dict.get('designs');
  const model=key.match(/^Model (FENVI-[\w-]+)$/);if(model)return dict.get('Model')+' '+model[1];
- if(/\((listed size|height|diameter|size options)\)|\b(Castle|bubble):/.test(key))return localizeSize(key,dict);
  const d=key.match(/^(.+?) — (FENVI-[\w-]+)(.*)$/);if(d&&names.has(d[1])){
    const tail=d[3];
+   const sized=tail.match(/^\. Listed size: (.+?)\. (.+)$/);
+   if(sized&&dict.has(sized[2]))return names.get(d[1])+' — '+d[2]+'. '+dict.get('Listed size')+': '+localizeSize(sized[1],dict)+'. '+dict.get(sized[2]);
    if(tail.startsWith('. ')&&dict.has(tail.slice(2)))return names.get(d[1])+' — '+d[2]+'. '+dict.get(tail.slice(2));
    return names.get(d[1])+' — '+d[2]+tail;
  }
+ if(/\((listed size|height|diameter|size options)\)|\b(Castle|bubble):/.test(key))return localizeSize(key,dict);
  if(key.startsWith('View ')&&names.has(key.slice(5)))return dict.get('View details')+' — '+names.get(key.slice(5));
  return value;
 }
