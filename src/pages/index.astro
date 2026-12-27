@@ -18,7 +18,7 @@ const verifiedReviews=reviews.filter(r=>r.approved);
 <main id="main-content">
   <section class="hero" aria-label="FENVI Inflatables collections" aria-roledescription="carousel">
     {heroSlides.map((slide,i)=><div class="hero-slide" data-hero-slide={i} hidden={i!==0}>
-      <img src={slide.image} alt={slide.alt} style={'object-position:'+slide.pos} loading={i===0?'eager':'lazy'} fetchpriority={i===0?'high':'auto'}/>
+      <img src={slide.image} alt={slide.alt} style={'object-position:'+slide.pos} loading={i===0?'eager':'lazy'} fetchpriority={i===0?'high':'low'}/>
       <div class="hero-shade"></div>
       <div class="wrap hero-inner"><div class="hero-copy"><p class="eyebrow">Design your next experience</p>{i===0?<h1>{slide.title}</h1>:<p class="hero-title">{slide.title}</p>}<p class="hero-subtitle">{slide.subtitle}</p><div class="hero-actions"><a class="button" href="/catalog/">Explore Products <Icon name="arrow" size={16}/></a><a class="button secondary" href={quoteURL()} target="_blank" rel="noopener noreferrer">Get a Quote</a></div></div></div>
     </div>)}
@@ -27,7 +27,7 @@ const verifiedReviews=reviews.filter(r=>r.approved);
   <section class="assurance"><div class="wrap assurance-grid">{[advantages[0],advantages[1],advantages[2],advantages[4]].map(a=><div><Icon name={a.icon} size={27}/><span>{a.name}</span></div>)}</div></section>
   <section class="section wrap" id="catalog">
     <div class="section-heading"><h2>Explore Our Collections</h2><p>Find the right inflatable for your next experience.</p></div>
-    <div class="category-grid">{categories.map(c=>{const p=homeCategoryCover(c.slug);return <a class="category-card" href={categoryURL(c.slug)}>{p&&<img src={p.image} alt={c.name} loading="lazy" decoding="async" width={p.width} height={p.height}/>}<div><h3>{c.name}</h3><Icon name="arrow" size={19}/></div></a>})}</div>
+    <div class="category-grid">{categories.map(c=>{const p=homeCategoryCover(c.slug);return <a class="category-card" href={categoryURL(c.slug)}>{p&&<img src={p.image} alt={p.name+' — '+p.sku} loading="lazy" decoding="async" width={p.width} height={p.height}/>}<div><h3>{c.name}</h3><Icon name="arrow" size={19}/></div></a>})}</div>
   </section>
   <section id="featured" class="section tint"><div class="wrap"><div class="section-heading"><h2>Featured Products</h2><p>Explore a selection of designs from the FENVI Inflatables collection.</p></div><div class="product-grid">{featured.map(product=><ProductCard product={product}/>)}</div><div class="center-actions"><a class="button secondary" href="/catalog/">View All Products <Icon name="arrow" size={18}/></a></div></div></section>
   <section class="section wrap" id="occasions"><div class="section-heading"><h2>Create Every Occasion</h2><p>Bring the right atmosphere to your event or business.</p></div><div class="occasion-grid">{occasions.map(o=><a class="occasion" href={o.href}><img src={o.image} alt={o.title+' inflatable inspiration'} loading="lazy" style={'object-position:'+o.pos}/><div><h3>{o.title}</h3><Icon name="arrow" size={18}/></div></a>)}</div></section>
@@ -59,3 +59,4 @@ const verifiedReviews=reviews.filter(r=>r.approved);
 })();
 </script>
 </Layout>
+

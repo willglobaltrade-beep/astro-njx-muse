@@ -3,6 +3,7 @@ import path from 'node:path';
 import {fileURLToPath} from 'node:url';
 import {locales,localPath} from './locale.mjs';
 import {writeIndexNowManifest} from '../indexnow-manifest.mjs';
+import {createResponsiveImages} from '../responsive-images.mjs';
 
 const origin='https://fenvi.fun';
 const dictionaryFiles=['ui.txt','home.txt','about.txt','faq.txt','products.txt','product-detail.txt','collections.txt'];
@@ -187,6 +188,7 @@ async function walk(dir){
 }
 export async function buildLocales(dir){
  sitemapPaths.clear();
+ const responsive=createResponsiveImages(dir);
  const dictionary=await loadDictionaries();
  const products=JSON.parse(await fs.readFile(new URL('../../src/data/fenvi-catalog-preview.json',import.meta.url),'utf8'));
  const allNames=[...new Set(products.map(p=>p.name))];
@@ -199,7 +201,7 @@ export async function buildLocales(dir){
    const relative=path.relative(dir,file).split(path.sep).join('/').replace(/index\.html$/,'');
    const page='/'+relative;
    if(!isPage(page))continue;
-   const content=await fs.readFile(file,'utf8');
+   const content=await responsive.decorate(await fs.readFile(file,'utf8'));
    for(let i=0;i<locales.length;i++){
      const lang=locales[i][0];
      const output=path.join(dir,localPath(page,lang).slice(1),'index.html');
@@ -210,9 +212,11 @@ export async function buildLocales(dir){
  }
  const sitemap='<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">'+[...sitemapPaths].flatMap(p=>locales.map(([l])=>'<url><loc>'+origin+localPath(p,l)+'</loc>'+locales.map(([a])=>'<xhtml:link rel="alternate" hreflang="'+a+'" href="'+origin+localPath(p,a)+'"/>').join('')+'<xhtml:link rel="alternate" hreflang="x-default" href="'+origin+p+'"/></url>')).join('')+'</urlset>';
  await fs.writeFile(path.join(dir,'sitemap.xml'),sitemap);
+ responsive.report();
  await writeIndexNowManifest(dir,sitemap);
  console.log('FENVI i18n: generated '+(sitemapPaths.size*locales.length)+' localized URLs across '+locales.length+' languages.');
 }
 export default function fenviLocales(){
  return {name:'fenvi-locales',hooks:{'astro:build:done':async({dir})=>buildLocales(fileURLToPath(dir))}};
 }
+
