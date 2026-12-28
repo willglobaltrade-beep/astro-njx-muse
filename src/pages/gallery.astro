@@ -3,6 +3,7 @@ import Layout from '../layouts/Layout.astro';
 import Icon from '../components/Icon.astro';
 import RealGrid from '../components/RealGrid.astro';
 import RealVideos from '../components/RealVideos.astro';
+import ReviewGallery from '../components/ReviewGallery.astro';
 import {mediaGroup,realMedia} from '../data/real-media';
 import {quoteURL} from '../lib/fenvi';
 const sections=[
@@ -21,7 +22,7 @@ const sections=[
   <header class="gallery-head"><h1>Real Photos &amp; Projects</h1><p>See our products, production, design and delivery materials.</p><nav aria-label="Gallery sections" class="gallery-jumps">{sections.map(([id,name])=><a href={'#'+id}>{name}</a>)}</nav></header>
   {sections.map(([id,title,desc])=><section id={id} class="gallery-section">
     <div class="gallery-heading"><h2>{title}</h2><p>{desc}</p></div>
-    <RealGrid items={mediaGroup(id)} columns={id==='reviews'?2:3} contain={['design','reviews','packing','pvc','oxford'].includes(id)} caption={id!=='reviews'} ratio={id==='reviews'?'4/3':'4/3'}/>
+    {id==='reviews'?<ReviewGallery items={mediaGroup(id)}/>:<RealGrid items={mediaGroup(id)} columns={3}/>}
     {id==='factory'&&<RealVideos/>}
   </section>)}
   <section class="gallery-contact"><h2>Find the right inflatable for your project.</h2><a class="button" href={quoteURL()}>Get a Quote <Icon name="arrow" size={16}/></a></section>
@@ -29,15 +30,15 @@ const sections=[
 </Layout>
 <style>
 .gallery-page{padding-block:clamp(40px,6vw,84px)}
-.gallery-head{text-align:center;margin-bottom:48px}
-.gallery-head h1{font-size:clamp(36px,5vw,64px);margin:0 0 14px}
+ .gallery-head{text-align:center;margin-bottom:36px}
+.gallery-head h1{text-wrap:balance;font-size:clamp(36px,5vw,64px);margin:0 0 14px}
 .gallery-head p{font-size:17px}
 .gallery-jumps{display:flex;flex-wrap:wrap;justify-content:center;gap:9px;margin-top:28px}
-.gallery-jumps a{font-size:13px;padding:9px 12px;background:#faf8f3;border:1px solid var(--line);border-radius:3px}
+.gallery-jumps a{font-size:13px;padding:9px 12px;background:#faf8f3;border:1px solid var(--line);border-radius:var(--media-radius)}
 .gallery-jumps a:hover{border-color:var(--gold-dark);color:var(--gold-dark)}
-.gallery-section{padding:35px 0;border-top:1px solid var(--line);scroll-margin-top:90px}
-.gallery-heading{margin-bottom:21px}
-.gallery-heading h2{font-size:clamp(26px,3vw,38px);margin-bottom:7px}
+.gallery-section{padding:var(--section-gap) 0;border-top:1px solid var(--line);scroll-margin-top:90px}
+.gallery-heading{margin-bottom:24px}
+.gallery-heading h2{text-wrap:balance;font-size:clamp(26px,3vw,38px);margin-bottom:7px}
 .gallery-heading p{max-width:800px;font-size:15px;line-height:1.55}
 .gallery-contact{text-align:center;padding:42px 18px;background:var(--tint);margin-top:30px}
 .gallery-contact h2{font-size:clamp(24px,3vw,36px);margin-bottom:20px}
