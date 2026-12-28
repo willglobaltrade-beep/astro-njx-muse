@@ -1,6 +1,8 @@
 ---
 import Layout from '../../layouts/Layout.astro';
 import Icon from '../../components/Icon.astro';
+import RealPhoto from '../../components/RealPhoto.astro';
+import {realMedia} from '../../data/real-media';
 import {quoteURL,email,origin} from '../../lib/fenvi';
 import {posts,blogCategory,blogURL,readingMinutes} from '../../data/blog.mjs';
 import '../../styles/blog.css';
@@ -29,7 +31,7 @@ const crumbs={'@context':'https://schema.org','@type':'BreadcrumbList',itemListE
       <aside class="article-sidebar"><nav aria-label="Article contents"><h2>In this guide</h2><ol>{post.sections.map((section,i)=><li><a href={'#section-'+(i+1)}>{section.title}</a></li>)}</ol></nav><a class="button secondary" href={quoteURL()}>Discuss Your Project</a></aside>
       <article class="article-body">
         <p class="article-intro">{post.intro}</p>
-        {post.sections.map((section,i)=><section id={'section-'+(i+1)}><h2>{section.title}</h2>{section.paragraphs?.map(p=><p>{p}</p>)}{section.bullets&&<ul>{section.bullets.map(item=><li>{item}</li>)}</ul>}</section>)}
+        {post.sections.map((section,i)=><section id={'section-'+(i+1)}><h2>{section.title}</h2>{section.paragraphs?.map(p=><p>{p}</p>)}{section.bullets&&<ul>{section.bullets.map(item=><li>{item}</li>)}</ul>}{section.photos?.length>0&&<div class:list={['article-photos',section.photos.length===1&&'article-photo-single']}>{section.photos.map(id=>realMedia[id]&&<RealPhoto photo={realMedia[id]} ratio="4/3" contain caption link/>)}</div>}</section>)}
         {post.sources?.length>0&&<section class="article-sources"><h2>Further reading</h2><ul>{post.sources.map(source=><li><a href={source.url} target="_blank" rel="noopener noreferrer">{source.label}</a></li>)}</ul></section>}
         <section class="article-resource-links"><h2>Explore related products and services</h2><ul>{post.links.map(link=><li><a href={link.href}>{link.label} <Icon name="arrow" size={15}/></a></li>)}</ul></section>
         <div class="article-cta"><h2>Request a project-specific quote</h2><p>Send your reference, dimensions, intended use, quantity and delivery country. We can help you compare suitable configurations and shipping options.</p><div><a class="button" href={quoteURL()}>Get a Quote <Icon name="arrow" size={16}/></a><a class="button secondary" href={'mailto:'+email}>Email Us</a></div></div>
