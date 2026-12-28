@@ -21,9 +21,8 @@ export const categories = [
 export const categoryOf = (key:string) => categories.find(c=>c.keys.includes(key));
 export const categoryURL = (slug:string) => '/collections/'+slug+'/';
 export const productURL = (p:Product) => '/products/'+p.sku.toLowerCase()+'/';
-export const quoteURL = (p?:Product) => whatsapp+'?text='+encodeURIComponent(p
-  ? 'Hello FENVI Inflatables, I would like a quote for '+p.name+' ('+p.sku+'). '+origin+productURL(p)+' Please confirm the specifications, price and shipping options.'
-  : 'Hello FENVI Inflatables, I would like a quote for an inflatable. Please help me with product options and delivery.');
+export const quoteURL = (p?:Product,mode:'quick'|'custom'='quick') => '/quote/?'+new URLSearchParams({mode,...(p?{model:p.sku}:{})}).toString();
+export const formatWeight=(value:number|null|undefined)=>value!=null&&Number.isFinite(value)?value+' kg':'Weight not confirmed';
 // Homepage merchandising exclusions do not remove products from the catalog or detail pages.
 const homeProducts = products.filter(p=>p.sku.toUpperCase()!=='FENVI-WS-0047');
 export const featured = categories.map(c => homeProducts.find(p=>c.keys.includes(p.category) && p.size) || homeProducts.find(p=>c.keys.includes(p.category))).filter((p):p is Product=>!!p);
@@ -33,7 +32,7 @@ export const categoryCover = (slug:string) => {
 };
 export const homeCategoryCover = (slug:string) => {
   const c=categories.find(c=>c.slug===slug);
-  return homeProducts.find(p=>c?.keys.includes(p.category));
+  return (slug==='wedding-castles'?homeProducts.find(p=>p.sku==='FENVI-WC-0007'):undefined)||homeProducts.find(p=>c?.keys.includes(p.category));
 };
 export const marketing = {
   wedding:'/fenvi-assets/marketing/wedding.webp',

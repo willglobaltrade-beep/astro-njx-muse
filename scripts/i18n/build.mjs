@@ -6,14 +6,15 @@ import {writeIndexNowManifest} from '../indexnow-manifest.mjs';
 import {createResponsiveImages} from '../responsive-images.mjs';
 
 const origin='https://fenvi.fun';
-const dictionaryFiles=['ui.txt','home.txt','about.txt','faq.txt','products.txt','product-detail.txt','collections.txt'];
+const dictionaryFiles=['ui.txt','home.txt','about.txt','faq.txt','products.txt','product-detail.txt','collections.txt','quote.txt'];
 const decode=s=>s.replace(/&(?:amp|lt|gt|quot|apos|#39|#x27|nbsp|#\d+|#x[0-9a-f]+);/gi,m=>{
   const name=m.slice(1,-1).toLowerCase();
   if(name.startsWith('#')) return String.fromCodePoint(name.startsWith('#x')?parseInt(name.slice(2),16):Number(name.slice(1)));
   return ({amp:'&',lt:'<',gt:'>',quot:'"',apos:"'",nbsp:' '})[name]??m;
 });
 const esc=s=>String(s).replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[m]);
-const norm=s=>decode(s).trim().replace(/\s+/g,' ');
+const clean=s=>s.replace(/[\u200b\ufeff]/g,'');
+const norm=s=>clean(decode(s)).trim().replace(/\s+/g,' ');
 function localizeSize(value,dict){
  return value.replace(/\((listed size|height|diameter|size options)\)/g,(_,key)=>'('+ (dict.get(key)||key)+')')
    .replace(/\b(Castle|bubble):/g,(_,key)=>(dict.get(key)||key)+':');
@@ -56,7 +57,7 @@ const titleMap={
 const sitemapPaths=new Set();
 const englishBlogPaths=new Set();
 const isEnglishBlogPage=p=>p==='/blog/'||/^\/blog\/[a-z0-9-]+\/$/.test(p);
-const isPage=p=>p==='/'||['/about/','/catalog/','/privacy/','/terms/','/catalog-preview/'].includes(p)||/^\/(?:products|collections)\/[^/]+\/$/.test(p);
+const isPage=p=>p==='/'||['/about/','/catalog/','/privacy/','/terms/','/catalog-preview/','/quote/'].includes(p)||/^\/(?:products|collections)\/[^/]+\/$/.test(p);
 function splitHref(href){
  const m=href.match(/^(\/[^?#]*)(.*)$/);if(!m)return null;
  const p=m[1].endsWith('/')?m[1]:m[1]+'/';return isPage(p)?[p,m[2]]:null;
@@ -144,6 +145,7 @@ export function localizeHtml(html,page,i,dict,names){
        const code=part.match(/\bdata-language="([^"]+)"/i)?.[1];
        if(code&&locales.some(l=>l[0]===code)){
          part=attribute(part,'href',()=>localPath(page,code));
+         part=part.replace(/\saria-current="[^"]*"/gi,'');
          if(code===lang)part=part.replace(/>$/,' aria-current="true">');
        }
        return part;
@@ -152,7 +154,7 @@ export function localizeHtml(html,page,i,dict,names){
      if(/^<link\b/i.test(part)&&/rel="canonical"/i.test(part))return attribute(part,'href',()=>origin+localPath(page,lang));
      if(/^<meta\b/i.test(part)&&/property="og:url"/i.test(part))return attribute(part,'content',()=>origin+localPath(page,lang));
      if(i!==0&&/^<meta\b/i.test(part)&&/(?:name="description"|property="og:(?:title|description)")/i.test(part))return attribute(part,'content',v=>translation(v,dict,i,names));
-     if(/^<a\b/i.test(part))part=attribute(part,'href',v=>localizedHref(v,lang));
+     if(/^<a\b/i.test(part))part=attribute(part,'href',v=>localizedHref(clean(v).trim(),lang));
      if(i!==0){
        for(const a of ['aria-label','alt','placeholder','title','data-count-template'])part=attribute(part,a,v=>translation(v,dict,i,names));
        if(/\bdata-query=/i.test(part))part=attribute(part,'data-query',v=>{
@@ -164,12 +166,12 @@ export function localizeHtml(html,page,i,dict,names){
      }
      return part;
    }
-   if(i===0)return part;
+   if(i===0)return clean(part);
    const raw=norm(part), translated=translation(part,dict,i,names);
    if(translated===part){
      // Long English prose not yet included in the reviewed translation pack remains readable.
      if(/[A-Za-z]/.test(raw)&&raw.length>55&&!raw.startsWith('FENVI-'))missing=true;
-     return part;
+     return clean(part);
    }
    return part.match(/^\s*/)[0]+esc(translated)+part.match(/\s*$/)[0];
  });
