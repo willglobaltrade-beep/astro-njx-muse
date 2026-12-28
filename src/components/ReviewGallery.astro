@@ -1,0 +1,30 @@
+---
+import type {RealMedia} from '../data/real-media';
+interface Props {items:RealMedia[];}
+const {items}=Astro.props;
+// Tall and wide original feedback screenshots are composed separately rather than cropped.
+const platform=items.filter(item=>item.alt==='AliExpress customer reviews');
+const messages=items.filter(item=>item.alt!=='AliExpress customer reviews');
+const groups=[platform,messages].filter(group=>group.length);
+---
+<div class="review-gallery">
+  {groups.map(group=>{
+    const lead=group.find(item=>item.width/item.height<1.35);
+    const rest=group.filter(item=>item!==lead);
+    return <div class:list={['review-composition',{'review-paired':Boolean(lead&&rest.length)}]}>
+      {lead&&<a class="review-evidence review-lead" href={lead.src} target="_blank" rel="noopener noreferrer"><img src={lead.src} alt={lead.alt} width={lead.width} height={lead.height} loading="lazy" decoding="async"/></a>}
+      {rest.length>0&&<div class="review-stack">{rest.map(item=><a class="review-evidence" href={item.src} target="_blank" rel="noopener noreferrer"><img src={item.src} alt={item.alt} width={item.width} height={item.height} loading="lazy" decoding="async"/></a>)}</div>}
+    </div>
+  })}
+</div>
+<style>
+.review-gallery{display:grid;gap:var(--media-gap,18px);max-width:1080px;margin-inline:auto}
+.review-composition{display:grid;gap:var(--media-gap,18px);min-width:0;align-items:start}
+.review-paired{grid-template-columns:minmax(0, .94fr) minmax(0,1.06fr)}
+.review-stack{display:grid;gap:var(--media-gap,18px);min-width:0;align-content:start}
+.review-evidence{display:block;min-width:0;padding:clamp(8px,1.1vw,16px);background:white;border:1px solid var(--line);border-radius:var(--media-radius,6px);transition:border-color .18s}
+.review-evidence:hover,.review-evidence:focus-visible{border-color:var(--gold-dark)}
+.review-evidence img{display:block;width:100%;height:auto;max-width:100%;object-fit:contain;margin-inline:auto}
+.review-evidence img[width="422"],.review-evidence img[width="275"],.review-evidence img[width="574"]{width:auto;max-width:100%;height:auto}
+@media(max-width:760px){.review-gallery,.review-composition,.review-stack{gap:12px}.review-paired{grid-template-columns:1fr}.review-evidence{padding:10px}}
+</style>

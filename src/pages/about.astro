@@ -75,7 +75,7 @@ const service=[
     <section class="section wrap about-section" id="design">
       <div class="section-heading"><p class="eyebrow">Design &amp; Customization</p><h2>From Your Idea to Reality.</h2><p>Share a reference, a sketch, a size or an idea. We will discuss the requirements and design possibilities for your inflatable.</p></div>
       <div class="about-cards about-design-cards">
-        {design.map((step,i)=><article class="about-card"><RealPhoto photo={photos('design-01','design-03','design-05')[i]} ratio="3/2" contain/><div class="about-card-copy"><span class="about-step">{String(i+1).padStart(2,'0')}</span><h3>{step.title}</h3><p>{step.desc}</p></div></article>)}
+        {design.map((step,i)=><article class="about-card"><RealPhoto photo={photos('design-01','design-03','design-05')[i]} ratio="4/3" contain link/><div class="about-card-copy"><span class="about-step">{String(i+1).padStart(2,'0')}</span><h3>{step.title}</h3><p>{step.desc}</p></div></article>)}
       </div>
 
       <div class="about-customization"><h3>Customize Your Inflatable</h3><p><a class="text-link" href="/gallery/#design">View Custom Design Drawings <Icon name="arrow" size={16}/></a></p><ul>{customization.map(item=><li><Icon name="check" size={17}/>{item}</li>)}</ul><a class="button" href={quoteURL(undefined,"custom")}>Start Your Custom Project <Icon name="arrow" size={18}/></a></div>
@@ -121,13 +121,18 @@ const service=[
 </Layout>
 
 <style>
-.about-page .about-section{padding-block:clamp(48px,6vw,88px)}
+.about-page .about-section{padding-block:var(--section-space)}
+.about-page h1,.about-page h2{text-wrap:balance}
+.about-page .split{gap:clamp(24px,4vw,56px)}
+.about-design-cards{max-width:none}
+.about-design-cards :global(.real-photo){border:0;border-bottom:1px solid var(--line);border-radius:0}
+.about-page .about-card,.about-page .about-document-grid article,.about-page .about-benefits>.advantage{border-radius:var(--media-radius)}
 .about-hero{position:relative;isolation:isolate;display:grid;place-items:center;min-height:clamp(370px,39vw,600px);overflow:hidden;background:#d8d0c0;text-align:center}
 .about-hero>img,.about-hero-shade{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-1}
 .about-hero>img{object-position:center 55%}
 .about-hero-shade{background:linear-gradient(0deg,#17150fb3,#17150f73 56%,#17150f5c)}
 .about-hero-copy{padding-block:45px;color:white;max-width:920px}
-.about-hero-copy h1{font-size:clamp(47px,6.2vw,88px);letter-spacing:-.035em}
+.about-hero-copy h1{font-size:clamp(39px,4.6vw,68px);letter-spacing:-.025em}
 .about-hero-copy p{color:#fff;font-size:clamp(15px,1.6vw,20px);margin-top:12px}
 .about-hero-copy .about-hero-slogan{font-family:Georgia,'Times New Roman',serif;color:#f0ddba;font-size:clamp(22px,2.7vw,37px);margin-top:13px}
 .about-page .section-heading .eyebrow{color:var(--gold-dark);margin:0 0 12px;font-size:11px}
@@ -162,8 +167,8 @@ const service=[
 .about-document-grid .line-icon,.about-services .line-icon{color:var(--gold);margin-bottom:14px}
 .about-document-grid h3,.about-services h3{margin-bottom:9px;font-size:17px}
 .about-document-grid p,.about-services p{font-size:14px;line-height:1.65}
-.about-global{max-width:1020px;margin:auto;border:1px solid var(--line);background:var(--tint);overflow:hidden;border-radius:4px}
-.about-global img{display:block;width:100%;height:auto;aspect-ratio:3/2;object-fit:contain}
+.about-global{max-width:1080px;margin:auto;min-width:0}
+.about-global .about-regions{margin-top:var(--media-gap);border:1px solid var(--line);border-radius:var(--media-radius);overflow:hidden}
 .about-regions{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));list-style:none;margin:0;padding:0;background:white;border-top:1px solid var(--line)}
 .about-regions li{text-align:center;padding:13px 8px;font-size:14px;font-weight:600;border-bottom:1px solid var(--line)}
 .about-regions li:nth-child(n+4){border-bottom:0}
@@ -176,9 +181,12 @@ const service=[
 .about-contact .contact-email{font-size:13px;line-height:1.8}
 @media(max-width:760px){
   .about-hero{min-height:350px}
-  .about-hero-copy h1{font-size:48px}
+  .about-hero-copy h1{font-size:clamp(31px,7vw,48px)}
   .about-page .section-heading{margin-bottom:26px}
-  .about-page .split{gap:28px}
+  .about-page .split{gap:22px}
+  .about-page #who-we-are .split-copy{grid-row:2}
+  .about-page #who-we-are .split>:global(.real-grid){grid-row:1}
+  .about-page .about-customization .button{max-width:100%}
   .about-cards,.about-document-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
   .about-benefits{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
   .about-benefits>.advantage{padding:20px 12px}
@@ -200,5 +208,5 @@ const service=[
   .about-services article:last-child{border-bottom:0}
   .about-vision p:last-child{font-size:15px}
 }
-@media(max-width:360px){.about-design-cards{grid-template-columns:1fr}.about-facts{grid-template-columns:1fr}.about-hero-copy h1{font-size:43px}}
+@media(max-width:360px){.about-design-cards{grid-template-columns:1fr}.about-facts{grid-template-columns:1fr}.about-hero-copy h1{font-size:31px}}
 </style>
