@@ -1,3 +1,4 @@
+import {realMedia} from '../data/real-media';
 import { products, productURL, origin, categories, categoryURL, categoryCover, marketing } from '../lib/fenvi';
 
 const xmlEscape = (value: string) => value.replace(/[&<>"']/g, character => ({
@@ -14,7 +15,8 @@ export function GET() {
     ).join('')+'</url>';
   const urls = [
     entry('/', [marketing.wedding, marketing.party, marketing.commercial]),
-    entry('/about/', [marketing.wedding]),
+    entry('/about/', [realMedia['factory-01'].src, ...Object.values(realMedia).filter(m=>['factory','production-detail','warehouse','packing'].includes(m.group)).map(m=>m.src)]),
+    entry('/gallery/', Object.values(realMedia).filter(m=>m.group!=='reviews').map(m=>m.src)),
     ...categories.flatMap(category => {
       const cover=categoryCover(category.slug);
       return cover ? [entry(categoryURL(category.slug), [cover.image])] : [];

@@ -1,8 +1,10 @@
 ---
 import Layout from '../layouts/Layout.astro';
 import Icon from '../components/Icon.astro';
-import CompanyPhoto from '../components/CompanyPhoto.astro';
-import {workshopPhotos,productionPhotos,exhibitionPhotos,clientPhotos,qualityPhoto,packingPhoto,marketPhoto,documentPhoto} from '../data/company-media';
+import RealPhoto from '../components/RealPhoto.astro';
+import RealGrid from '../components/RealGrid.astro';
+import RealVideos from '../components/RealVideos.astro';
+import {photos,realMedia,mediaGroup} from '../data/real-media';
 import {company,email,phone,whatsapp,quoteURL,marketing} from '../lib/fenvi';
 
 const benefits=[
@@ -35,10 +37,10 @@ const service=[
   {icon:'headset',title:'Customer Support',desc:'Product guidance, delivery coordination and after-sales support for your project.'},
 ];
 ---
-<Layout title="About FENVI Inflatables | Custom Inflatable Design & Global Supply" description="Learn about FENVI Inflatables, our custom inflatable design and manufacturing approach, quality and documentation support, and international shipping options." ogImage={marketing.wedding}>
+<Layout title="About FENVI Inflatables | Custom Inflatable Design & Global Supply" description="Learn about FENVI Inflatables, our custom inflatable design and manufacturing approach, quality and documentation support, and international shipping options." ogImage={realMedia['factory-01'].src}>
   <main class="about-page" id="main-content">
     <section class="about-hero" aria-labelledby="about-title">
-      <img src={marketing.wedding} alt="Elegant white inflatable wedding castle in a garden, AI-generated scene illustration" width="1920" height="640" loading="eager" fetchpriority="high"/>
+      <img src={realMedia['factory-01'].src} alt={realMedia['factory-01'].alt} width={realMedia['factory-01'].width} height={realMedia['factory-01'].height} loading="eager" fetchpriority="high"/>
       <div class="about-hero-shade"></div>
       <div class="wrap about-hero-copy">
         <h1 id="about-title">About FENVI Inflatables</h1>
@@ -61,7 +63,7 @@ const service=[
             <div><dt>Services</dt><dd>OEM / ODM / Customization</dd></div>
           </dl>
         </div>
-        <div class="company-workshop-pair">{workshopPhotos.map(item=><CompanyPhoto photo={item.photo}/>)}</div>
+        <RealGrid items={photos('factory-02','factory-03','production-detail-06','production-detail-04')} columns={2} caption={false}/>
       </div>
     </section>
     <section class="section tint about-section" id="why">
@@ -73,23 +75,24 @@ const service=[
     <section class="section wrap about-section" id="design">
       <div class="section-heading"><p class="eyebrow">Design &amp; Customization</p><h2>From Your Idea to Reality.</h2><p>Share a reference, a sketch, a size or an idea. We will discuss the requirements and design possibilities for your inflatable.</p></div>
       <div class="about-cards about-design-cards">
-        {design.map((step,i)=><article class="about-card">{i===0?<CompanyPhoto photo={productionPhotos[0].photo} ratio="3/2"/>:<div class="about-image about-design-image" style={'--position:'+step.pos} role="img" aria-label={step.alt}></div>}<div class="about-card-copy"><span class="about-step">{String(i+1).padStart(2,'0')}</span><h3>{step.title}</h3><p>{step.desc}</p></div></article>)}
+        {design.map((step,i)=><article class="about-card"><RealPhoto photo={photos('design-01','design-03','design-05')[i]} ratio="3/2" contain/><div class="about-card-copy"><span class="about-step">{String(i+1).padStart(2,'0')}</span><h3>{step.title}</h3><p>{step.desc}</p></div></article>)}
       </div>
 
-      <div class="about-customization"><h3>Customize Your Inflatable</h3><ul>{customization.map(item=><li><Icon name="check" size={17}/>{item}</li>)}</ul><a class="button" href={quoteURL(undefined,"custom")}>Start Your Custom Project <Icon name="arrow" size={18}/></a></div>
+      <div class="about-customization"><h3>Customize Your Inflatable</h3><p><a class="text-link" href="/gallery/#design">View Custom Design Drawings <Icon name="arrow" size={16}/></a></p><ul>{customization.map(item=><li><Icon name="check" size={17}/>{item}</li>)}</ul><a class="button" href={quoteURL(undefined,"custom")}>Start Your Custom Project <Icon name="arrow" size={18}/></a></div>
     </section>
     <section class="section tint about-section" id="manufacturing">
       <div class="wrap">
         <div class="section-heading"><p class="eyebrow">Manufacturing Process</p><h2>Crafted with Care.<br/>Built for Performance.</h2><p>A product-focused production workflow, from material preparation to packaging and delivery. Processes vary by product and agreed specifications.</p></div>
-        <div class="company-photo-grid company-workshop-grid">{workshopPhotos.map(item=><figure><CompanyPhoto photo={item.photo}/><figcaption>{item.title}</figcaption></figure>)}</div>
-        <div class="company-photo-grid company-process-grid">{productionPhotos.map((item,i)=><figure><CompanyPhoto photo={item.photo}/><figcaption><span class="about-step">{String(i+1).padStart(2,'0')}</span> {item.title}</figcaption></figure>)}</div>
+        <RealGrid items={mediaGroup('factory')} columns={3}/>
+        <RealVideos/>
+        <RealGrid items={mediaGroup('production-detail')} columns={3}/>
+        <div class="center-actions"><a class="button secondary" href="/gallery/#factory">View All Photos &amp; Videos <Icon name="arrow" size={16}/></a></div>
 
       </div>
     </section>
     <section class="section wrap about-section" id="quality">
       <div class="split about-quality">
-        <div class="company-workshop-pair quality-photo-grid"><CompanyPhoto photo={productionPhotos[3].photo} ratio="3/2"/><CompanyPhoto photo={productionPhotos[4].photo} ratio="3/2"/><CompanyPhoto photo={qualityPhoto} ratio="3/2"/><CompanyPhoto photo={packingPhoto} ratio="3/2"/></div>
-        <div class="split-copy"><p class="eyebrow">Quality &amp; Safety</p><h2>Quality in Every Detail.</h2><p>From materials and workmanship to packaging and accessories, we focus on the details that matter to your intended use. Ask us to confirm product-specific specifications and inspection arrangements before ordering.</p><ul class="about-checks">{checks.map(check=><li><Icon name="check" size={18}/>{check}</li>)}</ul></div>
+        <RealGrid items={photos('production-detail-03','production-detail-05','production-detail-01','production-detail-02')} columns={2}/><div class="split-copy"><p class="eyebrow">Quality &amp; Safety</p><h2>Quality in Every Detail.</h2><p>From materials and workmanship to packaging and accessories, we focus on the details that matter to your intended use. Ask us to confirm product-specific specifications and inspection arrangements before ordering.</p><ul class="about-checks">{checks.map(check=><li><Icon name="check" size={18}/>{check}</li>)}</ul></div>
       </div>
     </section>
     <section class="section tint about-section" id="certifications">
@@ -101,16 +104,15 @@ const service=[
       </div>
     </section>
     <section class="section wrap about-section" id="delivery">
-      <div class="section-heading"><p class="eyebrow">Global Reach</p><h2>Made in China. Connected to the World.</h2><p>Discuss your destination and delivery requirements with our team.</p></div>
+      <div class="section-heading"><p class="eyebrow">Global Reach</p><h2>Made in China. Connected to the World.</h2><p>Logistics partner warehouse facilities and handling. Ask about current local stock.</p></div>
       <div class="about-global">
-        <div class="company-market-preview"><CompanyPhoto photo={marketPhoto}/><div class="company-market-stat"><p class="market-scope">Company Network</p><strong>100+</strong><span>Countries &amp; Regions Reached</span><strong>50+</strong><span>Customer Countries</span></div></div>
-        <ul class="about-regions" aria-label="Regions for international delivery inquiries">{regions.map(region=><li>{region}</li>)}</ul>
+        <RealGrid items={photos('warehouse-03','warehouse-04','warehouse-01','warehouse-02')} columns={2}/><ul class="about-regions" aria-label="Regions for international delivery inquiries">{regions.map(region=><li>{region}</li>)}</ul>
       </div>
       <div class="about-services">{service.map(s=><article><Icon name={s.icon} size={32}/><h3>{s.title}</h3><p>{s.desc}</p></article>)}</div>
       <div class="center-actions"><a href={quoteURL()} class="text-link">Discuss Your Delivery Options <Icon name="arrow" size={17}/></a></div>
     </section>
-    <section class="section tint about-section" id="exhibitions"><div class="wrap"><div class="section-heading"><h2>International Trade Shows</h2><p>Exhibition moments from our company network.</p><p class="about-caption">Years are shown where documented. Ask us for event or booth details.</p></div><div class="company-fair-row company-fair-first">{exhibitionPhotos.slice(0,3).map(item=><figure><CompanyPhoto photo={item.photo}/><figcaption>{item.title}</figcaption></figure>)}</div><div class="company-fair-row company-fair-second">{exhibitionPhotos.slice(3).map(item=><figure><CompanyPhoto photo={item.photo}/><figcaption>{item.title}</figcaption></figure>)}</div></div></section>
-    <section class="section wrap about-section" id="customers"><div class="section-heading"><h2>Customer Visits &amp; Projects</h2><p>Customer visits and international projects.</p></div><div class="company-photo-grid company-client-grid">{clientPhotos.map(photo=><CompanyPhoto photo={photo}/>)}</div></section>
+    <section class="section tint about-section" id="exhibitions"><div class="wrap"><div class="section-heading"><h2>Packing &amp; Dispatch</h2><p>Examples of packaging and shipment preparation. Personal shipment details are hidden.</p></div><RealGrid items={mediaGroup('packing')} contain columns={3}/><div class="center-actions"><a class="button secondary" href="/gallery/#packing">View Warehouse &amp; Packing Photos <Icon name="arrow" size={16}/></a></div></div></section>
+    <section class="section wrap about-section" id="customers"><div class="section-heading"><h2>Real Photos &amp; Projects</h2><p>See our products, production, design and delivery materials.</p></div><RealGrid items={photos('pvc-09','pvc-12','pvc-16','oxford-03','oxford-06','oxford-10')} columns={3} contain/><div class="center-actions"><a class="button secondary" href="/gallery/">View All Photos &amp; Videos <Icon name="arrow" size={16}/></a><a class="button secondary" href="/gallery/#reviews">View All Customer Reviews <Icon name="arrow" size={16}/></a></div></section>
     <section class="about-vision tint" id="vision">
       <div class="wrap"><p class="eyebrow">Our Vision</p><h2>Create Your Vibe.</h2><p class="about-vision-lead">Creating Joy. Inspiring Possibilities.</p><p>We believe inflatables are more than products. They bring people together, transform occasions and turn imagination into memorable experiences. Our goal is to combine creativity, thoughtful design and professional support to create lasting value for our customers.</p></div>
     </section>
@@ -134,7 +136,6 @@ const service=[
 .about-facts dt{font-size:12px;color:var(--muted)}
 .about-facts dd{font-size:14px;font-weight:600;margin:3px 0 0;overflow-wrap:anywhere}
 .about-image{width:100%;background-repeat:no-repeat;background-position:var(--position);background-color:#e6dfd3}
-.about-design-image{aspect-ratio:3/2;background-image:url('/fenvi-assets/marketing/about-design.webp');background-size:200% 200%}
 .about-figure .about-image{border-radius:4px}
 .about-figure figcaption,.about-caption{color:var(--muted);font-size:12px;line-height:1.6;margin-top:10px}
 .about-caption{text-align:center;margin:18px auto 0;max-width:760px}
@@ -152,7 +153,6 @@ const service=[
 .about-customization li{padding:9px 15px;border:1px solid var(--line);display:flex;align-items:center;gap:8px;font-size:14px;border-radius:3px}
 .about-customization .line-icon,.about-checks .line-icon{color:var(--gold-dark)}
 .about-process-frame,.about-quality-frame{aspect-ratio:4/3;position:relative;overflow:hidden;background:#e6dfd3}
-.about-process-image{position:absolute;left:0;top:50%;transform:translateY(-50%);aspect-ratio:1;background-image:url('/fenvi-assets/marketing/about-process.webp');background-size:300% 200%}
 .about-quality-frame{border-radius:4px}
 .about-checks{list-style:none;display:grid;gap:12px;padding:0;margin:23px 0 0}
 .about-checks li{display:flex;gap:11px;align-items:flex-start;color:var(--ink);font-size:15px}

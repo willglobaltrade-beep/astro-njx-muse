@@ -14,7 +14,7 @@ export const posts = [
     slug:'commercial-bounce-house-cost',category:'buying',
     title:'How Much Does a Commercial Bounce House Cost?',
     description:'Understand commercial bounce house pricing, from size and materials to accessories, customization and delivery. Compare quotes on the same basis.',
-    image:'/fenvi-assets/marketing/commercial.webp',alt:'Concept illustration of a commercial inflatable play structure',
+    image:'/fenvi-assets/real/pvc-15.webp',alt:'Colorful inflatable slides',
     intro:'The price of a commercial bounce house depends on what is being built, what is included and where it needs to go. A small open-front bouncer and a large combination unit with a slide should not be compared by price alone. Make sure each quotation describes the same product and delivery scope before you decide which is better value.',
     sections:[
       {title:'What affects the factory price?',paragraphs:['The overall dimensions, number of play elements, material specification, printing, seams and internal construction all affect how much fabric and production time a design requires. Extra features such as a slide, ball pit or enclosed roof can change the configuration as well as the packed dimensions.','Ask for a written specification rather than assuming that two similar pictures represent the same construction. A design intended for regular commercial operation should be assessed against its intended use and the documentation and inspection requirements in your market.']},
@@ -29,7 +29,7 @@ export const posts = [
     slug:'import-bounce-houses-from-china',category:'buying',
     title:'How to Import Bounce Houses from China: A Buyer’s Checklist',
     description:'Plan your first inflatable order with a practical checklist for supplier selection, design approval, product documents, inspection and international delivery.',
-    image:'/fenvi-assets/marketing/design-studio.webp',alt:'Concept illustration of inflatable product planning and design',
+    image:'/fenvi-assets/real/design-05.webp',alt:'Castle and slide design drawing',
     intro:'Importing bounce houses starts before you place an order. Agree on the intended use, technical specification, documents, production schedule and delivery responsibilities in writing. That gives you a clear basis for reviewing the finished equipment and planning its arrival.',
     sections:[
       {title:'1. Define what you need to buy',paragraphs:['Start with the product category, available venue space, intended users, expected frequency of use and your delivery destination. Share photographs or a design brief if you want custom colors, shapes or logos. Confirm all artwork rights before asking a supplier to reproduce a brand or character.'],bullets:['Product type, quantity and overall dimensions','Intended commercial or private use and venue conditions','Preferred material and design options','Destination country, postcode and required delivery window']},
@@ -45,7 +45,7 @@ export const posts = [
     slug:'pvc-vs-oxford-bounce-houses',category:'materials',
     title:'PVC vs Oxford Fabric: Which Bounce House Fits Your Use?',
     description:'Compare PVC-coated fabric and Oxford fabric inflatable configurations for expected use, weight, maintenance, construction and purchase decisions.',
-    image:'/fenvi-assets/marketing/production-concept.webp',alt:'Concept illustration of inflatable fabric production',
+    image:'/fenvi-assets/real/production-detail-05.webp',alt:'Industrial sewing process',
     intro:'Material choice is part of the overall design, not a stand-alone quality label. PVC-coated fabric and Oxford fabric constructions can serve different purposes, and some inflatables combine materials in different areas. Choose a specification that is appropriate for the model, users, intended conditions and applicable requirements.',
     sections:[
       {title:'What is PVC-coated fabric?',paragraphs:['PVC-coated fabric usually combines a textile reinforcement with a PVC coating. Heavier coated constructions are commonly considered for inflatable equipment that will experience repeated handling and commercial wear. Actual performance depends on the underlying textile, coating, material weight, seam construction, design and verification for the intended use.','A thickness value or material weight by itself does not establish the durability, strength or suitability of a finished inflatable. Ask for the actual proposed material and the evidence relevant to that equipment.']},
@@ -60,7 +60,7 @@ export const posts = [
     slug:'start-bounce-house-rental-business',category:'rental',
     title:'How to Start a Bounce House Rental Business: Equipment Planning',
     description:'Plan a first inflatable rental fleet around local customers, venue needs, transport, service costs and safe operation rather than buying equipment by appearance alone.',
-    image:'/fenvi-assets/marketing/wedding.webp',alt:'Concept illustration of a white inflatable castle at a wedding venue',
+    image:'/fenvi-assets/real/pvc-09.webp',alt:'White bounce house',
     intro:'Your first inflatable rental fleet should reflect the events you expect to serve and the work required to deliver each booking. Start by researching local customers and operating requirements, then choose equipment that fits your venues, transport, staff and budget.',
     sections:[
       {title:'Choose a customer segment',paragraphs:['Birthday parties, weddings, festivals and commercial events have different venue sizes, presentation needs and service expectations. Speak to local venues and event organizers, review public rental listings and consider seasonal demand. A white wedding castle, a colorful bouncer and a water slide serve different booking opportunities.'],bullets:['Wedding and celebration customers: consider presentation and venue access.','Family party customers: consider available space and intended users.','Event organizers: discuss the activity, capacity specifications and event logistics.']},
@@ -76,7 +76,7 @@ export const posts = [
     slug:'ddp-shipping-inflatables',category:'shipping',
     title:'DDP Shipping for Inflatables: What Buyers Should Know',
     description:'Understand Delivered Duty Paid shipping, what a named destination means, what to confirm in an inflatable quote and how to plan delivery around an event.',
-    image:'/fenvi-assets/marketing/global-delivery.webp',alt:'Concept illustration of international freight and logistics',
+    image:'/fenvi-assets/real/packing-06.webp',alt:'Crate and carton on weighing platform',
     intro:'A delivered quotation can simplify the comparison of inflatable orders, but the delivery term and exact destination matter. When a supplier offers Delivered Duty Paid (DDP), check which location, goods, documents and services the agreement covers before accepting it.',
     sections:[
       {title:'What does DDP mean?',paragraphs:['Under ICC Incoterms® 2020, DDP places responsibility for delivery to the agreed destination, including the necessary export, transit and import clearance and applicable import duties and taxes, on the seller. The goods are made available at the named place on the arriving transport before unloading. The buyer normally arranges unloading.','DDP describes delivery responsibilities and the transfer of risk; by itself it does not establish the payment schedule, ownership transfer, warranty, product compliance or every remedy for a delayed delivery. Those matters should be agreed separately in the sales contract.']},

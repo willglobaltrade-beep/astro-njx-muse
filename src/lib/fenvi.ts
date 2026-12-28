@@ -35,11 +35,11 @@ export const homeCategoryCover = (slug:string) => {
   return (slug==='wedding-castles'?homeProducts.find(p=>p.sku==='FENVI-WC-0007'):undefined)||homeProducts.find(p=>c?.keys.includes(p.category));
 };
 export const marketing = {
-  wedding:'/fenvi-assets/marketing/wedding.webp',
-  party:'/fenvi-assets/marketing/party.webp',
-  commercial:'/fenvi-assets/marketing/commercial.webp',
-  studio:'/fenvi-assets/marketing/design-studio.webp',
-  production:'/fenvi-assets/marketing/production-concept.webp',
+  wedding:'/fenvi-assets/real/pvc-09.webp',
+  party:'/fenvi-assets/real/oxford-02.webp',
+  commercial:'/fenvi-assets/real/pvc-15.webp',
+  studio:'/fenvi-assets/real/design-05.webp',
+  production:'/fenvi-assets/real/production-detail-05.webp',
 };
 export const faq = [
   ['Do you offer custom inflatable designs?', 'Yes. Share your intended use, preferred size, colors, shape and branding. We will discuss the design and provide a quotation based on your requirements.'],
