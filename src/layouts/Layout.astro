@@ -37,8 +37,8 @@ const organization={
   }:{}),
 };
 const website={'@context':'https://schema.org','@type':'WebSite','@id':origin+'/#website',url:origin+'/',name:'FENVI Inflatables',alternateName:'fenvi.fun',publisher:{'@id':organizationId}};
-const nav=[['Home','/'],['Custom Design','/#custom'],['About Us','/about/'],['Blog','/blog/'],['Contact','/#contact']];
-const footer=[['About FENVI Inflatables','/about/'],['Why Choose Us','/about/#why'],['Custom Design','/#custom'],['Quality & Certifications','/about/#certifications'],['Shipping & Delivery','/about/#delivery'],['Blog & Resources','/blog/'],['FAQs','/#faq']];
+const nav=[['Home','/'],['Custom Design','/quote/?mode=custom'],['About Us','/about/'],['Blog','/blog/'],['Contact','/#contact']];
+const footer=[['About FENVI Inflatables','/about/'],['Why Choose Us','/about/#why'],['Custom Design','/quote/?mode=custom'],['Quality & Certifications','/about/#certifications'],['Shipping & Delivery','/about/#delivery'],['Blog & Resources','/blog/'],['FAQs','/#faq']];
 ---
 <!doctype html>
 <html lang="en">
@@ -51,7 +51,7 @@ const footer=[['About FENVI Inflatables','/about/'],['Why Choose Us','/about/#wh
   <script type="application/ld+json" set:html={JSON.stringify(organization)}/>
   {Astro.url.pathname==='/'&&<script type="application/ld+json" set:html={JSON.stringify(website)}/>}
 </head>
-<body>
+<body data-page={Astro.url.pathname}>
   <a class="skip-link" href="#main-content">Skip to content</a>
   <header class="site-header">
     <div class="nav-shell wrap">
@@ -62,7 +62,7 @@ const footer=[['About FENVI Inflatables','/about/'],['Why Choose Us','/about/#wh
         <details class="nav-products"><summary>Products <span aria-hidden="true">⌄</span></summary><div class="nav-dropdown"><a href="/catalog/">All Products</a>{categories.map(c=><a href={categoryURL(c.slug)}>{c.name}</a>)}</div></details>
         {nav.slice(1).map(([name,href])=><a href={href} aria-current={href===Astro.url.pathname?"page":undefined}>{name}</a>)}
       </nav>
-      <div class="nav-actions"><a class="search-link" href="/catalog/#product-search" aria-label="Search products"><Icon name="search" size={22}/></a><details class="language-menu"><summary aria-label={englishBlog?"Site language (articles are in English)":"Language"}><Icon name="globe" size={20}/><span data-language-active>EN</span><span class="language-chevron" aria-hidden="true">⌄</span></summary><div class="language-dropdown" aria-label="Language">{languages.map(([code,name])=><a href={code==='en'?Astro.url.pathname:'/'+code.toLowerCase()+(englishBlog?'/':Astro.url.pathname)} data-language={code} data-language-home={englishBlog&&code!=='en'?true:undefined} lang={code} hreflang={code}>{englishBlog&&code!=='en'?name+' (Home)':name}</a>)}</div></details><a class="button small" href={quoteURL()} target="_blank" rel="noopener noreferrer">Get a Quote</a></div>
+      <div class="nav-actions"><a class="search-link" href="/catalog/#product-search" aria-label="Search products"><Icon name="search" size={22}/></a><details class="language-menu"><summary aria-label={englishBlog?"Site language (articles are in English)":"Language"}><Icon name="globe" size={20}/><span data-language-active>EN</span><span class="language-chevron" aria-hidden="true">⌄</span></summary><div class="language-dropdown" aria-label="Language">{languages.map(([code,name])=><a href={code==='en'?Astro.url.pathname:'/'+code.toLowerCase()+(englishBlog?'/':Astro.url.pathname)} data-language={code} data-language-home={englishBlog&&code!=='en'?true:undefined} lang={code} hreflang={code} aria-current={code==='en'?'true':undefined}>{englishBlog&&code!=='en'?name+' (Home)':name}</a>)}</div></details><a class="button small" href={quoteURL()}>Get a Quote</a></div>
     </div>
   </header>
   <slot/>
@@ -71,7 +71,7 @@ const footer=[['About FENVI Inflatables','/about/'],['Why Choose Us','/about/#wh
       <div class="brand-footer"><a href="/" class="footer-wordmark" aria-label="FENVI Inflatables home"><img src={logo} alt="FENVI Inflatables" width="1536" height="1024" loading="lazy"/></a><p><strong>FENVI Inflatables</strong></p><p class="footer-slogan">Create Your Vibe.</p><p>Premium inflatables. Custom creations.<br/>Unforgettable experiences.</p></div>
       <details class="footer-column" open><summary>Our Products</summary><ul>{categories.map(c=><li><a href={categoryURL(c.slug)}>{c.name}</a></li>)}</ul></details>
       <details class="footer-column" open><summary>Company &amp; Support</summary><ul>{footer.map(([name,href])=><li><a href={href}>{name}</a></li>)}</ul></details>
-      <div class="footer-contact"><h3>Contact Us</h3><p class="legal-name">{company}</p><p><Icon name="pin" size={17}/> Guangzhou, China</p><p><Icon name="chat" size={17}/><a href={whatsapp} target="_blank" rel="noopener noreferrer">{phone}</a></p><p><Icon name="mail" size={17}/><a href={'mailto:'+email}>{email}</a></p><p><Icon name="globe" size={17}/><a href="/">fenvi.fun</a></p><a class="button footer-button" href={quoteURL()} target="_blank" rel="noopener noreferrer">Get a Quote <Icon name="arrow" size={16}/></a></div>
+      <div class="footer-contact"><h3>Contact Us</h3><p class="legal-name">{company}</p><p><Icon name="pin" size={17}/> Guangzhou, China</p><p><Icon name="chat" size={17}/><a href={whatsapp} target="_blank" rel="noopener noreferrer">{phone}</a></p><p><Icon name="mail" size={17}/><a href={'mailto:'+email}>{email}</a></p><p><Icon name="globe" size={17}/><a href="/">fenvi.fun</a></p><a class="button footer-button" href={quoteURL()}>Get a Quote <Icon name="arrow" size={16}/></a></div>
     </div>
     <div class="wrap footer-bottom"><span>© <span data-copyright-year>{new Date().getUTCFullYear()}</span> FENVI Inflatables. All rights reserved.</span><div><a href="/privacy/">Privacy Notice</a><a href="/terms/">Sales Information</a><button type="button" class="fenvi-cookie-settings" data-analytics-settings>Cookie settings</button></div></div>
   </footer>
@@ -86,7 +86,15 @@ const footer=[['About FENVI Inflatables','/about/'],['Why Choose Us','/about/#wh
       language.addEventListener('toggle',()=>{if(language.open)dropdown.removeAttribute('open')});
       dropdown.addEventListener('toggle',()=>{if(dropdown.open)language.removeAttribute('open')});
       language.querySelectorAll('[data-language]').forEach(a=>{a.addEventListener('click',()=>{try{localStorage.setItem('fenvi-language',a.dataset.language)}catch{};if(!a.hasAttribute('data-language-home'))a.href=a.pathname+location.search+location.hash;});});
-      if(location.pathname==='/'&&!location.search&&!location.hash){try{const codes=Array.from(language.querySelectorAll('[data-language]'),a=>a.dataset.language);const saved=localStorage.getItem('fenvi-language');const preferred=saved&&codes.includes(saved)?saved:null;if(preferred&&preferred!=='en'){location.replace('/'+preferred.toLowerCase()+'/')}}catch{}}
+      // The current URL and rendered document language are authoritative, not a previous visit.
+      const activeLanguage=document.documentElement.lang.toLowerCase();
+      language.querySelectorAll('[data-language]').forEach(a=>{
+        if(a.dataset.language.toLowerCase()===activeLanguage)a.setAttribute('aria-current','true');
+        else a.removeAttribute('aria-current');
+      });
+      const active=language.querySelector('[aria-current="true"]');
+      if(active){const code=active.dataset.language;language.querySelector('[data-language-active]').textContent=code==='zh-CN'?'中文':code.toUpperCase();try{localStorage.setItem('fenvi-language',code)}catch{}}
+
       document.addEventListener('keydown',e=>{if(e.key==='Escape'){if(language.open){language.removeAttribute('open');language.querySelector('summary').focus()}else{close();if(b.offsetParent)b.focus()}}});
       document.querySelector('[data-copyright-year]').textContent=new Date().getFullYear();
       if(matchMedia('(max-width: 760px)').matches)document.querySelectorAll('.footer-column').forEach(d=>d.removeAttribute('open'));
