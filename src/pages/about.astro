@@ -21,12 +21,12 @@ const design=[
 const customization=['Custom Size','Custom Colors','Custom Shapes','Custom Logo','Material Options','Custom Features'];
 const checks=['Material specifications','Reinforced stitching and key connection points','Anchoring system and structural details','Inflation and applicable stability checks','Blower and accessories check','Pre-shipment inspection'];
 const documents=[
-  ['EN 14960','Relevant inflatable play equipment safety documentation, where applicable.'],
-  ['EU conformity / CE','Applicable declarations and supporting product documents, if required.'],
-  ['EN 71','Relevant toy safety testing documentation, where applicable.'],
-  ['ASTM F963','Relevant U.S. toy safety testing documentation, where applicable.'],
-  ['Material testing','Available material and fire-resistance documentation as applicable.'],
-  ['Blower documentation','Applicable electrical safety and EMC documentation.'],
+  ['EN 14960','Relevant inflatable play equipment safety documentation, where applicable.','Testing laboratory or inspection body'],
+  ['EU conformity / CE','Applicable declarations and supporting product documents, if required.','Manufacturer declaration and supporting documents'],
+  ['EN 71','Relevant toy safety testing documentation, where applicable.','Testing laboratory'],
+  ['ASTM F963','Relevant U.S. toy safety testing documentation, where applicable.','Testing laboratory'],
+  ['Material testing','Available material and fire-resistance documentation as applicable.','Material testing laboratory'],
+  ['Blower documentation','Applicable electrical safety and EMC documentation.','Blower manufacturer or testing body'],
 ];
 const regions=['Europe','North America','Oceania','Middle East','Latin America','Asia'];
 const service=[
@@ -61,7 +61,7 @@ const service=[
             <div><dt>Services</dt><dd>OEM / ODM / Customization</dd></div>
           </dl>
         </div>
-        <div class="company-workshop-pair">{workshopPhotos.map(item=><CompanyPhoto photo={item.photo}/>)}</div>
+        <div class="company-workshop-pair">{[productionPhotos[2],productionPhotos[1],productionPhotos[5]].map(item=><CompanyPhoto photo={item.photo} sourceOnly/>)}</div>
       </div>
     </section>
     <section class="section tint about-section" id="why">
@@ -73,29 +73,29 @@ const service=[
     <section class="section wrap about-section" id="design">
       <div class="section-heading"><p class="eyebrow">Design &amp; Customization</p><h2>From Your Idea to Reality.</h2><p>Share a reference, a sketch, a size or an idea. We will discuss the requirements and design possibilities for your inflatable.</p></div>
       <div class="about-cards about-design-cards">
-        {design.map((step,i)=><article class="about-card">{i===0?<CompanyPhoto photo={productionPhotos[0].photo} ratio="3/2"/>:<div class="about-image about-design-image" style={'--position:'+step.pos} role="img" aria-label={step.alt}></div>}<div class="about-card-copy"><span class="about-step">{String(i+1).padStart(2,'0')}</span><h3>{step.title}</h3><p>{step.desc}</p></div></article>)}
+        {design.map((step,i)=><article class="about-card">{i===0?<CompanyPhoto photo={productionPhotos[0].photo} sourceOnly ratio="3/2"/>:<div class="concept-frame about-image about-design-image" style={'--position:'+step.pos} role="img" aria-label={step.alt}><span>Illustration</span></div>}<div class="about-card-copy"><span class="about-step">{String(i+1).padStart(2,'0')}</span><h3>{step.title}</h3><p>{step.desc}</p></div></article>)}
       </div>
 
-      <div class="about-customization"><h3>Customize Your Inflatable</h3><ul>{customization.map(item=><li><Icon name="check" size={17}/>{item}</li>)}</ul><a class="button" href={quoteURL()} target="_blank" rel="noopener noreferrer">Start Your Custom Project <Icon name="arrow" size={18}/></a></div>
+      <div class="about-customization"><h3>Customize Your Inflatable</h3><ul>{customization.map(item=><li><Icon name="check" size={17}/>{item}</li>)}</ul><a class="button" href={quoteURL(undefined,"custom")}>Start Your Custom Project <Icon name="arrow" size={18}/></a></div>
     </section>
     <section class="section tint about-section" id="manufacturing">
       <div class="wrap">
         <div class="section-heading"><p class="eyebrow">Manufacturing Process</p><h2>Crafted with Care.<br/>Built for Performance.</h2><p>A product-focused production workflow, from material preparation to packaging and delivery. Processes vary by product and agreed specifications.</p></div>
-        <div class="company-photo-grid company-workshop-grid">{workshopPhotos.map(item=><figure><CompanyPhoto photo={item.photo}/><figcaption>{item.title}</figcaption></figure>)}</div>
-        <div class="company-photo-grid company-process-grid">{productionPhotos.map((item,i)=><figure><CompanyPhoto photo={item.photo}/><figcaption><span class="about-step">{String(i+1).padStart(2,'0')}</span> {item.title}</figcaption></figure>)}</div>
+        
+        <div class="company-photo-grid company-process-grid">{productionPhotos.map((item,i)=><figure><CompanyPhoto photo={item.photo} sourceOnly/><figcaption><span class="about-step">{String(i+1).padStart(2,'0')}</span> {item.title}</figcaption></figure>)}</div>
 
       </div>
     </section>
     <section class="section wrap about-section" id="quality">
       <div class="split about-quality">
-        <div class="company-workshop-pair quality-photo-grid"><CompanyPhoto photo={productionPhotos[3].photo} ratio="3/2"/><CompanyPhoto photo={productionPhotos[4].photo} ratio="3/2"/><CompanyPhoto photo={qualityPhoto} ratio="3/2"/><CompanyPhoto photo={packingPhoto} ratio="3/2"/></div>
+        <div class="company-workshop-pair quality-photo-grid"><CompanyPhoto photo={productionPhotos[3].photo} sourceOnly ratio="3/2"/><CompanyPhoto photo={productionPhotos[4].photo} sourceOnly ratio="3/2"/><CompanyPhoto photo={productionPhotos[5].photo} sourceOnly ratio="3/2"/><CompanyPhoto photo={productionPhotos[7].photo} sourceOnly ratio="3/2"/></div>
         <div class="split-copy"><p class="eyebrow">Quality &amp; Safety</p><h2>Quality in Every Detail.</h2><p>From materials and workmanship to packaging and accessories, we focus on the details that matter to your intended use. Ask us to confirm product-specific specifications and inspection arrangements before ordering.</p><ul class="about-checks">{checks.map(check=><li><Icon name="check" size={18}/>{check}</li>)}</ul></div>
       </div>
     </section>
     <section class="section tint about-section" id="certifications">
       <div class="wrap">
         <div class="section-heading"><p class="eyebrow">Certifications &amp; Testing</p><h2>Committed to Quality and Safety.</h2><p>Compliance depends on product type, intended use and destination market. Please contact us to confirm the applicable requirements and available documentation for your specific order.</p></div>
-        <div class="company-docs-preview"><CompanyPhoto photo={documentPhoto}/><p>Documentation references issued to named entities; confirm validity and product scope with our team.</p></div><div class="about-document-grid">{documents.map(([name,desc])=><article><Icon name="file" size={36}/><h3>{name}</h3><p>{desc}</p></article>)}</div>
+        <p class="compliance-note">Request the report number, issuing organization and covered model before ordering. Documentation is product-specific.</p><div class="about-document-grid">{documents.map(([name,desc,issuer])=><article><Icon name="file" size={36}/><h3>{name}</h3><p>{desc}</p><p class="small-note">{issuer}</p></article>)}</div>
         <p class="about-caption">The references above describe potential documentation categories, not claims of product-wide certification.</p>
         <div class="center-actions"><a class="button secondary" href={'mailto:'+email+'?subject=FENVI%20Inflatables%20Product%20Compliance%20Documentation'}>Request Compliance Documents <Icon name="arrow" size={17}/></a></div>
       </div>
@@ -107,9 +107,9 @@ const service=[
         <ul class="about-regions" aria-label="Regions for international delivery inquiries">{regions.map(region=><li>{region}</li>)}</ul>
       </div>
       <div class="about-services">{service.map(s=><article><Icon name={s.icon} size={32}/><h3>{s.title}</h3><p>{s.desc}</p></article>)}</div>
-      <div class="center-actions"><a href={quoteURL()} class="text-link" target="_blank" rel="noopener noreferrer">Discuss Your Delivery Options <Icon name="arrow" size={17}/></a></div>
+      <div class="center-actions"><a href={quoteURL()} class="text-link">Discuss Your Delivery Options <Icon name="arrow" size={17}/></a></div>
     </section>
-    <section class="section tint about-section" id="exhibitions"><div class="wrap"><div class="section-heading"><h2>International Trade Shows</h2><p>Exhibition moments from our company network.</p></div><div class="company-fair-row company-fair-first">{exhibitionPhotos.slice(0,3).map(item=><figure><CompanyPhoto photo={item.photo}/><figcaption>{item.title}</figcaption></figure>)}</div><div class="company-fair-row company-fair-second">{exhibitionPhotos.slice(3).map(item=><figure><CompanyPhoto photo={item.photo}/><figcaption>{item.title}</figcaption></figure>)}</div></div></section>
+    <section class="section tint about-section" id="exhibitions"><div class="wrap"><div class="section-heading"><h2>International Trade Shows</h2><p>Exhibition moments from our company network.</p><p class="about-caption">Years are shown where documented. Ask us for event or booth details.</p></div><div class="company-fair-row company-fair-first">{exhibitionPhotos.slice(0,3).map(item=><figure><CompanyPhoto photo={item.photo}/><figcaption>{item.title}</figcaption></figure>)}</div><div class="company-fair-row company-fair-second">{exhibitionPhotos.slice(3).map(item=><figure><CompanyPhoto photo={item.photo}/><figcaption>{item.title}</figcaption></figure>)}</div></div></section>
     <section class="section wrap about-section" id="customers"><div class="section-heading"><h2>Customer Visits &amp; Projects</h2><p>Customer visits and international projects.</p></div><div class="company-photo-grid company-client-grid">{clientPhotos.map(photo=><CompanyPhoto photo={photo}/>)}</div></section>
     <section class="about-vision tint" id="vision">
       <div class="wrap"><p class="eyebrow">Our Vision</p><h2>Create Your Vibe.</h2><p class="about-vision-lead">Creating Joy. Inspiring Possibilities.</p><p>We believe inflatables are more than products. They bring people together, transform occasions and turn imagination into memorable experiences. Our goal is to combine creativity, thoughtful design and professional support to create lasting value for our customers.</p></div>
