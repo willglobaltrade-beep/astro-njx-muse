@@ -5,8 +5,12 @@ import RealGrid from '../components/RealGrid.astro';
 import RealVideos from '../components/RealVideos.astro';
 import ReviewGallery from '../components/ReviewGallery.astro';
 import {mediaGroup,realMedia} from '../data/real-media';
+import {showcaseGroup,showcaseMedia} from '../data/showcase-media';
 import {quoteURL} from '../lib/fenvi';
 const sections=[
+  ['events','Event & Project Inspiration','Discover inflatable setups for gardens, celebrations and entertainment venues.'],
+  ['product-photography','Product Photography','Explore the finished white double-slide castle from different angles and close-ups.'],
+  ['design-inspiration','Design Inspiration','Explore colors, shapes and layout ideas for your custom inflatable.'],
   ['factory','Factory & Workshop','Production facilities and workshop scenes.'],
   ['production-detail','Production Details','Sewing, fabric, connections and accessories.'],
   ['design','Custom Design Drawings','Examples of proposed designs and dimensions. Final specifications are confirmed per order.'],
@@ -17,12 +21,12 @@ const sections=[
   ['reviews','Customer Reviews','Original feedback from our own store and customer conversations. Personal details have been removed. Individual experiences vary.'],
 ];
 ---
-<Layout title="Real Photos & Projects | FENVI Inflatables" description="See factory photos, real manufacturing footage, customized inflatable projects, design drawings, warehouse and packing photos, and customer feedback." ogImage={realMedia['factory-01'].src}>
+<Layout title="Real Photos & Projects | FENVI Inflatables" description="See factory photos, real manufacturing footage, customized inflatable projects, design drawings, warehouse and packing photos, and customer feedback." ogImage={showcaseMedia['garden-celebration'].src}>
 <main id="main-content" class="wrap gallery-page">
   <header class="gallery-head"><h1>Real Photos &amp; Projects</h1><p>See our products, production, design and delivery materials.</p><nav aria-label="Gallery sections" class="gallery-jumps">{sections.map(([id,name])=><a href={'#'+id}>{name}</a>)}</nav></header>
   {sections.map(([id,title,desc])=><section id={id} class="gallery-section">
     <div class="gallery-heading"><h2>{title}</h2><p>{desc}</p></div>
-    {id==='reviews'?<ReviewGallery items={mediaGroup(id)}/>:<RealGrid items={mediaGroup(id)} columns={3}/>}
+    {id==='reviews'?<ReviewGallery items={mediaGroup(id)}/>:['events','product-photography','design-inspiration'].includes(id)?<RealGrid items={showcaseGroup(id)} columns={3} ratio={id==='product-photography'?'16/10':'1/1'} contain={id==='product-photography'} />:<RealGrid items={mediaGroup(id)} columns={3}/>}
     {id==='factory'&&<RealVideos/>}
   </section>)}
   <section class="gallery-contact"><h2>Find the right inflatable for your project.</h2><a class="button" href={quoteURL()}>Get a Quote <Icon name="arrow" size={16}/></a></section>
