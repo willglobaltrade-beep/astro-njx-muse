@@ -26,7 +26,7 @@ const sections=[
   <header class="gallery-head"><h1>Real Photos &amp; Projects</h1><p>See our products, production, design and delivery materials.</p><nav aria-label="Gallery sections" class="gallery-jumps">{sections.map(([id,name])=><a href={'#'+id}>{name}</a>)}</nav></header>
   {sections.map(([id,title,desc])=><section id={id} class="gallery-section">
     <div class="gallery-heading"><h2>{title}</h2><p>{desc}</p></div>
-    {id==='reviews'?<ReviewGallery items={mediaGroup(id)}/>:['events','product-photography','design-inspiration'].includes(id)?<RealGrid items={showcaseGroup(id)} columns={3} ratio={id==='product-photography'?'16/9':'1/1'} contain={true} masonry />:<RealGrid items={mediaGroup(id)} columns={3} masonry={["design","pvc","oxford","packing"].includes(id)}/>}
+    {id==='reviews'?<ReviewGallery items={mediaGroup(id)}/>:['events','product-photography','design-inspiration'].includes(id)?<RealGrid items={showcaseGroup(id)} columns={3} ratio={id==='product-photography'?'16/9':'1/1'} />:<RealGrid items={mediaGroup(id)} columns={3} ratio={id==='packing'?'1/1':id==='design'?'3/2':'4/3'}/>}
     {id==='factory'&&<RealVideos/>}
   </section>)}
   <section class="gallery-contact"><h2>Find the right inflatable for your project.</h2><a class="button" href={quoteURL()}>Get a Quote <Icon name="arrow" size={16}/></a></section>

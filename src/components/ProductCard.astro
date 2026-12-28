@@ -18,7 +18,7 @@ const listedSize=p.size? p.size+' '+p.size.replace(/\s*×\s*/g,'x'):'';
 const searchQuery=[p.name,p.sku,regionalAliases[p.category],sportsAlias,listedSize,group?.name].filter(Boolean).join(' ').toLowerCase();
 ---
 <article class="product-card" data-product={filterable?'true':undefined} data-category={group?.slug} data-query={filterable?searchQuery:undefined} data-sized={p.size?'yes':'no'}>
-  <a class="product-photo" style={p.width&&p.height?'--product-ratio:'+p.width+'/'+p.height:undefined} href={productURL(p)} aria-label={'View '+p.name}><img src={p.image} width={p.width} height={p.height} alt={p.name+' — '+p.sku} loading="lazy" decoding="async"/></a>
+  <a class:list={['product-photo',{'product-photo-preserve':p.width&&p.height&&(p.width/p.height>1.5||p.width/p.height<0.72)}]} href={productURL(p)} aria-label={'View '+p.name}><img src={p.image} width={p.width} height={p.height} alt={p.name+' — '+p.sku} loading="lazy" decoding="async"/></a>
   <div class="product-content">
     <p class="product-type">{group?.name||'Inflatables'}</p>
     <h3><a href={productURL(p)}>{p.name}</a></h3>
