@@ -1,9 +1,8 @@
-import {showcaseMedia} from './showcase-media';
 import {photos} from './real-media';
 export const heroSlides=[
-  {image:showcaseMedia['garden-celebration'].src,alt:showcaseMedia['garden-celebration'].alt,title:'Custom Inflatables by FENVI',subtitle:'Wedding bounce houses, water slides and custom designs for events and rental businesses.',pos:'50% 50%'},
-  {image:showcaseMedia['colorful-combo-garden'].src,alt:showcaseMedia['colorful-combo-garden'].alt,title:'Make every moment pop.',subtitle:'Playful designs for parties, celebrations and unforgettable events.',pos:'50% 50%'},
-  {image:showcaseMedia['white-castle-garden'].src,alt:showcaseMedia['white-castle-garden'].alt,title:'Built to bring people together.',subtitle:'Explore inflatables for rental businesses and commercial entertainment.',pos:'50% 50%'},
+  {image:'/fenvi-assets/marketing/wedding.webp',alt:'White bounce house',mobilePos:'100% 50%',title:'Custom Inflatables by FENVI',subtitle:'Wedding bounce houses, water slides and custom designs for events and rental businesses.',pos:'50% 50%'},
+  {image:'/fenvi-assets/marketing/party.webp',alt:'White castle with decorative balloons',mobilePos:'80% 50%',title:'Make every moment pop.',subtitle:'Playful designs for parties, celebrations and unforgettable events.',pos:'50% 50%'},
+  {image:'/fenvi-assets/marketing/commercial.webp',alt:'Colorful inflatable slides',mobilePos:'88% 50%',title:'Built to bring people together.',subtitle:'Explore inflatables for rental businesses and commercial entertainment.',pos:'50% 50%'},
 ];
 export const advantages=[
   {icon:'factory',name:'Direct Manufacturing',desc:'Flexible production solutions and competitive factory-direct pricing.'},

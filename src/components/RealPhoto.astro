@@ -4,8 +4,10 @@ interface Props { photo: RealMedia; class?:string; ratio?:string; contain?:boole
 const {photo,class:className='',ratio='4/3',contain,caption=false,link=false}=Astro.props;
 // Drawings, packaging and finished goods need their complete outline preserved.
 const preserve=contain??['design','packing','pvc','oxford','reviews'].includes(photo.group);
+// Preserved evidence uses a native ratio rather than inserting letterbox bands.
+const frameRatio=preserve?photo.width+'/'+photo.height:ratio;
 ---
-<figure class:list={['real-photo',className,{'is-contained':preserve,'is-drawing':photo.group==='design'}]} style={'--real-ratio:'+ratio}>
+<figure class:list={['real-photo',className,{'is-contained':preserve,'is-drawing':photo.group==='design'}]} style={'--real-ratio:'+frameRatio}>
   {link ? <a class="photo-frame" href={photo.src} target="_blank" rel="noopener noreferrer"><img src={photo.src} alt={photo.alt} width={photo.width} height={photo.height} loading="lazy" decoding="async"/></a> : <div class="photo-frame"><img src={photo.src} alt={photo.alt} width={photo.width} height={photo.height} loading="lazy" decoding="async"/></div>}
   {caption&&<figcaption>{photo.alt}</figcaption>}
 </figure>
@@ -15,7 +17,7 @@ const preserve=contain??['design','packing','pvc','oxford','reviews'].includes(p
 .real-photo .photo-frame>img{position:absolute;inset:0;display:block;width:100%;height:100%;max-width:100%;aspect-ratio:auto;object-fit:cover;object-position:center;border-radius:0}
 .real-photo.is-contained .photo-frame{background:#fff}
 .real-photo.is-contained .photo-frame>img{object-fit:contain}
-.real-photo.is-drawing .photo-frame>img{padding:clamp(7px,1vw,14px)}
+.real-photo.is-drawing .photo-frame>img{padding:0}
 .real-photo:focus-within{border-color:var(--gold-dark);outline:2px solid var(--gold);outline-offset:2px}
 figcaption{font-size:14px;line-height:1.45;padding:12px 14px;min-height:49px;border-top:1px solid var(--line);font-weight:500;color:var(--ink);overflow-wrap:anywhere}
 @media(max-width:760px){figcaption{padding:9px 10px;min-height:44px;font-size:12px}}

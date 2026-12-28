@@ -90,7 +90,7 @@ export function createResponsiveImages(dir){
       if(!p)return tag;
       const {width,height,candidates}=await prepare(src,p);
       let attrs='';
-      if(candidates.length>1)attrs+=' srcset="'+escapeAttr(candidates.join(', '))+'" sizes="'+escapeAttr(p.sizes)+'"';
+      if(candidates.length>1){attrs+=' srcset="'+escapeAttr(candidates.join(', '))+'" sizes="'+escapeAttr(p.sizes)+'"';if(!has(tag,'onerror'))attrs+=" onerror=\"if(this.srcset){this.removeAttribute('srcset');this.removeAttribute('sizes')}\"";}
       if(!has(tag,'width'))attrs+=' width="'+width+'"';
       if(!has(tag,'height'))attrs+=' height="'+height+'"';
       if(!has(tag,'decoding'))attrs+=' decoding="async"';
