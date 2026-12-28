@@ -76,7 +76,7 @@ const service=[
     <section class="section wrap about-section" id="design">
       <div class="section-heading"><p class="eyebrow">Design &amp; Customization</p><h2>From Your Idea to Reality.</h2><p>Share a reference, a sketch, a size or an idea. We will discuss the requirements and design possibilities for your inflatable.</p></div>
       <div class="about-cards about-design-cards">
-        {design.map((step,i)=><article class="about-card"><RealPhoto photo={photos('design-01','design-03','design-05')[i]} ratio="4/3" contain link/><div class="about-card-copy"><span class="about-step">{String(i+1).padStart(2,'0')}</span><h3>{step.title}</h3><p>{step.desc}</p></div></article>)}
+        {design.map((step,i)=><article class="about-card"><RealPhoto photo={photos('design-01','design-03','design-05')[i]} ratio="3/2" fixed link/><div class="about-card-copy"><span class="about-step">{String(i+1).padStart(2,'0')}</span><h3>{step.title}</h3><p>{step.desc}</p></div></article>)}
       </div>
 
       <div class="about-inspiration"><h3>Design Inspiration</h3><RealGrid items={showcasePhotos('white-combo-sunny-lawn','colorful-combo-garden','white-slide-modern-garden')} columns={3} ratio="1/1" caption={false}/><div class="center-actions"><a class="text-link" href="/gallery/#design-inspiration">View All Photos &amp; Videos <Icon name="arrow" size={16}/></a></div></div>
@@ -113,8 +113,8 @@ const service=[
       <div class="about-services">{service.map(s=><article><Icon name={s.icon} size={32}/><h3>{s.title}</h3><p>{s.desc}</p></article>)}</div>
       <div class="center-actions"><a href={quoteURL()} class="text-link">Discuss Your Delivery Options <Icon name="arrow" size={17}/></a></div>
     </section>
-    <section class="section tint about-section" id="exhibitions"><div class="wrap"><div class="section-heading"><h2>Packing &amp; Dispatch</h2><p>Examples of packaging and shipment preparation. Personal shipment details are hidden.</p></div><RealGrid items={mediaGroup('packing')} contain columns={3}/><div class="center-actions"><a class="button secondary" href="/gallery/#packing">View Warehouse &amp; Packing Photos <Icon name="arrow" size={16}/></a></div></div></section>
-    <section class="section wrap about-section" id="customers"><div class="section-heading"><h2>Real Photos &amp; Projects</h2><p>See our products, production, design and delivery materials.</p></div><RealGrid items={photos('pvc-09','pvc-12','pvc-16','oxford-03','oxford-06','oxford-10')} columns={3} contain/><div class="center-actions"><a class="button secondary" href="/gallery/">View All Photos &amp; Videos <Icon name="arrow" size={16}/></a><a class="button secondary" href="/gallery/#reviews">View All Customer Reviews <Icon name="arrow" size={16}/></a></div></section>
+    <section class="section tint about-section" id="exhibitions"><div class="wrap"><div class="section-heading"><h2>Packing &amp; Dispatch</h2><p>Examples of packaging and shipment preparation. Personal shipment details are hidden.</p></div><RealGrid items={mediaGroup('packing')} ratio="1/1" columns={3}/><div class="center-actions"><a class="button secondary" href="/gallery/#packing">View Warehouse &amp; Packing Photos <Icon name="arrow" size={16}/></a></div></div></section>
+    <section class="section wrap about-section" id="customers"><div class="section-heading"><h2>Real Photos &amp; Projects</h2><p>See our products, production, design and delivery materials.</p></div><RealGrid items={photos('pvc-09','pvc-12','pvc-16','oxford-03','oxford-06','oxford-10')} columns={3} ratio="4/3"/><div class="center-actions"><a class="button secondary" href="/gallery/">View All Photos &amp; Videos <Icon name="arrow" size={16}/></a><a class="button secondary" href="/gallery/#reviews">View All Customer Reviews <Icon name="arrow" size={16}/></a></div></section>
     <section class="about-vision tint" id="vision">
       <div class="wrap"><p class="eyebrow">Our Vision</p><h2>Create Your Vibe.</h2><p class="about-vision-lead">Creating Joy. Inspiring Possibilities.</p><p>We believe inflatables are more than products. They bring people together, transform occasions and turn imagination into memorable experiences. Our goal is to combine creativity, thoughtful design and professional support to create lasting value for our customers.</p></div>
     </section>
@@ -155,7 +155,7 @@ const service=[
 .about-card-copy{padding:20px 21px 24px;flex:1}
 .about-card-copy h3{margin:5px 0 8px;font-size:18px}
 .about-card-copy p{font-size:14px;line-height:1.6}
-.about-step{color:var(--gold-dark);font-size:12px;font-weight:700;letter-spacing:.1em}
+.about-step{display:block;line-height:1.15;color:var(--gold-dark);font-size:12px;font-weight:700;letter-spacing:.1em}
 .about-customization{text-align:center;border-top:1px solid var(--line);margin-top:36px;padding-top:30px}
 .about-customization h3{font-size:20px}
 .about-customization ul{display:flex;flex-wrap:wrap;justify-content:center;gap:12px 18px;list-style:none;padding:0;margin:20px auto 25px}
