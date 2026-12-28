@@ -54,6 +54,8 @@ const titleMap={
  'Sales Information':'Sales Information'
 };
 const sitemapPaths=new Set();
+const englishBlogPaths=new Set();
+const isEnglishBlogPage=p=>p==='/blog/'||/^\/blog\/[a-z0-9-]+\/$/.test(p);
 const isPage=p=>p==='/'||['/about/','/catalog/','/privacy/','/terms/','/catalog-preview/'].includes(p)||/^\/(?:products|collections)\/[^/]+\/$/.test(p);
 function splitHref(href){
  const m=href.match(/^(\/[^?#]*)(.*)$/);if(!m)return null;
@@ -190,6 +192,7 @@ async function walk(dir){
 }
 export async function buildLocales(dir){
  sitemapPaths.clear();
+ englishBlogPaths.clear();
  const responsive=createResponsiveImages(dir);
  const dictionary=await loadDictionaries();
  const products=JSON.parse(await fs.readFile(new URL('../../src/data/fenvi-catalog-preview.json',import.meta.url),'utf8'));
@@ -202,6 +205,13 @@ export async function buildLocales(dir){
  for(const file of await walk(dir)){
    const relative=path.relative(dir,file).split(path.sep).join('/').replace(/index\.html$/,'');
    const page='/'+relative;
+   // Editorial articles are currently English-only. Decorate images and index the actual URLs,
+   // but do not create untranslated copies or advertise nonexistent hreflang alternates.
+   if(isEnglishBlogPage(page)){
+     await fs.writeFile(file,await responsive.decorate(await fs.readFile(file,'utf8')));
+     englishBlogPaths.add(page);
+     continue;
+   }
    if(!isPage(page))continue;
    const content=await responsive.decorate(await fs.readFile(file,'utf8'));
    for(let i=0;i<locales.length;i++){
@@ -212,7 +222,7 @@ export async function buildLocales(dir){
    }
    if(page!=='/catalog-preview/')sitemapPaths.add(page);
  }
- const sitemap='<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">'+[...sitemapPaths].flatMap(p=>locales.map(([l])=>'<url><loc>'+origin+localPath(p,l)+'</loc>'+locales.map(([a])=>'<xhtml:link rel="alternate" hreflang="'+a+'" href="'+origin+localPath(p,a)+'"/>').join('')+'<xhtml:link rel="alternate" hreflang="x-default" href="'+origin+p+'"/></url>')).join('')+'</urlset>';
+ const sitemap='<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">'+[...sitemapPaths].flatMap(p=>locales.map(([l])=>'<url><loc>'+origin+localPath(p,l)+'</loc>'+locales.map(([a])=>'<xhtml:link rel="alternate" hreflang="'+a+'" href="'+origin+localPath(p,a)+'"/>').join('')+'<xhtml:link rel="alternate" hreflang="x-default" href="'+origin+p+'"/></url>')) .join('')+[...englishBlogPaths].map(p=>'<url><loc>'+origin+p+'</loc></url>').join('')+'</urlset>';
  await fs.writeFile(path.join(dir,'sitemap.xml'),sitemap);
  responsive.report();
  await writeIndexNowManifest(dir,sitemap);
