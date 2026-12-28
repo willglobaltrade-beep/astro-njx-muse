@@ -1,4 +1,6 @@
 import {realMedia} from '../data/real-media';
+import {showcaseMedia,collectionShowcase} from '../data/showcase-media';
+import {heroSlides} from '../data/home-content';
 import { products, productURL, origin, categories, categoryURL, categoryCover, marketing } from '../lib/fenvi';
 
 const xmlEscape = (value: string) => value.replace(/[&<>"']/g, character => ({
@@ -14,12 +16,12 @@ export function GET() {
       '<image:image><image:loc>'+absolute(image)+'</image:loc></image:image>'
     ).join('')+'</url>';
   const urls = [
-    entry('/', [marketing.wedding, marketing.party, marketing.commercial]),
-    entry('/about/', [realMedia['factory-01'].src, ...Object.values(realMedia).filter(m=>['factory','production-detail','warehouse','packing'].includes(m.group)).map(m=>m.src)]),
-    entry('/gallery/', Object.values(realMedia).filter(m=>m.group!=='reviews').map(m=>m.src)),
+    entry('/', [...heroSlides.map(s=>s.image), ...Object.values(collectionShowcase).map(m=>m.src), ...['shaded-garden-castle','sunset-balloon-party','outdoor-adventure-park','white-double-slide-front','white-combo-garden','pastel-space-playground','outdoor-themed-playground','white-double-slide-angle','white-double-slide-rear','white-double-slide-mesh','white-double-slide-detail'].map(k=>showcaseMedia[k].src)]),
+    entry('/about/', [realMedia['factory-01'].src, ...['white-combo-sunny-lawn','colorful-combo-garden','white-slide-modern-garden'].map(k=>showcaseMedia[k].src), ...Object.values(realMedia).filter(m=>['factory','production-detail','warehouse','packing'].includes(m.group)).map(m=>m.src)]),
+    entry('/gallery/', [...Object.values(showcaseMedia).map(m=>m.src),...Object.values(realMedia).filter(m=>m.group!=='reviews').map(m=>m.src)]),
     ...categories.flatMap(category => {
       const cover=categoryCover(category.slug);
-      return cover ? [entry(categoryURL(category.slug), [cover.image])] : [];
+      return cover ? [entry(categoryURL(category.slug), [cover.image,...(collectionShowcase[category.slug]?[collectionShowcase[category.slug].src]:[])])] : [];
     }),
     ...products.map(product => entry(productURL(product), [product.image])),
   ];

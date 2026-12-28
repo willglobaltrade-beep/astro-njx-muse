@@ -2,6 +2,7 @@
 import Layout from '../../layouts/Layout.astro';
 import ProductCard from '../../components/ProductCard.astro';
 import Icon from '../../components/Icon.astro';
+import {collectionShowcase} from '../../data/showcase-media';
 import { categories, products, categoryURL, categoryCover, quoteURL } from '../../lib/fenvi';
 type Category = (typeof categories)[number];
 export function getStaticPaths() {
@@ -41,17 +42,19 @@ const buyingAdvice:Record<string,[string,string]> = {
   'event-inflatables': ['Can I order a custom branded inflatable for an event?', 'Share your logo, reference image, target dimensions, event date and destination. For arches, tents, promotional displays or outdoor movie screens, ask us to confirm artwork, material, accessories and shipping before production.']
 };
 const advice=buyingAdvice[category.slug];
+const scene=collectionShowcase[category.slug];
 ---
-<Layout title={seoTitles[category.slug]+' | FENVI Inflatables'} description={description} ogImage={categoryCover(category.slug)?.image}>
+<Layout title={seoTitles[category.slug]+' | FENVI Inflatables'} description={description} ogImage={scene?.src||categoryCover(category.slug)?.image}>
   <main class="section wrap collection-page" id="main-content">
     <nav class="breadcrumb" aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/catalog/">Products</a> / <span aria-current="page">{category.name}</span></nav>
-    <div class="catalog-title">
-      <h1>{seoTitles[category.slug]}</h1>
+    <div class:list={["catalog-title",{"collection-visual":scene}]}>
+      <div><h1>{seoTitles[category.slug]}</h1>
       <p>{description}</p>
       <div class="collection-actions">
         <a class="button" href={quoteURL()}>Get a Quote <Icon name="arrow" size={16}/></a>
         <a class="button secondary" href="/catalog/">All Products</a>
-      </div>
+      </div></div>
+      {scene&&<img class="collection-scene" src={scene.src} width={scene.width} height={scene.height} alt={scene.alt} loading="eager" decoding="async" fetchpriority="high"/>}
     </div>
     <nav class="collection-links" aria-label="Our Collections">
       {categories.map(c=><a href={categoryURL(c.slug)} aria-current={c.slug===category.slug?'page':undefined}>{c.name}</a>)}
@@ -67,6 +70,10 @@ const advice=buyingAdvice[category.slug];
   </main>
 </Layout>
 <style>
+  .collection-visual{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.54fr);gap:clamp(24px,4vw,52px);align-items:center;margin-bottom:28px}
+  .collection-scene{display:block;width:100%;height:100%;max-height:300px;aspect-ratio:4/3;object-fit:cover;border-radius:var(--media-radius);border:1px solid var(--line)}
+  .collection-visual .collection-actions{margin-bottom:0}
+  @media(max-width:760px){.collection-visual{grid-template-columns:1fr;gap:20px}.collection-scene{height:auto;aspect-ratio:16/9;max-height:220px}}
   .buying-guide{margin-top:48px;border-top:1px solid var(--line);padding-top:28px;max-width:850px}
   .buying-guide h2{font-size:clamp(22px,2.5vw,32px);line-height:1.25;margin-bottom:12px}
   .buying-guide p{margin:0 0 16px;line-height:1.65}

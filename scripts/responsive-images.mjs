@@ -19,6 +19,10 @@ function profile(src,tag){
   }
   if(src.endsWith('/fenvi-logo.webp')) return {widths:[192,384],sizes:'(max-width: 760px) 112px, 155px',quality:90};
   if(src.includes('/products/')) return {widths:[320,480],sizes:isPriority(tag)?'(max-width: 760px) 100vw, 640px':'(max-width: 760px) 50vw, (max-width: 1400px) 25vw, 340px'};
+  if(src.includes('/showcase/')){
+    const prominent=/\sfetchpriority=/i.test(tag);
+    return {widths:prominent?[480,768,1024,1280]:[400,640,960],sizes:prominent?'(max-width: 760px) 100vw, 56vw':'(max-width: 760px) 50vw, (max-width: 1440px) 33vw, 480px',quality:83};
+  }
   if(src.includes('/real/')){
     const hero=/\sfetchpriority=/i.test(tag);
     const review=src.includes('/reviews-');
