@@ -51,13 +51,13 @@ html[dir=rtl] .floating-contact{right:auto;left:14px}
  .nav-shell{gap:10px}.site-nav{gap:14px;font-size:13px}.nav-actions{gap:6px}.brand img{width:105px}
 }
 /* Translated labels can be longer, so collapse before the header can overflow. */
-@media(min-width:761px) and (max-width:1100px){
+@media(min-width:761px) and (max-width:1180px){
  .nav-shell{position:relative}.menu-button{display:grid;place-items:center;border:0;background:white;color:var(--ink);width:40px;height:44px;order:3}
  .nav-actions{margin-inline-start:auto}.site-nav{display:none;position:absolute;top:100%;left:0;right:0;padding:8px 22px 16px;background:white;box-shadow:0 10px 20px #0001;border-bottom:1px solid var(--line);max-height:80vh;overflow:auto}
  .site-nav.open{display:block}.site-nav>a,.nav-products>summary{padding:10px 3px;border-bottom:1px solid var(--line);min-height:44px}
  .nav-products .nav-dropdown{position:static;box-shadow:none;border:0;background:var(--tint);min-width:0}
 }
-@media(min-width:1101px){html[lang]:not([lang=en]) .site-nav{gap:clamp(11px,1.4vw,22px);font-size:13px}html[lang]:not([lang=en]) .nav-actions{gap:8px}}
+@media(min-width:1181px){html[lang]:not([lang=en]) .site-nav{gap:clamp(11px,1.4vw,22px);font-size:13px}html[lang]:not([lang=en]) .nav-actions{gap:8px}}
 @media(max-width:760px){
  .language-menu>summary{padding:0 4px;gap:3px;font-size:12px}.language-menu .line-icon{width:18px;height:18px}.language-chevron{display:none}
  .language-dropdown{inset-inline-end:-15px}.nav-shell{gap:4px}.nav-actions{gap:1px}
@@ -156,7 +156,7 @@ html[dir=rtl] .floating-contact{right:auto;left:14px}
 .nav-shell.wrap{padding-inline:clamp(16px,3vw,48px)}
 .brand img{object-position:left center}
 html[dir=rtl] .brand img{object-position:right center}
-@media(max-width:1100px){
+@media(max-width:1180px){
   .nav-shell.wrap{padding-inline:clamp(14px,2.5vw,28px)}
 }
 @media(max-width:760px){

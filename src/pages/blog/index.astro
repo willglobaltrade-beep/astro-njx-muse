@@ -1,0 +1,62 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import Icon from '../../components/Icon.astro';
+import {quoteURL,origin} from '../../lib/fenvi';
+import {posts,blogCategories,blogCategory,blogURL,readingMinutes} from '../../data/blog.mjs';
+import '../../styles/blog.css';
+const title='Blog & Resources | FENVI Inflatables';
+const description='Practical buying guides for bounce houses, commercial inflatables, rental businesses, materials, customization and international delivery.';
+const categories=blogCategories.filter(category=>posts.some(post=>post.category===category.id));
+const listSchema={'@context':'https://schema.org','@type':'CollectionPage',name:'Blog & Resources',description,url:origin+'/blog/',inLanguage:'en',isPartOf:{'@id':origin+'/#website'},mainEntity:{'@type':'ItemList',itemListElement:posts.map((post,i)=>({'@type':'ListItem',position:i+1,url:origin+blogURL(post)}))}};
+---
+<Layout title={title} description={description} ogImage={posts[0]?.image}>
+  <script type="application/ld+json" set:html={JSON.stringify(listSchema).replace(/</g,'\\u003c')}/>
+  <main id="main-content" class="blog-page">
+    <div class="wrap blog-intro">
+      <nav class="breadcrumb" aria-label="Breadcrumb"><a href="/">Home</a> / <span aria-current="page">Blog</span></nav>
+      <h1>Blog &amp; Resources</h1>
+      <p>Practical guides for buying, customizing and operating commercial inflatables. Find clear answers before you request a quote or place an order.</p>
+      <p class="blog-language-note">Articles are currently available in English.</p>
+    </div>
+    <section class="wrap blog-library" aria-label="Buyer resources">
+      <div class="blog-library-heading"><h2>Buyer Resources</h2><p aria-live="polite" data-blog-count>{posts.length} articles</p></div>
+      <div class="blog-filters" role="group" aria-label="Filter articles by topic" data-blog-filters hidden>
+        <button type="button" data-topic="all" aria-pressed="true">All Articles</button>
+        {categories.map(category=><button type="button" data-topic={category.id} aria-pressed="false">{category.name}</button>)}
+      </div>
+      <div class="blog-cards" data-blog-grid data-filter="all">
+        {posts.map((post,i)=><article class:list={['blog-card',i===0&&'blog-card-featured']} data-blog-category={post.category}>
+          <a class="blog-card-link" href={blogURL(post)}>
+            <div class="blog-card-image"><img src={post.image} alt={post.alt} loading={i===0?'eager':'lazy'} decoding="async"/></div>
+            <div class="blog-card-copy">
+              <p class="blog-meta"><span>{blogCategory(post.category)}</span><span>{readingMinutes(post)} min read</span></p>
+              <h3>{post.title}</h3>
+              <p>{post.description}</p>
+              <span class="text-link">Read Guide <Icon name="arrow" size={17}/></span>
+            </div>
+          </a>
+        </article>)}
+      </div>
+    </section>
+    <section class="wrap blog-bottom"><div class="blog-quote-panel"><div><h2>Planning an inflatable purchase?</h2><p>Send us your intended use, size, quantity and destination. We can discuss the product, customization and delivery options for your project.</p></div><a class="button" href={quoteURL()} target="_blank" rel="noopener noreferrer">Get a Quote <Icon name="arrow" size={17}/></a></div></section>
+  </main>
+</Layout>
+<script is:inline>
+  (()=>{
+    const controls=document.querySelector('[data-blog-filters]');
+    const grid=document.querySelector('[data-blog-grid]');
+    const count=document.querySelector('[data-blog-count]');
+    if(!controls||!grid||!count)return;
+    const cards=Array.from(grid.querySelectorAll('[data-blog-category]'));
+    const buttons=Array.from(controls.querySelectorAll('[data-topic]'));
+    const filter=topic=>{
+      grid.dataset.filter=topic;
+      let visible=0;
+      cards.forEach(card=>{card.hidden=topic!=='all'&&card.dataset.blogCategory!==topic;if(!card.hidden)visible++;});
+      buttons.forEach(button=>button.setAttribute('aria-pressed',String(button.dataset.topic===topic)));
+      count.textContent=visible+' '+(visible===1?'article':'articles');
+    };
+    buttons.forEach(button=>button.addEventListener('click',()=>filter(button.dataset.topic)));
+    controls.hidden=false;
+  })();
+</script>
