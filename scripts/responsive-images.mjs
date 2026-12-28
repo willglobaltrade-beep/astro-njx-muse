@@ -19,10 +19,6 @@ function profile(src,tag){
   }
   if(src.endsWith('/fenvi-logo.webp')) return {widths:[192,384],sizes:'(max-width: 760px) 112px, 155px',quality:90};
   if(src.includes('/products/')) return {widths:[320,480],sizes:isPriority(tag)?'(max-width: 760px) 100vw, 640px':'(max-width: 760px) 50vw, (max-width: 1400px) 25vw, 340px'};
-  if(src.includes('/showcase/')){
-    const prominent=/\sfetchpriority=/i.test(tag);
-    return {widths:prominent?[480,768,1024,1280]:[400,640,960],sizes:prominent?'(max-width: 760px) 100vw, 56vw':'(max-width: 760px) 50vw, (max-width: 1440px) 33vw, 480px',quality:83};
-  }
   if(src.includes('/real/')){
     const hero=/\sfetchpriority=/i.test(tag);
     const review=src.includes('/reviews-');
@@ -75,6 +71,21 @@ export function createResponsiveImages(dir){
     const patches=await Promise.all(tags.map(async match=>{
       const tag=match[0],src=sourceOf(tag);
       if(!src||!src.startsWith('/fenvi-assets/')||!src.endsWith('.webp')||has(tag,'srcset'))return tag;
+      if(src.includes('/showcase/')&&!src.includes('/showcase/small/')){
+        const thumb=src.replace('/showcase/','/showcase/small/');
+        const original=await sharp(path.join(dir,src.slice(1))).metadata();
+        const small=await sharp(path.join(dir,thumb.slice(1))).metadata();
+        const prominent=/\sfetchpriority=/i.test(tag);
+        const sizes=prominent?'(max-width: 760px) 100vw, 56vw':'(max-width: 760px) 50vw, (max-width: 1440px) 33vw, 480px';
+        let attrs=' srcset="'+escapeAttr(thumb+' '+small.width+'w, '+src+' '+original.width+'w')+'" sizes="'+escapeAttr(sizes)+'"';
+        if(!has(tag,'width'))attrs+=' width="'+original.width+'"';
+        if(!has(tag,'height'))attrs+=' height="'+original.height+'"';
+        if(!has(tag,'decoding'))attrs+=' decoding="async"';
+        // A CDN miss must not leave a blank tile. Restore the original source,
+        // stopping after one attempt if the original also fails.
+        if(!has(tag,'onerror'))attrs+=" onerror=\"if(this.srcset){this.removeAttribute('srcset');this.removeAttribute('sizes')}\"";
+        return tag.replace(/\s*\/?>$/,attrs+'/>');
+      }
       const p=profile(src,tag);
       if(!p)return tag;
       const {width,height,candidates}=await prepare(src,p);
