@@ -10,6 +10,13 @@ const has=(tag,name)=>new RegExp('\\s'+name+'(?:\\s*=|\\s|/?>)','i').test(tag);
 const isPriority=tag=>/\sfetchpriority=["']high["']/i.test(tag);
 
 function profile(src,tag){
+  // Editorial covers use their own cache generation and layout-specific image sizes.
+  // Original files are unchanged; an obsolete optimized asset can fall back to source.
+  const blogCover=tag.match(/\sdata-blog-cover=["'](featured|card|article)["']/i)?.[1];
+  if(blogCover){
+    const sizes=blogCover==='article'?'(max-width: 760px) 100vw, (max-width: 1248px) 90vw, 1120px':blogCover==='featured'?'(max-width: 760px) 100vw, (max-width: 1440px) 51vw, 720px':'(max-width: 760px) 100vw, (max-width: 1000px) 50vw, (max-width: 1440px) 32vw, 440px';
+    return {widths:[480,768,1280,1440],sizes,version:'webp-q82-e3-blog-v2'};
+  }
   if(src.endsWith('/fenvi-logo.webp')) return {widths:[192,384],sizes:'(max-width: 760px) 112px, 155px',quality:90};
   if(src.includes('/products/')) return {widths:[320,480],sizes:isPriority(tag)?'(max-width: 760px) 100vw, 640px':'(max-width: 760px) 50vw, (max-width: 1400px) 25vw, 340px'};
   if(src.includes('/real/')){
@@ -32,7 +39,8 @@ export function createResponsiveImages(dir){
   const pending=new Map();
   let generated=0, bytes=0, sources=0;
   async function prepare(src,p){
-    const key=src+'|'+p.widths.join(',')+'|'+(p.quality||82);
+    const version=p.version||formatVersion;
+    const key=src+'|'+p.widths.join(',')+'|'+(p.quality||82)+'|'+version;
     if(!pending.has(key))pending.set(key,(async()=>{
       const input=path.join(dir,src.slice(1));
       const original=await fs.readFile(input);
@@ -40,7 +48,7 @@ export function createResponsiveImages(dir){
       const {width,height}=metadata;
       if(!width||!height)throw new Error('Invalid image dimensions: '+src);
       sources++;
-      const hash=createHash('sha256').update(original).update(formatVersion+':'+(p.quality||82)).digest('hex').slice(0,16);
+      const hash=createHash('sha256').update(original).update(version+':'+(p.quality||82)).digest('hex').slice(0,16);
       const stem=path.basename(src,'.webp').replace(/[^a-zA-Z0-9_-]/g,'-');
       const candidates=[];
       for(const target of p.widths.filter(w=>w<width)){

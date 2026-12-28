@@ -25,7 +25,7 @@ const crumbs={'@context':'https://schema.org','@type':'BreadcrumbList',itemListE
         <p class="article-deck">{post.description}</p>
         <p class="article-author">By FENVI Inflatables</p>
       </div>
-      <div class="article-cover"><img src={post.image} alt={post.alt} loading="eager" decoding="async"/></div>
+      <div class="article-cover"><img src={post.image} alt={post.alt} data-blog-cover="article" loading="eager" fetchpriority="high" decoding="async" onerror="if(this.hasAttribute('srcset')){this.removeAttribute('srcset');this.removeAttribute('sizes')}"/></div>
     </div>
     <div class="wrap article-layout">
       <aside class="article-sidebar"><nav aria-label="Article contents"><h2>In this guide</h2><ol>{post.sections.map((section,i)=><li><a href={'#section-'+(i+1)}>{section.title}</a></li>)}</ol></nav><a class="button secondary" href={quoteURL()}>Discuss Your Project</a></aside>
@@ -37,6 +37,6 @@ const crumbs={'@context':'https://schema.org','@type':'BreadcrumbList',itemListE
         <div class="article-cta"><h2>Request a project-specific quote</h2><p>Send your reference, dimensions, intended use, quantity and delivery country. We can help you compare suitable configurations and shipping options.</p><div><a class="button" href={quoteURL()}>Get a Quote <Icon name="arrow" size={16}/></a><a class="button secondary" href={'mailto:'+email}>Email Us</a></div></div>
       </article>
     </div>
-    <section class="wrap article-related"><div class="blog-library-heading"><h2>Related Guides</h2><a class="text-link" href="/blog/">All Articles <Icon name="arrow" size={16}/></a></div><div class="blog-cards">{related.map(item=><article class="blog-card"><a class="blog-card-link" href={blogURL(item)}><div class="blog-card-image"><img src={item.image} alt={item.alt} loading="lazy" decoding="async"/></div><div class="blog-card-copy"><p class="blog-meta"><span>{blogCategory(item.category)}</span><span>{readingMinutes(item)} min read</span></p><h3>{item.title}</h3><p>{item.description}</p><span class="text-link">Read Guide <Icon name="arrow" size={17}/></span></div></a></article>)}</div></section>
+    <section class="wrap article-related"><div class="blog-library-heading"><h2>Related Guides</h2><a class="text-link" href="/blog/">All Articles <Icon name="arrow" size={16}/></a></div><div class="blog-cards">{related.map(item=><article class="blog-card"><a class="blog-card-link" href={blogURL(item)}><div class="blog-card-image"><img src={item.image} alt={item.alt} data-blog-cover="card" loading="lazy" decoding="async" onerror="if(this.hasAttribute('srcset')){this.removeAttribute('srcset');this.removeAttribute('sizes')}"/></div><div class="blog-card-copy"><p class="blog-meta"><span>{blogCategory(item.category)}</span><span>{readingMinutes(item)} min read</span></p><h3>{item.title}</h3><p>{item.description}</p><span class="text-link">Read Guide <Icon name="arrow" size={17}/></span></div></a></article>)}</div></section>
   </main>
 </Layout>
