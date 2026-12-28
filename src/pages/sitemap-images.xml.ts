@@ -16,7 +16,7 @@ export function GET() {
       '<image:image><image:loc>'+absolute(image)+'</image:loc></image:image>'
     ).join('')+'</url>';
   const urls = [
-    entry('/', [...heroSlides.map(s=>s.image), ...Object.values(collectionShowcase).map(m=>m.src), ...['shaded-garden-castle','sunset-balloon-party','tropical-blue-water-slide','white-double-slide-front','white-combo-garden','white-double-slide-angle','pink-balloon-party','white-double-slide-mesh'].map(k=>showcaseMedia[k].src)]),
+    entry('/', [...heroSlides.map(s=>s.image), ...Object.values(collectionShowcase).map(m=>m.src), ...['shaded-garden-castle','sunset-balloon-party','tropical-blue-water-slide','white-double-slide-front','white-combo-garden','garden-celebration','white-double-slide-mesh'].map(k=>showcaseMedia[k].src)]),
     entry('/about/', [realMedia['factory-01'].src, ...['white-combo-sunny-lawn','colorful-combo-garden','white-slide-modern-garden'].map(k=>showcaseMedia[k].src), ...Object.values(realMedia).filter(m=>['factory','production-detail','warehouse','packing'].includes(m.group)).map(m=>m.src)]),
     entry('/gallery/', [...Object.values(showcaseMedia).map(m=>m.src),...Object.values(realMedia).filter(m=>m.group!=='reviews').map(m=>m.src)]),
     ...categories.flatMap(category => {

@@ -1,13 +1,15 @@
 ---
 import RealPhoto from './RealPhoto.astro';
 import type {RealMedia} from '../data/real-media';
-interface Props {items:RealMedia[];contain?:boolean;columns?:number;caption?:boolean;ratio?:string;}
-const {items,contain,columns=3,caption=true,ratio='4/3'}=Astro.props;
+interface Props {items:RealMedia[];contain?:boolean;columns?:number;caption?:boolean;ratio?:string;masonry?:boolean;}
+const {items,contain,columns=3,caption=true,ratio='4/3',masonry=false}=Astro.props;
 ---
-<div class="real-grid" style={'--real-cols:'+columns}>
+<div class:list={["real-grid",{"real-masonry":masonry}]} style={'--real-cols:'+columns}>
   {items.map(photo=><RealPhoto photo={photo} ratio={ratio} contain={contain} caption={caption} link/>)}
 </div>
 <style>
-.real-grid{display:grid;grid-template-columns:repeat(var(--real-cols),minmax(0,1fr));gap:var(--media-gap,18px);align-items:stretch;min-width:0}
-@media(max-width:760px){.real-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}}
+.real-grid{display:grid;grid-template-columns:repeat(var(--real-cols),minmax(0,1fr));gap:var(--media-gap,18px);align-items:start;min-width:0}
+.real-grid.real-masonry{display:block;columns:var(--real-cols);column-gap:var(--media-gap,18px)}
+.real-masonry :global(.real-photo){break-inside:avoid;display:inline-block;vertical-align:top;width:100%;margin-bottom:var(--media-gap,18px)}
+@media(max-width:760px){.real-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.real-grid.real-masonry{columns:2;column-gap:12px}.real-masonry :global(.real-photo){margin-bottom:12px}}
 </style>
