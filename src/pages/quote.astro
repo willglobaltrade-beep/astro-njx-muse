@@ -21,6 +21,7 @@ const modes=[{key:'quick',title:'Quick Quote',description:'For an existing model
           <label><span>Destination country *</span><input name="Country" autocomplete="country-name" required maxlength="100"/></label>
           <label><span>Postal code</span><input name="Postal code" autocomplete="postal-code" maxlength="30"/></label>
           <label><span>Preferred trade term</span><select name="Trade term"><option value="">Please advise</option><option value="EXW">EXW</option><option value="FOB">FOB</option><option value="CIF">CIF</option><option value="Delivered quote">Delivered quote</option></select></label>
+          <label class="quote-wide"><span>Delivery address *</span><textarea name="Delivery address" autocomplete="street-address" required rows="2" maxlength="300" placeholder="Street address, city, state/province"></textarea></label>
           {m.key==='custom'&&<label class="quote-wide"><span>Reference image link (optional)</span><input name="Reference link" type="url" maxlength="400" placeholder="https://"/></label>}
           <label class="quote-wide"><span>{m.key==='custom'?'Colors, logo and design requirements':'Additional requirements'}</span><textarea name="Requirements" rows="4" maxlength="1500"></textarea></label>
         </div>
@@ -53,6 +54,8 @@ const modes=[{key:'quick',title:'Quick Quote',description:'For an existing model
     if(model)form.elements.namedItem('Product').value=model;
     form.addEventListener('submit',e=>{
       e.preventDefault();
+      const address=form.elements.namedItem('Delivery address');
+      address.value=address.value.trim();
       if(!form.reportValidity())return;
       const fields=Array.from(new FormData(form).entries()).filter(([,v])=>String(v).trim()).map(([k,v])=>k+': '+String(v).trim());
       const subject=form.dataset.inquiry==='custom'?'Custom Design Inquiry':'Quick Quote Inquiry';
