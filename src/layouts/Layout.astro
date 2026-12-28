@@ -3,9 +3,10 @@ import '../styles/global.css';
 import {categories,categoryURL,company,email,phone,whatsapp,quoteURL,logo,origin,marketing} from '../lib/fenvi';
 import Icon from '../components/Icon.astro';
 const languages=[['en','English'],['de','Deutsch'],['fr','Français'],['it','Italiano'],['es','Español'],['pt','Português'],['nl','Nederlands'],['pl','Polski'],['ar','العربية'],['zh-CN','简体中文']];
-interface Props {title?:string;description?:string;ogImage?:string;noindex?:boolean}
-const {title='FENVI Inflatables – Custom Inflatable Manufacturer',description='FENVI Inflatables manufactures custom bounce houses, wedding castles, water slides and event inflatables for rental businesses worldwide. Request a quote.',ogImage=marketing.wedding,noindex=false}=Astro.props;
+interface Props {title?:string;description?:string;ogImage?:string;ogType?:'website'|'article';noindex?:boolean}
+const {title='FENVI Inflatables – Custom Inflatable Manufacturer',description='FENVI Inflatables manufactures custom bounce houses, wedding castles, water slides and event inflatables for rental businesses worldwide. Request a quote.',ogImage=marketing.wedding,ogType='website',noindex=false}=Astro.props;
 const canonical=new URL(Astro.url.pathname,origin).href;
+const englishBlog=Astro.url.pathname.startsWith('/blog/');
 const organizationId=origin+'/#organization';
 const brandId=origin+'/#brand';
 const serviceDefinitions=[
@@ -36,8 +37,8 @@ const organization={
   }:{}),
 };
 const website={'@context':'https://schema.org','@type':'WebSite','@id':origin+'/#website',url:origin+'/',name:'FENVI Inflatables',alternateName:'fenvi.fun',publisher:{'@id':organizationId}};
-const nav=[['Home','/'],['Custom Design','/#custom'],['About Us','/about/'],['Contact','/#contact']];
-const footer=[['About FENVI Inflatables','/about/'],['Why Choose Us','/about/#why'],['Custom Design','/#custom'],['Quality & Certifications','/about/#certifications'],['Shipping & Delivery','/about/#delivery'],['FAQs','/#faq']];
+const nav=[['Home','/'],['Custom Design','/#custom'],['About Us','/about/'],['Blog','/blog/'],['Contact','/#contact']];
+const footer=[['About FENVI Inflatables','/about/'],['Why Choose Us','/about/#why'],['Custom Design','/#custom'],['Quality & Certifications','/about/#certifications'],['Shipping & Delivery','/about/#delivery'],['Blog & Resources','/blog/'],['FAQs','/#faq']];
 ---
 <!doctype html>
 <html lang="en">
@@ -46,7 +47,7 @@ const footer=[['About FENVI Inflatables','/about/'],['Why Choose Us','/about/#wh
   <meta name="theme-color" content="#ffffff"/><title>{title}</title><meta name="description" content={description}/>
   <link rel="canonical" href={canonical}/><link rel="icon" type="image/webp" href={logo}/>
   {noindex&&<meta name="robots" content="noindex,follow"/>}
-  <meta property="og:type" content="website"/><meta property="og:site_name" content="FENVI Inflatables"/><meta property="og:title" content={title}/><meta property="og:description" content={description}/><meta property="og:url" content={canonical}/><meta property="og:image" content={new URL(ogImage,origin).href}/><meta name="twitter:card" content="summary_large_image"/>
+  <meta property="og:type" content={ogType}/><meta property="og:site_name" content="FENVI Inflatables"/><meta property="og:title" content={title}/><meta property="og:description" content={description}/><meta property="og:url" content={canonical}/><meta property="og:image" content={new URL(ogImage,origin).href}/><meta name="twitter:card" content="summary_large_image"/>
   <script type="application/ld+json" set:html={JSON.stringify(organization)}/>
   {Astro.url.pathname==='/'&&<script type="application/ld+json" set:html={JSON.stringify(website)}/>}
 </head>
@@ -61,7 +62,7 @@ const footer=[['About FENVI Inflatables','/about/'],['Why Choose Us','/about/#wh
         <details class="nav-products"><summary>Products <span aria-hidden="true">⌄</span></summary><div class="nav-dropdown"><a href="/catalog/">All Products</a>{categories.map(c=><a href={categoryURL(c.slug)}>{c.name}</a>)}</div></details>
         {nav.slice(1).map(([name,href])=><a href={href} aria-current={href===Astro.url.pathname?"page":undefined}>{name}</a>)}
       </nav>
-      <div class="nav-actions"><a class="search-link" href="/catalog/#product-search" aria-label="Search products"><Icon name="search" size={22}/></a><details class="language-menu"><summary aria-label="Language"><Icon name="globe" size={20}/><span data-language-active>EN</span><span class="language-chevron" aria-hidden="true">⌄</span></summary><div class="language-dropdown" aria-label="Language">{languages.map(([code,name])=><a href={code==='en'?Astro.url.pathname:'/'+code.toLowerCase()+Astro.url.pathname} data-language={code} lang={code} hreflang={code}>{name}</a>)}</div></details><a class="button small" href={quoteURL()} target="_blank" rel="noopener noreferrer">Get a Quote</a></div>
+      <div class="nav-actions"><a class="search-link" href="/catalog/#product-search" aria-label="Search products"><Icon name="search" size={22}/></a><details class="language-menu"><summary aria-label={englishBlog?"Site language (articles are in English)":"Language"}><Icon name="globe" size={20}/><span data-language-active>EN</span><span class="language-chevron" aria-hidden="true">⌄</span></summary><div class="language-dropdown" aria-label="Language">{languages.map(([code,name])=><a href={code==='en'?Astro.url.pathname:'/'+code.toLowerCase()+(englishBlog?'/':Astro.url.pathname)} data-language={code} data-language-home={englishBlog&&code!=='en'?true:undefined} lang={code} hreflang={code}>{englishBlog&&code!=='en'?name+' (Home)':name}</a>)}</div></details><a class="button small" href={quoteURL()} target="_blank" rel="noopener noreferrer">Get a Quote</a></div>
     </div>
   </header>
   <slot/>
@@ -84,7 +85,7 @@ const footer=[['About FENVI Inflatables','/about/'],['Why Choose Us','/about/#wh
       document.addEventListener('click',e=>{if(!dropdown.contains(e.target))dropdown.removeAttribute('open');if(!language.contains(e.target))language.removeAttribute('open')});
       language.addEventListener('toggle',()=>{if(language.open)dropdown.removeAttribute('open')});
       dropdown.addEventListener('toggle',()=>{if(dropdown.open)language.removeAttribute('open')});
-      language.querySelectorAll('[data-language]').forEach(a=>{a.addEventListener('click',()=>{try{localStorage.setItem('fenvi-language',a.dataset.language)}catch{};a.href=a.pathname+location.search+location.hash;});});
+      language.querySelectorAll('[data-language]').forEach(a=>{a.addEventListener('click',()=>{try{localStorage.setItem('fenvi-language',a.dataset.language)}catch{};if(!a.hasAttribute('data-language-home'))a.href=a.pathname+location.search+location.hash;});});
       if(location.pathname==='/'&&!location.search&&!location.hash){try{const codes=Array.from(language.querySelectorAll('[data-language]'),a=>a.dataset.language);const saved=localStorage.getItem('fenvi-language');const preferred=saved&&codes.includes(saved)?saved:null;if(preferred&&preferred!=='en'){location.replace('/'+preferred.toLowerCase()+'/')}}catch{}}
       document.addEventListener('keydown',e=>{if(e.key==='Escape'){if(language.open){language.removeAttribute('open');language.querySelector('summary').focus()}else{close();if(b.offsetParent)b.focus()}}});
       document.querySelector('[data-copyright-year]').textContent=new Date().getFullYear();
