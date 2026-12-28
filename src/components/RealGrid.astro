@@ -1,0 +1,13 @@
+---
+import RealPhoto from './RealPhoto.astro';
+import type {RealMedia} from '../data/real-media';
+interface Props {items:RealMedia[];contain?:boolean;columns?:number;caption?:boolean;ratio?:string;}
+const {items,contain=false,columns=3,caption=true,ratio='4/3'}=Astro.props;
+---
+<div class="real-grid" style={'--real-cols:'+columns}>
+  {items.map(photo=><RealPhoto photo={photo} ratio={ratio} contain={contain} caption={caption} link/>)}
+</div>
+<style>
+.real-grid{display:grid;grid-template-columns:repeat(var(--real-cols),minmax(0,1fr));gap:18px;align-items:start}
+@media(max-width:760px){.real-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}}
+</style>

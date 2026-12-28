@@ -1,0 +1,13 @@
+---
+import { mediaGroup } from '../data/real-media';
+---
+<div class="real-videos">
+{mediaGroup('video').map(item=><figure><video controls playsinline preload="none" poster={item.src} width={item.width} height={item.height} aria-label={item.alt}><source src={item.video} type="video/mp4"/></video><figcaption>{item.alt}</figcaption></figure>)}
+</div>
+<style>
+.real-videos{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-block:28px}
+figure{margin:0;min-width:0}
+video{display:block;width:100%;height:auto;aspect-ratio:16/9;background:#202020;border-radius:4px}
+figcaption{font-size:14px;padding:10px 0}
+@media(max-width:640px){.real-videos{grid-template-columns:1fr;gap:12px}}
+</style>

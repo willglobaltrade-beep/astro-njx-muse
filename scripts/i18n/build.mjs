@@ -6,7 +6,7 @@ import {writeIndexNowManifest} from '../indexnow-manifest.mjs';
 import {createResponsiveImages} from '../responsive-images.mjs';
 
 const origin='https://fenvi.fun';
-const dictionaryFiles=['ui.txt','home.txt','about.txt','faq.txt','products.txt','product-detail.txt','collections.txt','quote.txt'];
+const dictionaryFiles=['ui.txt','home.txt','about.txt','faq.txt','products.txt','product-detail.txt','collections.txt','quote.txt','gallery.txt'];
 const decode=s=>s.replace(/&(?:amp|lt|gt|quot|apos|#39|#x27|nbsp|#\d+|#x[0-9a-f]+);/gi,m=>{
   const name=m.slice(1,-1).toLowerCase();
   if(name.startsWith('#')) return String.fromCodePoint(name.startsWith('#x')?parseInt(name.slice(2),16):Number(name.slice(1)));
@@ -57,7 +57,7 @@ const titleMap={
 const sitemapPaths=new Set();
 const englishBlogPaths=new Set();
 const isEnglishBlogPage=p=>p==='/blog/'||/^\/blog\/[a-z0-9-]+\/$/.test(p);
-const isPage=p=>p==='/'||['/about/','/catalog/','/privacy/','/terms/','/catalog-preview/','/quote/'].includes(p)||/^\/(?:products|collections)\/[^/]+\/$/.test(p);
+const isPage=p=>p==='/'||['/about/','/gallery/','/catalog/','/privacy/','/terms/','/catalog-preview/','/quote/'].includes(p)||/^\/(?:products|collections)\/[^/]+\/$/.test(p);
 function splitHref(href){
  const m=href.match(/^(\/[^?#]*)(.*)$/);if(!m)return null;
  const p=m[1].endsWith('/')?m[1]:m[1]+'/';return isPage(p)?[p,m[2]]:null;

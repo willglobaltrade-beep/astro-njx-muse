@@ -1,0 +1,45 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Icon from '../components/Icon.astro';
+import RealGrid from '../components/RealGrid.astro';
+import RealVideos from '../components/RealVideos.astro';
+import {mediaGroup,realMedia} from '../data/real-media';
+import {quoteURL} from '../lib/fenvi';
+const sections=[
+  ['factory','Factory & Workshop','Production facilities and workshop scenes.'],
+  ['production-detail','Production Details','Sewing, fabric, connections and accessories.'],
+  ['design','Custom Design Drawings','Examples of proposed designs and dimensions. Final specifications are confirmed per order.'],
+  ['pvc','PVC Product Projects','Examples of finished PVC product designs.'],
+  ['oxford','Oxford Fabric Product Projects','Examples of finished Oxford fabric product designs.'],
+  ['warehouse','Overseas Warehousing','Logistics partner warehouse facilities and handling. Ask about current local stock.'],
+  ['packing','Packing & Dispatch','Examples of packaging and shipment preparation. Personal shipment details are hidden.'],
+  ['reviews','Customer Reviews','Original feedback from our own store and customer conversations. Personal details have been removed. Individual experiences vary.'],
+];
+---
+<Layout title="Real Photos & Projects | FENVI Inflatables" description="See factory photos, real manufacturing footage, customized inflatable projects, design drawings, warehouse and packing photos, and customer feedback." ogImage={realMedia['factory-01'].src}>
+<main id="main-content" class="wrap gallery-page">
+  <header class="gallery-head"><h1>Real Photos &amp; Projects</h1><p>See our products, production, design and delivery materials.</p><nav aria-label="Gallery sections" class="gallery-jumps">{sections.map(([id,name])=><a href={'#'+id}>{name}</a>)}</nav></header>
+  {sections.map(([id,title,desc])=><section id={id} class="gallery-section">
+    <div class="gallery-heading"><h2>{title}</h2><p>{desc}</p></div>
+    <RealGrid items={mediaGroup(id)} columns={id==='reviews'?2:3} contain={['design','reviews','packing','pvc','oxford'].includes(id)} caption={id!=='reviews'} ratio={id==='reviews'?'4/3':'4/3'}/>
+    {id==='factory'&&<RealVideos/>}
+  </section>)}
+  <section class="gallery-contact"><h2>Find the right inflatable for your project.</h2><a class="button" href={quoteURL()}>Get a Quote <Icon name="arrow" size={16}/></a></section>
+</main>
+</Layout>
+<style>
+.gallery-page{padding-block:clamp(40px,6vw,84px)}
+.gallery-head{text-align:center;margin-bottom:48px}
+.gallery-head h1{font-size:clamp(36px,5vw,64px);margin:0 0 14px}
+.gallery-head p{font-size:17px}
+.gallery-jumps{display:flex;flex-wrap:wrap;justify-content:center;gap:9px;margin-top:28px}
+.gallery-jumps a{font-size:13px;padding:9px 12px;background:#faf8f3;border:1px solid var(--line);border-radius:3px}
+.gallery-jumps a:hover{border-color:var(--gold-dark);color:var(--gold-dark)}
+.gallery-section{padding:35px 0;border-top:1px solid var(--line);scroll-margin-top:90px}
+.gallery-heading{margin-bottom:21px}
+.gallery-heading h2{font-size:clamp(26px,3vw,38px);margin-bottom:7px}
+.gallery-heading p{max-width:800px;font-size:15px;line-height:1.55}
+.gallery-contact{text-align:center;padding:42px 18px;background:var(--tint);margin-top:30px}
+.gallery-contact h2{font-size:clamp(24px,3vw,36px);margin-bottom:20px}
+@media(max-width:600px){.gallery-head{margin-bottom:26px}.gallery-section{padding:23px 0}.gallery-jumps{gap:6px}.gallery-jumps a{font-size:12px;padding:8px}}
+</style>

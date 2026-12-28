@@ -1,0 +1,16 @@
+---
+import type { RealMedia } from '../data/real-media';
+interface Props { photo: RealMedia; class?:string; ratio?:string; contain?:boolean; caption?:boolean; link?:boolean; }
+const {photo,class:className='',ratio='4/3',contain=false,caption=false,link=false}=Astro.props;
+---
+<figure class:list={['real-photo',className]} style={'--real-ratio:'+ratio}>
+  {link ? <a class="photo-frame" href={photo.src} target="_blank" rel="noopener noreferrer"><img src={photo.src} alt={photo.alt} width={photo.width} height={photo.height} loading="lazy" decoding="async" class:list={[{contain}]}/></a> : <div class="photo-frame"><img src={photo.src} alt={photo.alt} width={photo.width} height={photo.height} loading="lazy" decoding="async" class:list={[{contain}]}/></div>}
+  {caption&&<figcaption>{photo.alt}</figcaption>}
+</figure>
+<style>
+.real-photo{margin:0;min-width:0}
+.photo-frame{display:block;overflow:hidden;border-radius:4px;background:#f7f5f1;aspect-ratio:var(--real-ratio)}
+.photo-frame img{display:block;width:100%;height:100%;object-fit:cover}
+.photo-frame img.contain{object-fit:contain}
+figcaption{font-size:14px;line-height:1.4;padding:10px 2px 2px}
+</style>

@@ -12,6 +12,11 @@ const isPriority=tag=>/\sfetchpriority=["']high["']/i.test(tag);
 function profile(src,tag){
   if(src.endsWith('/fenvi-logo.webp')) return {widths:[192,384],sizes:'(max-width: 760px) 112px, 155px',quality:90};
   if(src.includes('/products/')) return {widths:[320,480],sizes:isPriority(tag)?'(max-width: 760px) 100vw, 640px':'(max-width: 760px) 50vw, (max-width: 1400px) 25vw, 340px'};
+  if(src.includes('/real/')){
+    const hero=/\sfetchpriority=/i.test(tag);
+    const review=src.includes('/reviews-');
+    return {widths:review?[480,768,1024]:[320,480,768,1024],sizes:hero?'(max-width: 760px) 100vw, 60vw':review?'(max-width: 760px) 50vw, 50vw':'(max-width: 760px) 50vw, (max-width: 1400px) 34vw, 480px'};
+  }
   if(src.includes('/marketing/')){
     const hero=/\sfetchpriority=/i.test(tag);
     return {widths:[480,768,1280,1440],sizes:hero?'(max-width: 760px) 1350px, (max-width: 1200px) 1350px, 100vw':'(max-width: 760px) 100vw, 50vw'};
