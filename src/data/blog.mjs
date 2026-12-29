@@ -28,6 +28,106 @@ export const posts = [
     related:['pvc-vs-oxford-bounce-houses','ddp-shipping-inflatables','start-bounce-house-rental-business'],
   },
   {
+    "slug": "custom-inflatable-logo-artwork-guide",
+    "category": "custom",
+    "title": "How to Prepare Logo Artwork for Custom Inflatables",
+    "description": "Create a clear artwork brief for branded bounce houses, event inflatables and promotional structures. Learn how to specify logo files, colors, placement and design approval.",
+    "image": "/fenvi-assets/marketing/design-studio.webp",
+    "alt": "Concept illustration of inflatable product planning and design",
+    "intro": "A custom inflatable can carry a brand identity across events, rentals and promotional spaces. The finished appearance depends on more than sending a logo to a manufacturer: artwork must be legible on a large three-dimensional surface, fit the available panels and follow an agreed design brief. This guide explains what to prepare before requesting a branded inflatable and how to review artwork before production.",
+    "sections": [
+      {
+        "title": "1. Start with the audience and the viewing angle",
+        "paragraphs": [
+          "Decide how visitors will encounter the product. At a trade show, people might see a branded inflatable from across an exhibition hall. At a private celebration, the product may be photographed from the front. An event rental company may want recognizable branding that works across multiple venues. These situations call for different placements and levels of detail.",
+          "Choose one visual priority for each main viewing direction. A large, simple logo and a short brand name are usually easier to recognize from farther away than a crowded arrangement of slogans, small icons and contact information. If the inflatable will be used as a photo backdrop, consider where a person standing beside it is likely to appear in photographs."
+        ]
+      },
+      {
+        "title": "2. Prepare usable artwork files",
+        "paragraphs": [
+          "Ask your designer for the original vector logo, such as an SVG, PDF or EPS file, when available. Vector artwork can be scaled without the pixelation that occurs when a low-resolution bitmap is enlarged. Double-check that the file actually contains vector paths; a PDF can also contain a small raster image. If only a raster logo exists, provide the highest-resolution original and explain its intended printed size.",
+          "Share separate approved versions for light and dark backgrounds. Include a version without a tagline if the design has limited room. Do not rely on a screenshot copied from a social media profile, and do not assume a white rectangle behind a logo is part of the approved artwork. Confirm that you own or have permission to use every logo, graphic and typeface that you submit."
+        ],
+        "bullets": [
+          "Original vector logo or high-resolution source image",
+          "Approved light-background and dark-background variants",
+          "Brand color references, brand guide and any clear-space rules",
+          "Exact spelling, capitalization and approved wording",
+          "Written notes identifying any artwork that must not be modified"
+        ]
+      },
+      {
+        "title": "3. Specify the colors as clearly as possible",
+        "paragraphs": [
+          "A brand color displayed on a phone is not a reliable physical color sample. Screen brightness, photographic lighting, inks, fabric coatings and printing methods can affect the apparent shade. Write down any available Pantone, CMYK or other brand reference values and provide the brand guide or physical color reference if color matching is especially important.",
+          "Separate the desired base fabric colors from the printed artwork colors. Ask which colors and decoration methods are available for the proposed design. Discuss acceptable differences before approving production, especially when an inflatable will stand alongside existing signage or branded equipment. A digital rendering is useful for comparing the layout but is not a guarantee of an exact physical color match."
+        ]
+      },
+      {
+        "title": "4. Mark the logo position on the proposed shape",
+        "photos": [
+          "design-02",
+          "design-05"
+        ],
+        "paragraphs": [
+          "A flat logo can appear different when placed on an inflated structure. Curved surfaces, panel joins, seams, mesh and moving parts can change the visible proportions. Use a drawing of the proposed product to identify the intended location, viewing direction and approximate artwork dimensions. If the design has multiple sides, mark each side separately rather than writing only 'logo on the front'.",
+          "For a bounce house, the front entrance or upper banner might be a possible visual area, depending on the configuration. For a promotional inflatable, the best position may be a broad panel visible from the primary approach. Ask the manufacturer to assess which areas are suitable without interfering with mesh, access points, labels or functional construction. The example drawings show how product shape and panel layout can be discussed; they are not specifications for a particular branded order."
+        ]
+      },
+      {
+        "title": "5. Agree on the method before approving the design",
+        "photos": [
+          "production-detail-03"
+        ],
+        "paragraphs": [
+          "Different projects may use different ways to incorporate artwork, such as specifying colored panels, printed fabric or separate branding components. Ask what can be produced on the selected material, how artwork is applied, whether it is permanent or removable, and how the choice affects appearance, cleaning and repair arrangements.",
+          "If a rental operator wants to serve customers under different event themes, discuss whether a separate removable branding solution is appropriate. Confirm its intended attachment method with the supplier; do not add unapproved modifications after delivery. The workshop detail below illustrates construction considerations, not a promise that any particular printing method is offered on every model."
+        ]
+      },
+      {
+        "title": "6. Review the artwork proof as a complete package",
+        "paragraphs": [
+          "Before authorizing production, review the agreed product design and artwork proof together. Confirm that the drawing represents the correct product shape, dimensions, color combinations, logo orientation and placement. Make sure you have reviewed every side that will carry branding, including any areas that are visible in photographs.",
+          "Name the final approved files clearly and keep the approval record with your quotation. If you later request a new color or a different logo size, ask for a revised proof and confirmation of any changes to price or lead time. Where the appearance is important to an event deadline, discuss whether a material sample or additional proof is appropriate before production."
+        ],
+        "bullets": [
+          "Correct logo version and wording on each side",
+          "Agreed placement, orientation and artwork dimensions",
+          "Desired base colors and approved artwork colors",
+          "Branding method, included scope and any additional cost",
+          "Final proof reference and written approval"
+        ]
+      },
+      {
+        "title": "7. Send a complete design brief with your quote request",
+        "paragraphs": [
+          "A useful brief includes the intended product, approximate inflated dimensions, quantity, use case, destination, target event or delivery date, and the artwork information above. Attach a reference image or share an accessible link to the original artwork. Explain which features are essential and which may be adjusted to suit the manufacturing process.",
+          "For a FENVI custom inflatable, begin with the product collection closest to your idea or use the custom project enquiry. We can discuss the proposed design and artwork requirements with you before confirming the order specification. Sending a clear brief early helps avoid unnecessary revisions and gives you a better basis for comparing quotations."
+        ]
+      }
+    ],
+    "links": [
+      {
+        "label": "Explore event and custom inflatables",
+        "href": "/collections/event-inflatables/"
+      },
+      {
+        "label": "View design projects and workshop materials",
+        "href": "/gallery/#design-inspiration"
+      },
+      {
+        "label": "Start a custom inflatable project",
+        "href": "/quote/?mode=custom"
+      }
+    ],
+    "related": [
+      "import-bounce-houses-from-china",
+      "pvc-vs-oxford-bounce-houses",
+      "commercial-bounce-house-cost"
+    ]
+  },
+  {
     slug:'import-bounce-houses-from-china',category:'buying',
     title:'How to Import Bounce Houses from China: A Buyer’s Checklist',
     description:'Plan your first inflatable order with a practical checklist for supplier selection, design approval, product documents, inspection and international delivery.',
