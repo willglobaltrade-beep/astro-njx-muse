@@ -1,7 +1,8 @@
 import {realMedia} from '../data/real-media';
 import {showcaseMedia,collectionShowcase} from '../data/showcase-media';
 import {heroSlides} from '../data/home-content';
-import { products, productURL, origin, categories, categoryURL, categoryCover, marketing } from '../lib/fenvi';
+import {posts, blogURL} from '../data/blog.mjs';
+import { products, productURL, origin, categories, categoryURL, categoryCover } from '../lib/fenvi';
 
 const xmlEscape = (value: string) => value.replace(/[&<>"']/g, character => ({
   '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&apos;',
@@ -16,7 +17,7 @@ export function GET() {
       '<image:image><image:loc>'+absolute(image)+'</image:loc></image:image>'
     ).join('')+'</url>';
   const urls = [
-    entry('/', [...heroSlides.map(s=>s.image), ...Object.values(collectionShowcase).map(m=>m.src), ...['shaded-garden-castle','sunset-balloon-party','tropical-blue-water-slide','white-double-slide-front','white-combo-garden','garden-celebration','white-double-slide-mesh'].map(k=>showcaseMedia[k].src)]),
+    entry('/', [...heroSlides.map(s=>s.image), ...Object.values(collectionShowcase).map(m=>m.src), ...['shaded-garden-castle','sunset-balloon-party','tropical-blue-water-slide','white-double-slide-front','white-slide-modern-garden','garden-celebration','white-double-slide-mesh'].map(k=>showcaseMedia[k].src)]),
     entry('/about/', [realMedia['factory-01'].src, ...['white-combo-sunny-lawn','colorful-combo-garden','white-slide-modern-garden'].map(k=>showcaseMedia[k].src), ...Object.values(realMedia).filter(m=>['factory','production-detail','warehouse','packing'].includes(m.group)).map(m=>m.src)]),
     entry('/gallery/', [...Object.values(showcaseMedia).map(m=>m.src),...Object.values(realMedia).filter(m=>m.group!=='reviews').map(m=>m.src)]),
     ...categories.flatMap(category => {
@@ -24,6 +25,11 @@ export function GET() {
       return cover ? [entry(categoryURL(category.slug), [cover.image,...(collectionShowcase[category.slug]?[collectionShowcase[category.slug].src]:[])])] : [];
     }),
     ...products.map(product => entry(productURL(product), [product.image])),
+    entry('/blog/', posts.map(post => post.image)),
+    ...posts.map(post => entry(blogURL(post), [
+      post.image,
+      ...post.sections.flatMap(section => (section.photos ?? []).flatMap(id => realMedia[id] ? [realMedia[id].src] : [])),
+    ])),
   ];
   const xml = [
     '<?xml version="1.0" encoding="UTF-8"?>',
