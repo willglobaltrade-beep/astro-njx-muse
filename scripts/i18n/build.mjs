@@ -3,6 +3,7 @@ import path from 'node:path';
 import {fileURLToPath} from 'node:url';
 import {locales,localPath} from './locale.mjs';
 import {writeIndexNowManifest} from '../indexnow-manifest.mjs';
+import {marketGuides,marketGuideURL,marketGuideCollections} from '../../src/data/market-guides.mjs';
 import {createResponsiveImages} from '../responsive-images.mjs';
 
 const origin='https://fenvi.fun';
@@ -110,7 +111,7 @@ function localizedProduct(data,lang,dict,names){
  }
  return data;
 }
-export function localizeHtml(html,page,i,dict,names){
+export function localizeHtml(html,page,i,dict,names,regional=false){
  const [lang,label,short]=locales[i];
  let missing=false;
  // Preserve scripts, CSS and comments; localize only text and selected attributes.
@@ -144,6 +145,7 @@ export function localizeHtml(html,page,i,dict,names){
      if(/^<a\b/i.test(part)&&/\bdata-language=/i.test(part)){
        const code=part.match(/\bdata-language="([^"]+)"/i)?.[1];
        if(code&&locales.some(l=>l[0]===code)){
+         if(regional)return part;
          part=attribute(part,'href',()=>localPath(page,code));
          part=part.replace(/\saria-current="[^"]*"/gi,'');
          if(code===lang)part=part.replace(/>$/,' aria-current="true">');
@@ -151,8 +153,8 @@ export function localizeHtml(html,page,i,dict,names){
        return part;
      }
      if(/\bdata-language-active\b/i.test(part))return part;
-     if(/^<link\b/i.test(part)&&/rel="canonical"/i.test(part))return attribute(part,'href',()=>origin+localPath(page,lang));
-     if(/^<meta\b/i.test(part)&&/property="og:url"/i.test(part))return attribute(part,'content',()=>origin+localPath(page,lang));
+     if(/^<link\b/i.test(part)&&/rel="canonical"/i.test(part))return attribute(part,'href',()=>origin+(regional?page:localPath(page,lang)));
+     if(/^<meta\b/i.test(part)&&/property="og:url"/i.test(part))return attribute(part,'content',()=>origin+(regional?page:localPath(page,lang)));
      if(i!==0&&/^<meta\b/i.test(part)&&/(?:name="description"|property="og:(?:title|description)")/i.test(part))return attribute(part,'content',v=>translation(v,dict,i,names));
      if(/^<a\b/i.test(part))part=attribute(part,'href',v=>localizedHref(clean(v).trim(),lang));
      if(i!==0){
@@ -177,8 +179,10 @@ export function localizeHtml(html,page,i,dict,names){
  });
  // Language code is independent of the translated label and displayed as a compact control.
  html=html.replace(/(<span[^>]*\bdata-language-active(?:=""|="true")?[^>]*>)[\s\S]*?(<\/span>)/i,(_,a,b)=>a+esc(short)+b);
- html=html.replace(/<\/head>/i,alternateLinks(page)+'</head>');
- if(i!==0&&missing)html=html.replace(/(<main\b[^>]*>)/i,'$1<p class="locale-note" role="note">'+esc(fallbackNote[i])+'</p>');
+ if(!regional)html=html.replace(/<\/head>/i,alternateLinks(page)+'</head>');
+ const guide=marketGuides.find(g=>g.locale===lang&&marketGuideCollections.some(slug=>page==='/collections/'+slug+'/'));
+ html=html.replace(/(<div\b[^>]*\bdata-market-guide-target(?:="")?[^>]*>)<\/div>/i,(_,open)=>guide?open.replace(/\sdata-market-guide-target(?:="")?/i,'')+'<a class="text-link market-guide-link" lang="'+guide.locale+'" hreflang="'+guide.locale+'" href="'+marketGuideURL(guide)+'">'+esc(guide.collectionLabel)+'</a></div>':'');
+ if(!regional&&i!==0&&missing)html=html.replace(/(<main\b[^>]*>)/i,'$1<p class="locale-note" role="note">'+esc(fallbackNote[i])+'</p>');
  return html;
 }
 
@@ -224,7 +228,15 @@ export async function buildLocales(dir){
    }
    if(page!=='/catalog-preview/')sitemapPaths.add(page);
  }
- const sitemap='<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">'+[...sitemapPaths].flatMap(p=>locales.map(([l])=>'<url><loc>'+origin+localPath(p,l)+'</loc>'+locales.map(([a])=>'<xhtml:link rel="alternate" hreflang="'+a+'" href="'+origin+localPath(p,a)+'"/>').join('')+'<xhtml:link rel="alternate" hreflang="x-default" href="'+origin+p+'"/></url>')) .join('')+[...englishBlogPaths].map(p=>'<url><loc>'+origin+p+'</loc></url>').join('')+'</urlset>';
+ for(const guide of marketGuides){
+   const page=marketGuideURL(guide);
+   const i=locales.findIndex(([l])=>l===guide.locale);
+   if(i<0)throw new Error('Unknown market guide locale: '+guide.locale);
+   const file=path.join(dir,page.slice(1),'index.html');
+   const content=await responsive.decorate(await fs.readFile(file,'utf8'));
+   await fs.writeFile(file,localizeHtml(content,page,i,dictionary[i],nameMaps[i],true));
+ }
+ const sitemap='<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">'+[...sitemapPaths].flatMap(p=>locales.map(([l])=>'<url><loc>'+origin+localPath(p,l)+'</loc>'+locales.map(([a])=>'<xhtml:link rel="alternate" hreflang="'+a+'" href="'+origin+localPath(p,a)+'"/>').join('')+'<xhtml:link rel="alternate" hreflang="x-default" href="'+origin+p+'"/></url>')) .join('')+[...englishBlogPaths,...marketGuides.map(marketGuideURL)].map(p=>'<url><loc>'+origin+p+'</loc></url>').join('')+'</urlset>';
  await fs.writeFile(path.join(dir,'sitemap.xml'),sitemap);
  responsive.report();
  await writeIndexNowManifest(dir,sitemap);

@@ -3,11 +3,12 @@ import Layout from '../../layouts/Layout.astro';
 import Icon from '../../components/Icon.astro';
 import {quoteURL,origin} from '../../lib/fenvi';
 import {posts,blogCategories,blogCategory,blogURL,readingMinutes} from '../../data/blog.mjs';
+import {marketGuides,marketGuideURL} from '../../data/market-guides.mjs';
 import '../../styles/blog.css';
 const title='Blog & Resources | FENVI Inflatables';
 const description='Practical buying guides for bounce houses, commercial inflatables, rental businesses, materials, customization and international delivery.';
 const categories=blogCategories.filter(category=>posts.some(post=>post.category===category.id));
-const listSchema={'@context':'https://schema.org','@type':'CollectionPage',name:'Blog & Resources',description,url:origin+'/blog/',inLanguage:'en',isPartOf:{'@id':origin+'/#website'},mainEntity:{'@type':'ItemList',itemListElement:posts.map((post,i)=>({'@type':'ListItem',position:i+1,url:origin+blogURL(post)}))}};
+const listSchema={'@context':'https://schema.org','@type':'CollectionPage',name:'Blog & Resources',description,url:origin+'/blog/',inLanguage:'en',isPartOf:{'@id':origin+'/#website'},mainEntity:{'@type':'ItemList',itemListElement:[...posts.map((post,i)=>({'@type':'ListItem',position:i+1,url:origin+blogURL(post)})),...marketGuides.map((guide,i)=>({'@type':'ListItem',position:posts.length+i+1,url:origin+marketGuideURL(guide)}))]}};
 ---
 <Layout title={title} description={description} ogImage={posts[0]?.image}>
   <script type="application/ld+json" set:html={JSON.stringify(listSchema).replace(/</g,'\\u003c')}/>
@@ -16,7 +17,7 @@ const listSchema={'@context':'https://schema.org','@type':'CollectionPage',name:
       <nav class="breadcrumb" aria-label="Breadcrumb"><a href="/">Home</a> / <span aria-current="page">Blog</span></nav>
       <h1>Blog &amp; Resources</h1>
       <p>Practical guides for buying, customizing and operating commercial inflatables. Find clear answers before you request a quote or place an order.</p>
-      <p class="blog-language-note">Articles are currently available in English.</p>
+      <p class="blog-language-note">Main articles are in English. Regional guides are available in German and Spanish.</p>
     </div>
     <section class="wrap blog-library" aria-label="Buyer resources">
       <div class="blog-library-heading"><h2>Buyer Resources</h2><p aria-live="polite" data-blog-count>{posts.length} articles</p></div>
@@ -38,6 +39,7 @@ const listSchema={'@context':'https://schema.org','@type':'CollectionPage',name:
         </article>)}
       </div>
     </section>
+    <section class="wrap blog-library" aria-label="Regional buying guides"><div class="blog-library-heading"><h2>Regional Buying Guides</h2></div><div class="blog-cards">{marketGuides.map(guide=><article class="blog-card" lang={guide.locale}><a class="blog-card-link" href={marketGuideURL(guide)} hreflang={guide.locale}><div class="blog-card-image"><img src={guide.image} alt={guide.alt} data-blog-cover="card" loading="lazy" decoding="async"/></div><div class="blog-card-copy"><p class="blog-meta"><span>{guide.country}</span></p><h3>{guide.title}</h3><p>{guide.description}</p><span class="text-link">{guide.locale==='de'?'Ratgeber lesen':'Leer guía'} <Icon name="arrow" size={17}/></span></div></a></article>)}</div></section>
     <section class="wrap blog-bottom"><div class="blog-quote-panel"><div><h2>Planning an inflatable purchase?</h2><p>Send us your intended use, size, quantity and destination. We can discuss the product, customization and delivery options for your project.</p></div><a class="button" href={quoteURL()}>Get a Quote <Icon name="arrow" size={17}/></a></div></section>
   </main>
 </Layout>

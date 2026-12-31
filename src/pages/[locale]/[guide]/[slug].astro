@@ -1,0 +1,37 @@
+---
+import Layout from '../../../layouts/Layout.astro';
+import Icon from '../../../components/Icon.astro';
+import RealPhoto from '../../../components/RealPhoto.astro';
+import {realMedia} from '../../../data/real-media';
+import {quoteURL,email,origin} from '../../../lib/fenvi';
+import {marketGuides,marketGuideURL} from '../../../data/market-guides.mjs';
+import '../../../styles/blog.css';
+export function getStaticPaths(){return marketGuides.map(guide=>({params:{locale:guide.locale,guide:guide.guide,slug:guide.slug},props:{guide}}))}
+const {guide}=Astro.props;
+const url=origin+marketGuideURL(guide);
+const schema={'@context':'https://schema.org','@type':'BlogPosting','@id':url+'#article',headline:guide.title,description:guide.description,image:new URL(guide.image,origin).href,inLanguage:guide.locale,author:{'@id':origin+'/#organization'},publisher:{'@id':origin+'/#organization'},mainEntityOfPage:{'@type':'WebPage','@id':url},url};
+const crumbs={'@context':'https://schema.org','@type':'BreadcrumbList',itemListElement:[{'@type':'ListItem',position:1,name:guide.home,item:origin+'/'+guide.locale+'/'},{'@type':'ListItem',position:2,name:guide.title,item:url}]};
+---
+<Layout title={guide.title+' | FENVI Inflatables'} description={guide.description} ogImage={guide.image} ogType="article" regionalLanguage={guide.locale}>
+  <script type="application/ld+json" set:html={JSON.stringify(schema).replace(/</g,'\\u003c')}/>
+  <script type="application/ld+json" set:html={JSON.stringify(crumbs).replace(/</g,'\\u003c')}/>
+  <main id="main-content" class="blog-page article-page">
+    <div class="wrap article-heading">
+      <nav class="breadcrumb" aria-label={guide.locale==='de'?'Brotkrümelnavigation':'Ruta de navegación'}><a href="/">{guide.home}</a> / <a href="/blog/" hreflang="en">{guide.library}</a> / <span aria-current="page">{guide.breadcrumb}</span></nav>
+      <div class="article-heading-inner">
+        <p class="blog-meta"><span>{guide.country}</span></p>
+        <h1>{guide.title}</h1><p class="article-deck">{guide.description}</p><p class="article-author">{guide.author}</p>
+      </div>
+      <div class="article-cover"><img src={guide.image} alt={guide.alt} data-blog-cover="article" loading="eager" fetchpriority="high" decoding="async" onerror="if(this.hasAttribute('srcset')){this.removeAttribute('srcset');this.removeAttribute('sizes')}"/></div>
+    </div>
+    <div class="wrap article-layout">
+      <aside class="article-sidebar"><nav aria-label={guide.contents}><h2>{guide.contents}</h2><ol>{guide.sections.map((s,i)=><li><a href={'#section-'+(i+1)}>{s.title}</a></li>)}</ol></nav><a class="button secondary" href={quoteURL()}>{guide.button}</a></aside>
+      <article class="article-body">
+        <p class="article-intro">{guide.intro}</p>
+        {guide.sections.map((section,i)=><section id={'section-'+(i+1)}><h2>{section.title}</h2>{section.paragraphs.map(p=><p>{p}</p>)}{section.bullets&&<ul>{section.bullets.map(item=><li>{item}</li>)}</ul>}{section.photo&&realMedia[section.photo.id]&&<div class="article-photos article-photo-single"><RealPhoto photo={{...realMedia[section.photo.id],alt:section.photo.alt}} ratio="4/3" contain caption link/></div>}</section>)}
+        <section class="article-resource-links"><h2>{guide.resourceTitle}</h2><ul>{guide.links.map(link=><li><a href={link.href}>{link.label} <Icon name="arrow" size={15}/></a></li>)}</ul></section>
+        <div class="article-cta"><h2>{guide.ctaTitle}</h2><p>{guide.cta}</p><div><a class="button" href={quoteURL()}>{guide.button} <Icon name="arrow" size={16}/></a><a class="button secondary" href={'mailto:'+email}>{guide.email}</a></div></div>
+      </article>
+    </div>
+  </main>
+</Layout>

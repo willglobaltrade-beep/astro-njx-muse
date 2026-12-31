@@ -1,6 +1,7 @@
 import {realMedia} from '../data/real-media';
 import {showcaseMedia,collectionShowcase} from '../data/showcase-media';
 import {heroSlides} from '../data/home-content';
+import {marketGuides,marketGuideURL} from '../data/market-guides.mjs';
 import {posts, blogURL} from '../data/blog.mjs';
 import { products, productURL, origin, categories, categoryURL, categoryCover } from '../lib/fenvi';
 
@@ -25,7 +26,8 @@ export function GET() {
       return cover ? [entry(categoryURL(category.slug), [cover.image,...(collectionShowcase[category.slug]?[collectionShowcase[category.slug].src]:[])])] : [];
     }),
     ...products.map(product => entry(productURL(product), [product.image])),
-    entry('/blog/', posts.map(post => post.image)),
+    entry('/blog/', [...posts.map(post => post.image),...marketGuides.map(guide=>guide.image)]),
+    ...marketGuides.map(guide=>entry(marketGuideURL(guide),[guide.image,...guide.sections.flatMap(section=>section.photo&&realMedia[section.photo.id]?[realMedia[section.photo.id].src]:[])])),
     ...posts.map(post => entry(blogURL(post), [
       post.image,
       ...post.sections.flatMap(section => (section.photos ?? []).flatMap(id => realMedia[id] ? [realMedia[id].src] : [])),

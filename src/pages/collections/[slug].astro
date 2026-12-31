@@ -140,6 +140,7 @@ const relatedGuides = (collectionGuides[category.slug]||[])
       <p>For a quotation, send the model, quantity, delivery country and postal code, and your intended use.</p>
       <a class="button secondary" href={quoteURL()}>Get a Quote <Icon name="arrow" size={16}/></a>
     </section>
+    <div class="collection-guides" data-market-guide-target></div>
     {relatedGuides.length>0&&<section class="collection-guides" aria-labelledby="collection-guides-title">
       <h2 id="collection-guides-title">Related buying guides (English)</h2>
       <ul>{relatedGuides.map(guide=><li><a href={`/blog/${guide.slug}/`} hreflang="en">{guide.label} <Icon name="arrow" size={16}/></a></li>)}</ul>

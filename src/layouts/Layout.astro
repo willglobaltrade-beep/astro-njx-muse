@@ -3,9 +3,10 @@ import '../styles/global.css';
 import {categories,categoryURL,company,email,phone,whatsapp,quoteURL,logo,origin,marketing} from '../lib/fenvi';
 import Icon from '../components/Icon.astro';
 const languages=[['en','English'],['de','Deutsch'],['fr','Français'],['it','Italiano'],['es','Español'],['pt','Português'],['nl','Nederlands'],['pl','Polski'],['ar','العربية'],['zh-CN','简体中文']];
-interface Props {title?:string;description?:string;ogImage?:string;ogType?:'website'|'article';noindex?:boolean}
-const {title='FENVI Inflatables – Custom Inflatable Manufacturer',description='FENVI Inflatables manufactures custom bounce houses, wedding castles, water slides and event inflatables for rental businesses worldwide. Request a quote.',ogImage=marketing.wedding,ogType='website',noindex=false}=Astro.props;
+interface Props {title?:string;description?:string;ogImage?:string;ogType?:'website'|'article';noindex?:boolean;regionalLanguage?:string}
+const {title='FENVI Inflatables – Custom Inflatable Manufacturer',description='FENVI Inflatables manufactures custom bounce houses, wedding castles, water slides and event inflatables for rental businesses worldwide. Request a quote.',ogImage=marketing.wedding,ogType='website',noindex=false,regionalLanguage}=Astro.props;
 const canonical=new URL(Astro.url.pathname,origin).href;
+const pageLanguage=regionalLanguage||'en';
 const englishBlog=Astro.url.pathname.startsWith('/blog/');
 const organizationId=origin+'/#organization';
 const brandId=origin+'/#brand';
@@ -41,7 +42,7 @@ const nav=[['Home','/'],['Custom Design','/quote/?mode=custom'],['About Us','/ab
 const footer=[['About FENVI Inflatables','/about/'],['Real Photos & Projects','/gallery/'],['Why Choose Us','/about/#why'],['Custom Design','/quote/?mode=custom'],['Quality & Certifications','/about/#certifications'],['Shipping & Delivery','/about/#delivery'],['Blog & Resources','/blog/'],['FAQs','/#faq']];
 ---
 <!doctype html>
-<html lang="en">
+<html lang={pageLanguage}>
 <head>
   <meta charset="utf-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/>
   <meta name="theme-color" content="#ffffff"/><title>{title}</title><meta name="description" content={description}/>
@@ -62,7 +63,7 @@ const footer=[['About FENVI Inflatables','/about/'],['Real Photos & Projects','/
         <details class="nav-products"><summary>Products <span aria-hidden="true">⌄</span></summary><div class="nav-dropdown"><a href="/catalog/">All Products</a>{categories.map(c=><a href={categoryURL(c.slug)}>{c.name}</a>)}</div></details>
         {nav.slice(1).map(([name,href])=><a href={href} aria-current={href===Astro.url.pathname?"page":undefined}>{name}</a>)}
       </nav>
-      <div class="nav-actions"><a class="search-link" href="/catalog/#product-search" aria-label="Search products"><Icon name="search" size={22}/></a><details class="language-menu"><summary aria-label={englishBlog?"Site language (articles are in English)":"Language"}><Icon name="globe" size={20}/><span data-language-active>EN</span><span class="language-chevron" aria-hidden="true">⌄</span></summary><div class="language-dropdown" aria-label="Language">{languages.map(([code,name])=><a href={code==='en'?Astro.url.pathname:'/'+code.toLowerCase()+(englishBlog?'/':Astro.url.pathname)} data-language={code} data-language-home={englishBlog&&code!=='en'?true:undefined} lang={code} hreflang={code} aria-current={code==='en'?'true':undefined}>{englishBlog&&code!=='en'?name+' (Home)':name}</a>)}</div></details><a class="button small" href={quoteURL()}>Get a Quote</a></div>
+      <div class="nav-actions"><a class="search-link" href="/catalog/#product-search" aria-label="Search products"><Icon name="search" size={22}/></a><details class="language-menu"><summary aria-label={englishBlog?"Site language (articles are in English)":"Language"}><Icon name="globe" size={20}/><span data-language-active>EN</span><span class="language-chevron" aria-hidden="true">⌄</span></summary><div class="language-dropdown" aria-label="Language">{languages.map(([code,name])=><a href={regionalLanguage?(code===pageLanguage?Astro.url.pathname:code==='en'?'/':'/'+code.toLowerCase()+'/'):(code==='en'?Astro.url.pathname:'/'+code.toLowerCase()+(englishBlog?'/':Astro.url.pathname))} data-language={code} data-language-home={(englishBlog||regionalLanguage)&&code!==pageLanguage?true:undefined} lang={code} hreflang={code} aria-current={code===pageLanguage?'true':undefined}>{(englishBlog||regionalLanguage)&&code!==pageLanguage?name+' (Home)':name}</a>)}</div></details><a class="button small" href={quoteURL()}>Get a Quote</a></div>
     </div>
   </header>
   <slot/>
