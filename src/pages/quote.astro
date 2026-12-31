@@ -52,16 +52,30 @@ const modes=[{key:'quick',title:'Quick Quote',description:'For an existing model
   for(const form of forms){
     form.hidden=form.dataset.inquiry!==selected;
     if(model)form.elements.namedItem('Product').value=model;
+    let handingOff=false;
     form.addEventListener('submit',e=>{
       e.preventDefault();
+      if(handingOff)return;
       const address=form.elements.namedItem('Delivery address');
       address.value=address.value.trim();
       if(!form.reportValidity())return;
       const fields=Array.from(new FormData(form).entries()).filter(([,v])=>String(v).trim()).map(([k,v])=>k+': '+String(v).trim());
       const subject=form.dataset.inquiry==='custom'?'Custom Design Inquiry':'Quick Quote Inquiry';
       const message='Hello FENVI Inflatables,\n'+subject+'\n'+fields.join('\n')+'\nPlease confirm the specifications, pricing and delivery options.';
-      if(e.submitter?.value==='email')location.href='mailto:'+form.dataset.email+'?subject='+encodeURIComponent(subject)+'&body='+encodeURIComponent(message);
-      else location.href=form.dataset.whatsapp+'?text='+encodeURIComponent(message);
+      const channel=e.submitter?.value==='email'?'email':'whatsapp';
+      const destination=channel==='email'?'mailto:'+form.dataset.email+'?subject='+encodeURIComponent(subject)+'&body='+encodeURIComponent(message):form.dataset.whatsapp+'?text='+encodeURIComponent(message);
+      handingOff=true;
+      let navigated=false;
+      const proceed=()=>{
+        if(navigated)return;
+        navigated=true;
+        // If the email handler returns to the same page, allow a deliberate second attempt.
+        setTimeout(()=>{handingOff=false},1200);
+        location.href=destination;
+      };
+      try {
+        if(!window.fenviTrackQuoteHandoff?.(form.dataset.inquiry,channel,proceed))proceed();
+      } catch {proceed();}
     });
   }
 })();

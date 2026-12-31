@@ -17,6 +17,28 @@
   let loaded = false;
   let focusBefore = null;
   let searchTimer;
+  const startedForms = new WeakSet();
+  const safeTypes = new Set(['quick', 'custom']);
+  const safeChannels = new Set(['whatsapp', 'email']);
+  const supportedLanguages = new Set(['en','de','fr','it','es','pt','nl','pl','ar','zh-cn']);
+  const pageLanguage = () => {
+    const value = document.documentElement.lang.toLowerCase();
+    return supportedLanguages.has(value) ? value : 'en';
+  };
+  const quoteForm = () => document.querySelector('form[data-inquiry]:not([hidden])');
+  const quoteItem = () => {
+    const value = new URLSearchParams(location.search).get('model') || '';
+    return /^FENVI-[A-Z]+-\d{4,6}$/.test(value) ? { item_id: value } : {};
+  };
+  function contactPlacement(link) {
+    if (link.closest('.floating-contact')) return 'floating';
+    if (link.closest('.site-header')) return 'header';
+    if (link.closest('.site-footer')) return 'footer';
+    if (link.closest('.detail-actions')) return 'product_detail';
+    if (link.closest('.article-page')) return 'article';
+    if (link.closest('.quote-page')) return 'quote_page';
+    return 'other';
+  }
 
   function readChoice() {
     try {
@@ -65,8 +87,9 @@
   }
   const canonicalPage = () => location.origin + location.pathname;
   function event(name, fields = {}) {
-    if (!allowed || window[disabledKey] || !loaded) return;
-    tag('event', name, { ...fields, page_location: canonicalPage(), page_referrer: safeReferrer(), send_to: ID });
+    if (!allowed || window[disabledKey] || !loaded) return false;
+    tag('event', name, { ...fields, site_language: pageLanguage(), page_location: canonicalPage(), page_referrer: safeReferrer(), send_to: ID });
+    return true;
   }
   function enable() {
     allowed = true;
@@ -91,6 +114,10 @@
     event('page_view');
     const sku = skuForPage();
     if (sku) event('view_item', { items: [{ item_id: sku }] });
+    const form = quoteForm();
+    if (form && safeTypes.has(form.dataset.inquiry)) {
+      event('quote_form_view', { inquiry_type: form.dataset.inquiry, ...quoteItem() });
+    }
   }
   function disable() {
     allowed = false;
@@ -125,13 +152,47 @@
     let url;
     try { url = new URL(href, location.href); } catch { return; }
     if (url.protocol === 'https:' && ['wa.me', 'api.whatsapp.com'].includes(url.hostname)) {
-      event('whatsapp_click', params);
-      if (url.searchParams.has('text')) event('request_quote', { ...params, contact_channel: 'whatsapp' });
+      event('whatsapp_click', { ...params, contact_channel: 'whatsapp', contact_placement: contactPlacement(a) });
     } else if (url.protocol === 'mailto:') {
-      event('email_click', params);
-      if (a.closest('.detail-actions')) event('request_quote', { ...params, contact_channel: 'email' });
+      event('email_click', { ...params, contact_channel: 'email', contact_placement: contactPlacement(a) });
     }
   });
+  // Only a meaningful interaction with the visible inquiry form starts the funnel.
+  // Never read form field values here or pass the message, address or external URL to analytics.
+  function formStart(e) {
+    if (!allowed || !(e.target instanceof Element)) return;
+    const form = e.target.closest('form[data-inquiry]');
+    if (!form || form.hidden || !safeTypes.has(form.dataset.inquiry) || startedForms.has(form)) return;
+    if (event('quote_form_start', { inquiry_type: form.dataset.inquiry, ...quoteItem() })) startedForms.add(form);
+  }
+  document.addEventListener('input', formStart);
+  document.addEventListener('change', formStart);
+
+  // A valid form launches a draft in the selected app; it is not proof that a message was sent.
+  // The only data supplied by the form is its fixed mode and channel. A bounded fallback
+  // guarantees normal navigation if Analytics is slow, blocked, or not consented to.
+  window.fenviTrackQuoteHandoff = (type, channel, proceed) => {
+    if (!allowed || window[disabledKey] || !loaded || !safeTypes.has(type) || !safeChannels.has(channel) || typeof proceed !== 'function') return false;
+    const form = quoteForm();
+    if (!form || form.dataset.inquiry !== type) return false;
+    let completed = false;
+    let timer;
+    const finish = () => {
+      if (completed) return;
+      completed = true;
+      clearTimeout(timer);
+      proceed();
+    };
+    timer = setTimeout(finish, 650);
+    try {
+      event('quote_handoff', {
+        inquiry_type: type, contact_channel: channel, contact_placement: 'quote_form',
+        ...quoteItem(), event_callback: finish, event_timeout: 600
+      });
+    } catch { finish(); }
+    return true;
+  };
+
   // Count product searching, never transmit arbitrary search input or URL query strings.
   document.addEventListener('input', e => {
     if (!allowed || e.target?.id !== 'product-search') return;
