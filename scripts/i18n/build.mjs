@@ -124,6 +124,16 @@ export function localizeHtml(html,page,i,dict,names,regional=false){
        if(data['@type']==='Product'){
          return open+JSON.stringify(localizedProduct(data,lang,dict,names)).replace(/</g,'\\u003c')+close;
        }
+       if((page==='/'||page==='/about/') && ['WebPage','AboutPage'].includes(data['@type']) && data['@id']===origin+page+'#webpage'){
+         data.url=origin+localPath(page,lang);
+         data['@id']=data.url+'#webpage';
+         data.inLanguage=lang;
+         if(i!==0){
+           data.name=translation(data.name,dict,i,names);
+           data.description=translation(data.description,dict,i,names);
+         }
+         return open+JSON.stringify(data).replace(/</g,'\\u003c')+close;
+       }
        if(data['@type']!=='Organization')return part;
        const localize=value=>dict.get(value)||value;
        for(const key of ['description','areaServed']) if(data[key])data[key]=localize(data[key]);

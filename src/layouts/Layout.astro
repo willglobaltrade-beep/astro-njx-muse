@@ -22,8 +22,9 @@ const serviceDefinitions=[
 const organizationDescription='FENVI Inflatables is a professional inflatable brand dedicated to creative, customizable inflatable products for customers worldwide. From wedding castles and water slides to interactive games and commercial designs, we help bring your ideas to life through product consultation, customized manufacturing and global delivery.';
 const organization={
   '@context':'https://schema.org','@type':'Organization','@id':organizationId,
-  name:'FENVI Inflatables',alternateName:'FENVI',legalName:company,url:origin+'/',logo:origin+logo,
-  brand:{'@type':'Brand','@id':brandId,name:'FENVI',logo:origin+logo},
+  name:'FENVI Inflatables',legalName:company,url:origin+'/',logo:origin+logo,
+  mainEntityOfPage:{'@id':origin+'/about/#webpage'},
+  brand:{'@type':'Brand','@id':brandId,name:'FENVI',alternateName:'FENVI Inflatables',url:origin+'/',logo:origin+logo},
   slogan:'Create Your Vibe.',description:organizationDescription,
   email,telephone:phone,address:{'@type':'PostalAddress',addressLocality:'Guangzhou',addressCountry:'CN'},
   areaServed:'Worldwide',
@@ -38,6 +39,11 @@ const organization={
   }:{}),
 };
 const website={'@context':'https://schema.org','@type':'WebSite','@id':origin+'/#website',url:origin+'/',name:'FENVI Inflatables',alternateName:'fenvi.fun',publisher:{'@id':organizationId}};
+const brandPage=['/','/about/'].includes(Astro.url.pathname)?{
+  '@context':'https://schema.org','@type':Astro.url.pathname==='/about/'?'AboutPage':'WebPage',
+  '@id':canonical+'#webpage',url:canonical,name:title,description,inLanguage:pageLanguage,
+  isPartOf:{'@id':origin+'/#website'},mainEntity:{'@id':organizationId},publisher:{'@id':organizationId}
+}:null;
 const nav=[['Home','/'],['Custom Design','/quote/?mode=custom'],['About Us','/about/'],['Gallery','/gallery/'],['Blog','/blog/'],['Contact','/#contact']];
 const footer=[['About FENVI Inflatables','/about/'],['Real Photos & Projects','/gallery/'],['Why Choose Us','/about/#why'],['Custom Design','/quote/?mode=custom'],['Quality & Certifications','/about/#certifications'],['Shipping & Delivery','/about/#delivery'],['Blog & Resources','/blog/'],['FAQs','/#faq']];
 ---
@@ -51,6 +57,7 @@ const footer=[['About FENVI Inflatables','/about/'],['Real Photos & Projects','/
   <meta property="og:type" content={ogType}/><meta property="og:site_name" content="FENVI Inflatables"/><meta property="og:title" content={title}/><meta property="og:description" content={description}/><meta property="og:url" content={canonical}/><meta property="og:image" content={new URL(ogImage,origin).href}/><meta name="twitter:card" content="summary_large_image"/>
   <script type="application/ld+json" set:html={JSON.stringify(organization)}/>
   {Astro.url.pathname==='/'&&<script type="application/ld+json" set:html={JSON.stringify(website)}/>}
+  {brandPage&&<script type="application/ld+json" set:html={JSON.stringify(brandPage)}/>}
 </head>
 <body data-page={Astro.url.pathname}>
   <a class="skip-link" href="#main-content">Skip to content</a>
