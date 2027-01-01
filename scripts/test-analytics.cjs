@@ -74,3 +74,48 @@ for(const mode of ['quick','custom'])for(const channel of ['whatsapp','email']){
  result=submission(mode,channel,true,false);assert.equal(result.tracked.length,0);assert.equal(result.nav.length,1);
 }
 console.log('PASS: 12 inquiry scenarios; both form types/channels, invalid submissions, no-consent navigation, duplicate-click protection and private data isolation.');
+// Campaign tracking: only approved campaign metadata is sent after opt-in.
+const tagged='?utm_source=fenvi_sales&utm_medium=email&utm_campaign=de_outreach_202701&utm_content=batch_001';
+h=harness('accept','/de/ratgeber/huepfburgen-kaufen-deutschland/',tagged+'&email=PRIVATE_EMAIL&gclid=PRIVATE_CLICK_ID&foo=SECRET');
+let page=h.ev().find(e=>e.name==='page_view');
+assert.equal(page.fields.page_location,'https://fenvi.fun/de/ratgeber/huepfburgen-kaufen-deutschland/'+tagged);
+const sets=Object.fromEntries(h.window.dataLayer.filter(a=>a[0]==='set'&&typeof a[1]==='string').map(a=>[a[1],a[2]]));
+assert.deepEqual(sets,{campaign_source:'fenvi_sales',campaign_medium:'email',campaign_name:'de_outreach_202701',campaign_content:'batch_001'});
+assert(!JSON.stringify(h.window.dataLayer).includes('PRIVATE_EMAIL'));
+assert(!JSON.stringify(h.window.dataLayer).includes('PRIVATE_CLICK_ID'));
+assert(!JSON.stringify(h.window.dataLayer).includes('SECRET'));
+for(const [source,medium] of [['fenvi_sales','email'],['facebook','social'],['whatsapp','messaging']]){
+  for(const [market,path] of [['de','/de/ratgeber/huepfburgen-kaufen-deutschland/'],['mx','/es/guias/comprar-inflables-mexico/']]){
+    const qs='?utm_source='+source+'&utm_medium='+medium+'&utm_campaign='+market+'_outreach_202701';
+    const q=harness('accept',path,qs);
+    assert.equal(q.ev().find(e=>e.name==='page_view').fields.page_location,'https://fenvi.fun'+path+qs);
+    assert(q.window.dataLayer.some(a=>a[0]==='set'&&a[1]==='campaign_name'&&a[2]===market+'_outreach_202701'));
+  }
+}
+for(const qs of [
+  '?utm_source=private%40email.invalid&utm_medium=email&utm_campaign=de_outreach_202701',
+  '?utm_source=fenvi_sales&utm_medium=email&utm_campaign=private_data',
+  '?utm_source=fenvi_sales&utm_medium=social&utm_campaign=de_outreach_202701',
+  '?utm_source=fenvi_sales&utm_medium=email&utm_campaign=de_outreach_202713',
+  '?utm_source=fenvi_sales&utm_medium=email&utm_campaign=de_outreach_202701%0A',
+  tagged+'&utm_source=duplicate',
+  '?utm_source=fenvi_sales&utm_medium=email',
+]){
+  const q=harness('accept','/de/',qs);
+  assert.equal(q.ev().find(e=>e.name==='page_view').fields.page_location,'https://fenvi.fun/de/');
+  assert(!q.window.dataLayer.some(a=>a[0]==='set'&&typeof a[1]==='string'&&a[1].startsWith('campaign_')));
+}
+h=harness('accept','/es/',tagged.replace('batch_001','private%40email.invalid'));
+assert.equal(h.ev().find(e=>e.name==='page_view').fields.page_location,'https://fenvi.fun/es/'+tagged.split('&utm_content=')[0]);
+assert(!JSON.stringify(h.window.dataLayer).includes('private'));
+for(const choice of ['reject',null]){
+  h=harness(choice,'/de/',tagged);
+  assert.equal(h.ev().length,0);
+  assert.equal(h.loaders.length,0);
+  assert(!h.window.dataLayer.some(a=>a[0]==='set'&&typeof a[1]==='string'&&a[1].startsWith('campaign_')));
+}
+h=harness('accept','/de/quote/',tagged+'&mode=quick&model=FENVI-CS-0005');
+assert(h.window.fenviTrackQuoteHandoff('quick','email',()=>{}));
+assert.equal(h.ev().at(-1).fields.page_location,'https://fenvi.fun/de/quote/'+tagged);
+assert.equal(h.ev().at(-1).fields.item_id,'FENVI-CS-0005');
+console.log('PASS: 6 market/channel combinations, valid batch tracking, duplicate/invalid/unknown UTM rejection, no personal data, no consent/no attribution, quote handoff on tagged page.');

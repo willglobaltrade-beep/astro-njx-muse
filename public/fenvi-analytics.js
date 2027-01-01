@@ -86,9 +86,38 @@
     } catch { return ''; }
   }
   const canonicalPage = () => location.origin + location.pathname;
+  // A closed vocabulary prevents arbitrary UTM values (including contact details)
+  // from being transmitted. Only complete, approved campaigns are attributed.
+  const campaignPairs = new Set([
+    'fenvi_sales|email', 'facebook|social', 'whatsapp|messaging',
+    'instagram|social', 'linkedin|social', 'youtube|social', 'tiktok|social'
+  ]);
+  function campaignForPage() {
+    const query = new URLSearchParams(location.search);
+    const one = key => {
+      const values = query.getAll(key);
+      return values.length === 1 && values[0] === values[0].trim() ? values[0] : '';
+    };
+    const source = one('utm_source'), medium = one('utm_medium'), name = one('utm_campaign');
+    if (!campaignPairs.has(source + '|' + medium) ||
+        !/^(de|mx|global|us|uk|au|eu|fr|it|es|pt|nl|pl|ca|sa|ae|kr)_(outreach|stock|brand|catalog|guide)_20[0-9]{2}(0[1-9]|1[0-2])$/.test(name)) return null;
+    const content = one('utm_content');
+    const fields = { campaign_source: source, campaign_medium: medium, campaign_name: name };
+    const params = new URLSearchParams({ utm_source: source, utm_medium: medium, utm_campaign: name });
+    if (/^(batch_[0-9]{3,4}|profile|post|message|signature|story|bio|guide|catalog)$/.test(content)) {
+      fields.campaign_content = content;
+      params.set('utm_content', content);
+    }
+    return { fields, query: '?' + params.toString() };
+  }
+  // Use GA4's native source/medium/campaign dimensions without retaining a
+  // first-party marketing cookie or adding UTM values to internal links.
+  // The HTML canonical and sitemap URLs remain entirely unchanged.
+  const campaign = campaignForPage();
+  const analyticsPage = () => canonicalPage() + (campaign?.query || '');
   function event(name, fields = {}) {
     if (!allowed || window[disabledKey] || !loaded) return false;
-    tag('event', name, { ...fields, site_language: pageLanguage(), page_location: canonicalPage(), page_referrer: safeReferrer(), send_to: ID });
+    tag('event', name, { ...fields, site_language: pageLanguage(), page_location: analyticsPage(), page_referrer: safeReferrer(), send_to: ID });
     return true;
   }
   function enable() {
@@ -98,11 +127,13 @@
     loaded = true;
     tag('consent', 'update', granted);
     tag('js', new Date());
-    // Avoid sending raw URL queries, including catalogue search text.
-    tag('set', { page_location: canonicalPage(), page_referrer: safeReferrer(), page_title: document.title });
+    // Set documented campaign fields before the GA configuration and page view.
+    // Never send raw queries, including catalog searches or unknown UTM values.
+    if (campaign) for (const [key, value] of Object.entries(campaign.fields)) tag('set', key, value);
+    tag('set', { page_location: analyticsPage(), page_referrer: safeReferrer(), page_title: document.title });
     tag('config', ID, {
       send_page_view: false,
-      page_location: canonicalPage(), page_referrer: safeReferrer(),
+      page_location: analyticsPage(), page_referrer: safeReferrer(),
       allow_google_signals: false, allow_ad_personalization_signals: false,
       cookie_expires: LIFETIME, cookie_update: false
     });
