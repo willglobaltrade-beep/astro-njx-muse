@@ -5,10 +5,12 @@ import RealPhoto from '../../../components/RealPhoto.astro';
 import {realMedia} from '../../../data/real-media';
 import {quoteURL,email,origin} from '../../../lib/fenvi';
 import {marketGuides,marketGuideURL} from '../../../data/market-guides.mjs';
+import {posts,blogURL} from '../../../data/blog.mjs';
 import '../../../styles/blog.css';
 export function getStaticPaths(){return marketGuides.map(guide=>({params:{locale:guide.locale,guide:guide.guide,slug:guide.slug},props:{guide}}))}
 const {guide}=Astro.props;
 const url=origin+marketGuideURL(guide);
+const related=['start-bounce-house-rental-business','ddp-shipping-inflatables'].map(slug=>posts.find(post=>post.slug===slug)).filter(Boolean);
 const schema={'@context':'https://schema.org','@type':'BlogPosting','@id':url+'#article',headline:guide.title,description:guide.description,image:new URL(guide.image,origin).href,inLanguage:guide.locale,author:{'@id':origin+'/#organization'},publisher:{'@id':origin+'/#organization'},mainEntityOfPage:{'@type':'WebPage','@id':url},url};
 const crumbs={'@context':'https://schema.org','@type':'BreadcrumbList',itemListElement:[{'@type':'ListItem',position:1,name:guide.home,item:origin+'/'+guide.locale+'/'},{'@type':'ListItem',position:2,name:guide.title,item:url}]};
 ---
@@ -30,7 +32,8 @@ const crumbs={'@context':'https://schema.org','@type':'BreadcrumbList',itemListE
         <p class="article-intro">{guide.intro}</p>
         {guide.sections.map((section,i)=><section id={'section-'+(i+1)}><h2>{section.title}</h2>{section.paragraphs.map(p=><p>{p}</p>)}{section.bullets&&<ul>{section.bullets.map(item=><li>{item}</li>)}</ul>}{section.photo&&realMedia[section.photo.id]&&<div class="article-photos article-photo-single"><RealPhoto photo={{...realMedia[section.photo.id],alt:section.photo.alt}} ratio="4/3" contain caption link/></div>}</section>)}
         <section class="article-resource-links"><h2>{guide.resourceTitle}</h2><ul>{guide.links.map(link=><li><a href={link.href}>{link.label} <Icon name="arrow" size={15}/></a></li>)}</ul></section>
-        <div class="article-cta"><h2>{guide.ctaTitle}</h2><p>{guide.cta}</p><div><a class="button" href={quoteURL()}>{guide.button} <Icon name="arrow" size={16}/></a><a class="button secondary" href={'mailto:'+email}>{guide.email}</a></div></div>
+        {related.length>0&&<section class="article-resource-links"><h2>{guide.relatedTitle}</h2><ul>{related.map(post=><li><a href={blogURL(post)} lang="en" hreflang="en">{post.title} <Icon name="arrow" size={15}/></a></li>)}</ul></section>}
+        <div class="article-cta"><h2>{guide.ctaTitle}</h2><p>{guide.cta}</p><div><a class="button" href={quoteURL()}>{guide.button} <Icon name="arrow" size={16}/></a><a class="button secondary" href={quoteURL(undefined,'custom')}>{guide.customButton}</a><a class="button secondary" href={'mailto:'+email}>{guide.email}</a></div></div>
       </article>
     </div>
   </main>

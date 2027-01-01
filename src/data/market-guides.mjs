@@ -22,7 +22,10 @@ export const marketGuides = [
       {href:'/collections/water-slides/',label:'Aufblasbare Wasserrutschen'},
       {href:'/collections/bubble-houses/',label:'Transparente Bubble Houses'},
       {href:'/gallery/',label:'Produkt- und Fertigungsfotos'},
+      {href:'/about/#design',label:'Individuelle Gestaltung und Designprozess'},
+      {href:'/about/#delivery',label:'Lieferoptionen und regionale Bestände'},
     ],
+    relatedTitle:'Weitere Ratgeber (Englisch)', customButton:'Individuelles Projekt anfragen',
     ctaTitle:'Hüpfburg für Ihr Mietgeschäft anfragen',cta:'Senden Sie uns Ihre Modellwünsche, Menge und Lieferadresse. Wir besprechen mit Ihnen die Ausführung, verfügbare Optionen und den Lieferumfang.',button:'Angebot anfragen',email:'Per E-Mail anfragen'
   },
   {
@@ -46,7 +49,10 @@ export const marketGuides = [
       {href:'/collections/water-slides/',label:'Resbaladillas acuáticas inflables'},
       {href:'/collections/bubble-houses/',label:'Casas burbuja inflables'},
       {href:'/gallery/',label:'Fotos de productos y fabricación'},
+      {href:'/about/#design',label:'Diseño y personalización de inflables'},
+      {href:'/about/#delivery',label:'Opciones de entrega y disponibilidad regional'},
     ],
+    relatedTitle:'Más guías de compra (en inglés)', customButton:'Solicitar un diseño personalizado',
     ctaTitle:'Cotiza inflables para tu negocio de renta',cta:'Comparte el modelo, la cantidad, el uso y tu dirección de entrega. Podemos conversar sobre configuración, personalización y opciones de envío.',button:'Solicitar cotización',email:'Solicitar por correo'
   },
 ];

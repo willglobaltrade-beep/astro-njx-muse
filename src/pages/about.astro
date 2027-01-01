@@ -112,6 +112,7 @@ const service=[
       </div>
       <div class="about-services">{service.map(s=><article><Icon name={s.icon} size={32}/><h3>{s.title}</h3><p>{s.desc}</p></article>)}</div>
       <div class="center-actions"><a href={quoteURL()} class="text-link">Discuss Your Delivery Options <Icon name="arrow" size={17}/></a></div>
+      <div class="center-actions" data-market-guide-target></div>
     </section>
     <section class="section tint about-section" id="exhibitions"><div class="wrap"><div class="section-heading"><h2>Packing &amp; Dispatch</h2><p>Examples of packaging and shipment preparation. Personal shipment details are hidden.</p></div><RealGrid items={mediaGroup('packing')} ratio="1/1" columns={3}/><div class="center-actions"><a class="button secondary" href="/gallery/#packing">View Warehouse &amp; Packing Photos <Icon name="arrow" size={16}/></a></div></div></section>
     <section class="section wrap about-section" id="customers"><div class="section-heading"><h2>Real Photos &amp; Projects</h2><p>See our products, production, design and delivery materials.</p></div><RealGrid items={photos('pvc-09','pvc-12','pvc-16','oxford-03','oxford-06','oxford-10')} columns={3} ratio="4/3"/><div class="center-actions"><a class="button secondary" href="/gallery/">View All Photos &amp; Videos <Icon name="arrow" size={16}/></a><a class="button secondary" href="/gallery/#reviews">View All Customer Reviews <Icon name="arrow" size={16}/></a></div></section>

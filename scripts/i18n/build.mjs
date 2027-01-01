@@ -180,8 +180,15 @@ export function localizeHtml(html,page,i,dict,names,regional=false){
  // Language code is independent of the translated label and displayed as a compact control.
  html=html.replace(/(<span[^>]*\bdata-language-active(?:=""|="true")?[^>]*>)[\s\S]*?(<\/span>)/i,(_,a,b)=>a+esc(short)+b);
  if(!regional)html=html.replace(/<\/head>/i,alternateLinks(page)+'</head>');
- const guide=marketGuides.find(g=>g.locale===lang&&marketGuideCollections.some(slug=>page==='/collections/'+slug+'/'));
- html=html.replace(/(<div\b[^>]*\bdata-market-guide-target(?:="")?[^>]*>)<\/div>/i,(_,open)=>guide?open.replace(/\sdata-market-guide-target(?:="")?/i,'')+'<a class="text-link market-guide-link" lang="'+guide.locale+'" hreflang="'+guide.locale+'" href="'+marketGuideURL(guide)+'">'+esc(guide.collectionLabel)+'</a></div>':'');
+ // Place the country guides only where they are useful. English home/about serves
+ // international buyers; German/Spanish pages get only their own market guide.
+ const marketLinks=marketGuides.filter(g=>
+   (page==='/'||page==='/about/') ? (lang==='en'||g.locale===lang) :
+   (g.locale===lang&&marketGuideCollections.some(slug=>page==='/collections/'+slug+'/'))
+ );
+ html=html.replace(/(<div\b[^>]*\bdata-market-guide-target(?:="")?[^>]*>)<\/div>/i,(_,open)=>
+   marketLinks.length?open.replace(/\sdata-market-guide-target(?:="")?/i,'')+
+     marketLinks.map(guide=>'<a class="text-link market-guide-link" lang="'+guide.locale+'" hreflang="'+guide.locale+'" href="'+marketGuideURL(guide)+'">'+esc(guide.collectionLabel)+'</a>').join('')+'</div>':'');
  if(!regional&&i!==0&&missing)html=html.replace(/(<main\b[^>]*>)/i,'$1<p class="locale-note" role="note">'+esc(fallbackNote[i])+'</p>');
  return html;
 }
